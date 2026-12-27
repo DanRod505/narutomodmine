@@ -1,0 +1,234 @@
+package com.projetoshinobi.village;
+
+import java.util.Arrays;
+
+import com.mojang.logging.LogUtils;
+import com.projetoshinobi.npc.NinjaNpc;
+import com.projetoshinobi.registry.ModEntities;
+import net.minecraft.core.BlockPos;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.tags.BlockTags;
+import net.minecraft.world.entity.EntitySpawnReason;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.CrossCollisionBlock;
+import net.minecraft.world.level.block.StairBlock;
+import net.minecraft.world.level.block.WallBlock;
+import net.minecraft.world.level.block.entity.SignBlockEntity;
+import net.minecraft.world.level.block.entity.SignText;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.levelgen.Heightmap;
+import org.jspecify.annotations.Nullable;
+import org.slf4j.Logger;
+
+/** Escolhe um terreno, nivela e copia o desenho da vila para o mundo. */
+public final class VillagePlacer {
+    private static final Logger LOGGER = LogUtils.getLogger();
+    private static final int FLAGS = Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE | Block.UPDATE_SUPPRESS_DROPS
+            | Block.UPDATE_SKIP_ALL_SIDEEFFECTS;
+    /** Largura da encosta que liga a vila ao terreno natural. */
+    private static final int SKIRT = 32;
+
+    private VillagePlacer() {}
+
+    /** Procura perto do ponto dado o lugar mais plano e seco. Devolve o canto noroeste, na altura do chão. */
+    public static BlockPos findSite(ServerLevel level, BlockPos near) {
+        var generator = level.getChunkSource().getGenerator();
+        var random = level.getChunkSource().randomState();
+        int sea = level.getSeaLevel();
+        double bestScore = Double.MAX_VALUE;
+        BlockPos best = near;
+        for (int cx = -6; cx <= 6; cx++) {
+            for (int cz = -6; cz <= 6; cz++) {
+                int centerX = near.getX() + cx * 144;
+                int centerZ = near.getZ() + cz * 144;
+                int[] heights = new int[49];
+                int wet = 0;
+                for (int i = 0; i < 49; i++) {
+                    int x = centerX + (i % 7 - 3) * 58;
+                    int z = centerZ + (i / 7 - 3) * 58;
+                    heights[i] = generator.getBaseHeight(x, z, Heightmap.Types.OCEAN_FLOOR_WG, level, random);
+                    if (heights[i] < sea) {
+                        wet++;
+                    }
+                }
+                Arrays.sort(heights);
+                int median = heights[24];
+                double rough = 0;
+                for (int h : heights) {
+                    rough += Math.abs(h - median);
+                }
+                double score = rough / 49 + wet * 1.5 + Math.hypot(cx, cz) * 0.4;
+                if (score < bestScore) {
+                    bestScore = score;
+                    int ground = Math.clamp(median - 1, sea + 1, level.getMaxY() - VillageCanvas.MAX_Y - 1);
+                    best = new BlockPos(centerX - VillageCanvas.CENTER, ground, centerZ - VillageCanvas.CENTER);
+                }
+            }
+        }
+        return best;
+    }
+
+    public static void build(ServerLevel level, BlockPos origin) {
+        long start = System.currentTimeMillis();
+        LOGGER.info("Construindo a vila em {}. Isso leva alguns segundos.", origin);
+        VillageCanvas canvas = VillageLayout.draw(level.getSeed());
+        // Gera tudo antes de mexer: um chunk novo ainda pode plantar árvores nos vizinhos.
+        for (int cz = origin.getZ() - SKIRT - 16 >> 4; cz <= origin.getZ() + VillageCanvas.SIZE + SKIRT + 16 >> 4; cz++) {
+            for (int cx = origin.getX() - SKIRT - 16 >> 4; cx <= origin.getX() + VillageCanvas.SIZE + SKIRT + 16 >> 4; cx++) {
+                level.getChunk(cx, cz);
+            }
+        }
+        LOGGER.info("Terreno gerado em {} s", (System.currentTimeMillis() - start) / 1000);
+        int from = -SKIRT;
+        int to = VillageCanvas.SIZE + SKIRT;
+        BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
+        for (int cz = origin.getZ() + from >> 4; cz <= origin.getZ() + to >> 4; cz++) {
+            for (int cx = origin.getX() + from >> 4; cx <= origin.getX() + to >> 4; cx++) {
+                for (int bz = 0; bz < 16; bz++) {
+                    for (int bx = 0; bx < 16; bx++) {
+                        int x = (cx << 4) + bx - origin.getX();
+                        int z = (cz << 4) + bz - origin.getZ();
+                        double d = VillageCanvas.octagon(x, z);
+                        if (d <= VillageLayout.WALL) {
+                            column(level, canvas, origin, x, z, pos);
+                        } else if (d <= VillageLayout.WALL + SKIRT) {
+                            slope(level, origin, x, z, d - VillageLayout.WALL, pos);
+                        }
+                    }
+                }
+            }
+        }
+        connectShapes(level, canvas, origin, pos);
+        signs(level, canvas, origin);
+        int people = npcs(level, canvas, origin);
+        LOGGER.info("Vila pronta em {} s, com {} moradores.", (System.currentTimeMillis() - start) / 1000, people);
+    }
+
+    private static void column(ServerLevel level, VillageCanvas canvas, BlockPos origin, int x, int z, BlockPos.MutableBlockPos pos) {
+        int wx = origin.getX() + x;
+        int wz = origin.getZ() + z;
+        int top = level.getHeight(Heightmap.Types.WORLD_SURFACE, wx, wz);
+        for (int y = top; y > origin.getY() + VillageCanvas.MAX_Y; y--) {
+            level.setBlock(pos.set(wx, y, wz), Blocks.AIR.defaultBlockState(), FLAGS);
+        }
+        for (int y = VillageCanvas.MIN_Y; y <= VillageCanvas.MAX_Y; y++) {
+            BlockState state = canvas.get(x, y, z);
+            if (state == null) {
+                state = (y > 0 ? Blocks.AIR : y == 0 ? Blocks.GRASS_BLOCK : y > -4 ? Blocks.DIRT : Blocks.STONE).defaultBlockState();
+            }
+            level.setBlock(pos.set(wx, origin.getY() + y, wz), state, FLAGS);
+        }
+        fillBelow(level, wx, origin.getY() + VillageCanvas.MIN_Y - 1, wz, pos);
+    }
+
+    /** Preenche água ou vazio até achar chão firme. */
+    private static void fillBelow(ServerLevel level, int wx, int y, int wz, BlockPos.MutableBlockPos pos) {
+        for (int i = 0; i < 48 && y > level.getMinY(); i++, y--) {
+            if (level.getBlockState(pos.set(wx, y, wz)).blocksMotion()) {
+                return;
+            }
+            level.setBlock(pos, Blocks.STONE.defaultBlockState(), FLAGS);
+        }
+    }
+
+    private static boolean isGround(BlockState state) {
+        return state.blocksMotion() && !state.is(BlockTags.LOGS) && !state.is(BlockTags.LEAVES);
+    }
+
+    private static void slope(ServerLevel level, BlockPos origin, int x, int z, double distance, BlockPos.MutableBlockPos pos) {
+        int wx = origin.getX() + x;
+        int wz = origin.getZ() + z;
+        int top = level.getHeight(Heightmap.Types.WORLD_SURFACE, wx, wz);
+        int natural = top;
+        while (natural > level.getMinY() && !isGround(level.getBlockState(pos.set(wx, natural, wz)))) {
+            natural--;
+        }
+        double t = Math.min(1, distance / SKIRT);
+        t = t * t * (3 - 2 * t);
+        int target = (int) Math.round(origin.getY() + (natural - origin.getY()) * t);
+        BlockState surface = level.getBlockState(pos.set(wx, natural, wz));
+        for (int y = Math.max(top, target); y > target; y--) {
+            BlockState current = level.getBlockState(pos.set(wx, y, wz));
+            if (!current.isAir() && (y <= natural || current.getFluidState().isEmpty())) {
+                level.setBlock(pos, Blocks.AIR.defaultBlockState(), FLAGS);
+            }
+        }
+        for (int y = natural; y < target; y++) {
+            level.setBlock(pos.set(wx, y, wz), Blocks.DIRT.defaultBlockState(), FLAGS);
+        }
+        boolean dirt = surface.is(BlockTags.DIRT) || surface.is(Blocks.GRASS_BLOCK) || surface.is(BlockTags.BASE_STONE_OVERWORLD);
+        boolean submerged = target < level.getSeaLevel() - 1;
+        boolean road = Math.abs(x - VillageCanvas.CENTER) <= 3 && z > VillageCanvas.CENTER
+                || Math.abs(z - VillageLayout.GATE_Z) <= 3;
+        BlockState cover = road && !submerged ? Blocks.DIRT_PATH.defaultBlockState()
+                : submerged ? Blocks.SAND.defaultBlockState()
+                : dirt ? Blocks.GRASS_BLOCK.defaultBlockState() : surface;
+        level.setBlock(pos.set(wx, target, wz), cover, FLAGS);
+        fillBelow(level, wx, target - 1, wz, pos);
+    }
+
+    /** Cercas, painéis de vidro, muros e quinas de telhado se encaixam nos vizinhos. */
+    private static void connectShapes(ServerLevel level, VillageCanvas canvas, BlockPos origin, BlockPos.MutableBlockPos pos) {
+        for (int y = 0; y <= VillageCanvas.MAX_Y; y++) {
+            for (int z = 0; z < VillageCanvas.SIZE; z++) {
+                for (int x = 0; x < VillageCanvas.SIZE; x++) {
+                    BlockState state = canvas.get(x, y, z);
+                    if (state != null && (state.getBlock() instanceof CrossCollisionBlock
+                            || state.getBlock() instanceof WallBlock || state.getBlock() instanceof StairBlock)) {
+                        pos.set(origin.getX() + x, origin.getY() + y, origin.getZ() + z);
+                        level.setBlock(pos, Block.updateFromNeighbourShapes(state, level, pos), FLAGS);
+                    }
+                }
+            }
+        }
+    }
+
+    private static void signs(ServerLevel level, VillageCanvas canvas, BlockPos origin) {
+        for (VillageCanvas.SignSpot spot : canvas.signs) {
+            if (level.getBlockEntity(origin.offset(spot.x(), spot.y(), spot.z())) instanceof SignBlockEntity sign) {
+                SignText text = new SignText().setHasGlowingText(true).setColor(net.minecraft.world.item.DyeColor.ORANGE);
+                for (int i = 0; i < spot.lines().length; i++) {
+                    if (!spot.lines()[i].isEmpty()) {
+                        text = text.setMessage(i, Component.translatable(spot.lines()[i]));
+                    }
+                }
+                sign.setText(text, true);
+                sign.setWaxed(true);
+            }
+        }
+    }
+
+    private static int npcs(ServerLevel level, VillageCanvas canvas, BlockPos origin) {
+        int count = 0;
+        for (VillageCanvas.NpcSpot spot : canvas.npcs) {
+            BlockPos place = standingSpot(level, origin.offset(spot.x(), spot.y(), spot.z()));
+            NinjaNpc npc = place == null ? null : ModEntities.NINJA_NPC.get().create(level, EntitySpawnReason.STRUCTURE);
+            if (npc == null) {
+                LOGGER.warn("Sem lugar para o NPC {} em {}", spot.look(), spot);
+                continue;
+            }
+            npc.setLook(spot.look());
+            npc.snapTo(place.getX() + 0.5, place.getY(), place.getZ() + 0.5, level.getRandom().nextFloat() * 360, 0);
+            npc.setHomeTo(place, spot.radius());
+            npc.setPersistenceRequired();
+            npc.setCustomName(Component.translatable(spot.nameKey() != null ? spot.nameKey() : spot.look().roleKey()));
+            if (level.addFreshEntity(npc)) {
+                count++;
+            }
+        }
+        return count;
+    }
+
+    private static @Nullable BlockPos standingSpot(ServerLevel level, BlockPos wanted) {
+        for (BlockPos p : BlockPos.withinManhattan(wanted, 3, 1, 3)) {
+            if (level.getBlockState(p).getCollisionShape(level, p).isEmpty() && level.getFluidState(p).isEmpty()
+                    && level.getBlockState(p.above()).getCollisionShape(level, p.above()).isEmpty()
+                    && level.getBlockState(p.below()).blocksMotion()) {
+                return p.immutable();
+            }
+        }
+        return null;
+    }
+}

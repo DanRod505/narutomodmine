@@ -1,0 +1,98 @@
+package com.projetoshinobi.village;
+
+import com.mojang.brigadier.builder.LiteralArgumentBuilder;
+import com.projetoshinobi.ProjetoShinobi;
+import net.minecraft.commands.CommandSourceStack;
+import net.minecraft.commands.Commands;
+import net.minecraft.core.BlockPos;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.EntitySpawnReason;
+import net.minecraft.world.entity.MobCategory;
+import net.minecraft.world.level.gamerules.GameRules;
+import net.minecraft.world.level.storage.LevelData;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.event.RegisterCommandsEvent;
+import net.neoforged.neoforge.event.entity.living.FinalizeSpawnEvent;
+import net.neoforged.neoforge.event.server.ServerStartedEvent;
+import net.neoforged.neoforge.event.tick.PlayerTickEvent;
+
+@EventBusSubscriber(modid = ProjetoShinobi.MOD_ID)
+public final class VillageEvents {
+    private VillageEvents() {}
+
+    /** Mundo novo: ergue a vila antes de o jogador entrar. Mundos antigos usam o comando. */
+    @SubscribeEvent
+    static void onServerStarted(ServerStartedEvent event) {
+        ServerLevel level = event.getServer().overworld();
+        if (level.getGameTime() == 0 && VillageData.get(level).origin().isEmpty()) {
+            create(level, VillagePlacer.findSite(level, level.getRespawnData().pos()));
+        }
+    }
+
+    private static void create(ServerLevel level, BlockPos origin) {
+        VillageData data = VillageData.get(level);
+        VillagePlacer.build(level, origin);
+        data.setOrigin(origin);
+        level.setRespawnData(LevelData.RespawnData.of(level.dimension(), data.spawn().orElseThrow(), 180, 0));
+        level.getGameRules().set(GameRules.RESPAWN_RADIUS, 0, level.getServer());
+    }
+
+    @SubscribeEvent
+    static void onRegisterCommands(RegisterCommandsEvent event) {
+        LiteralArgumentBuilder<CommandSourceStack> vila = Commands.literal("vila")
+                .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+                .then(Commands.literal("ir").executes(context -> {
+                    CommandSourceStack source = context.getSource();
+                    ServerLevel level = source.getServer().overworld();
+                    BlockPos spawn = VillageData.get(level).spawn().orElse(null);
+                    if (spawn == null) {
+                        source.sendFailure(Component.translatable("comando.projetoshinobi.sem_vila"));
+                        return 0;
+                    }
+                    ServerPlayer player = source.getPlayerOrException();
+                    player.teleportTo(level, spawn.getX() + 0.5, spawn.getY(), spawn.getZ() + 0.5,
+                            java.util.Set.of(), 180, 0, true);
+                    return 1;
+                }))
+                .then(Commands.literal("construir").executes(context -> {
+                    CommandSourceStack source = context.getSource();
+                    ServerLevel level = source.getServer().overworld();
+                    if (VillageData.get(level).origin().isPresent()) {
+                        source.sendFailure(Component.translatable("comando.projetoshinobi.ja_existe"));
+                        return 0;
+                    }
+                    create(level, VillagePlacer.findSite(level, BlockPos.containing(source.getPosition())));
+                    source.sendSuccess(() -> Component.translatable("comando.projetoshinobi.pronta",
+                            Component.translatable(Names.VILLAGE)), true);
+                    return 1;
+                }));
+        event.getDispatcher().register(vila);
+    }
+
+    /** Monstros não nascem sozinhos dentro da muralha. */
+    @SubscribeEvent
+    static void onFinalizeSpawn(FinalizeSpawnEvent event) {
+        if (event.getSpawnType() == EntitySpawnReason.NATURAL
+                && event.getEntity().getType().getCategory() == MobCategory.MONSTER
+                && event.getLevel().getLevel() instanceof ServerLevel level
+                && level.dimension() == net.minecraft.world.level.Level.OVERWORLD
+                && VillageData.get(level).contains(BlockPos.containing(event.getX(), event.getY(), event.getZ()))) {
+            event.setSpawnCancelled(true);
+        }
+    }
+
+    /** As águas termais curam devagar. */
+    @SubscribeEvent
+    static void onPlayerTick(PlayerTickEvent.Post event) {
+        if (event.getEntity() instanceof ServerPlayer player && player.tickCount % 40 == 0 && player.isInWater()
+                && player.level().dimension() == net.minecraft.world.level.Level.OVERWORLD
+                && VillageData.get(player.level()).inHotSprings(player.blockPosition())) {
+            player.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 100, 0, true, false, true));
+        }
+    }
+}

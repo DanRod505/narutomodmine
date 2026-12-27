@@ -1,0 +1,103 @@
+package com.projetoshinobi.village;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import com.projetoshinobi.npc.NpcLook;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.state.BlockState;
+import org.jspecify.annotations.Nullable;
+
+/**
+ * Rascunho da vila em memória. Tudo é desenhado aqui primeiro e só depois copiado para o mundo.
+ * Coordenadas locais: x e z de 0 a SIZE-1, y=0 é a camada do chão (grama) e y=1 é onde se pisa.
+ */
+public class VillageCanvas {
+    public static final int SIZE = 352;
+    public static final int CENTER = SIZE / 2;
+    public static final int MIN_Y = -6;
+    public static final int MAX_Y = 65;
+    private static final int HEIGHT = MAX_Y - MIN_Y + 1;
+
+    /** Placa de parede ou de pé; cada linha é uma chave de tradução. */
+    public record SignSpot(int x, int y, int z, String[] lines) {}
+
+    public record NpcSpot(int x, int y, int z, NpcLook look, int radius, @Nullable String nameKey) {}
+
+    public final List<SignSpot> signs = new ArrayList<>();
+    public final List<NpcSpot> npcs = new ArrayList<>();
+
+    private final BlockState[] blocks = new BlockState[SIZE * SIZE * HEIGHT];
+    private final boolean[] reserved = new boolean[SIZE * SIZE];
+    private final boolean[] road = new boolean[SIZE * SIZE];
+
+    public static boolean inside(int x, int z) {
+        return x >= 0 && z >= 0 && x < SIZE && z < SIZE;
+    }
+
+    private static int index(int x, int y, int z) {
+        return ((y - MIN_Y) * SIZE + z) * SIZE + x;
+    }
+
+    public void set(int x, int y, int z, BlockState state) {
+        if (inside(x, z) && y >= MIN_Y && y <= MAX_Y) {
+            blocks[index(x, y, z)] = state;
+        }
+    }
+
+    public void set(int x, int y, int z, Block block) {
+        set(x, y, z, block.defaultBlockState());
+    }
+
+    /** Devolve null onde nada foi desenhado (vira ar acima do chão e terra abaixo). */
+    public @Nullable BlockState get(int x, int y, int z) {
+        return inside(x, z) && y >= MIN_Y && y <= MAX_Y ? blocks[index(x, y, z)] : null;
+    }
+
+    public void clear(int x, int y, int z) {
+        if (inside(x, z) && y >= MIN_Y && y <= MAX_Y) {
+            blocks[index(x, y, z)] = null;
+        }
+    }
+
+    public void reserve(int x0, int z0, int x1, int z1) {
+        for (int z = Math.max(0, z0); z <= Math.min(SIZE - 1, z1); z++) {
+            for (int x = Math.max(0, x0); x <= Math.min(SIZE - 1, x1); x++) {
+                reserved[z * SIZE + x] = true;
+            }
+        }
+    }
+
+    public boolean isFree(int x, int z) {
+        return inside(x, z) && !reserved[z * SIZE + x];
+    }
+
+    public boolean isFree(int x0, int z0, int x1, int z1) {
+        for (int z = z0; z <= z1; z++) {
+            for (int x = x0; x <= x1; x++) {
+                if (!isFree(x, z)) {
+                    return false;
+                }
+            }
+        }
+        return true;
+    }
+
+    public void markRoad(int x, int z) {
+        if (inside(x, z)) {
+            road[z * SIZE + x] = true;
+            reserved[z * SIZE + x] = true;
+        }
+    }
+
+    public boolean isRoad(int x, int z) {
+        return inside(x, z) && road[z * SIZE + x];
+    }
+
+    /** Distância octogonal até o centro da vila; a muralha segue este contorno. */
+    public static double octagon(double x, double z) {
+        double dx = Math.abs(x - CENTER);
+        double dz = Math.abs(z - CENTER);
+        return Math.max(Math.max(dx, dz), (dx + dz) / 1.41421356);
+    }
+}
