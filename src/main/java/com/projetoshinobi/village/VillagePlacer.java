@@ -1,15 +1,21 @@
 package com.projetoshinobi.village;
 
 import java.util.Arrays;
+import java.util.List;
+import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.locks.LockSupport;
 
 import com.mojang.logging.LogUtils;
 import com.projetoshinobi.npc.NinjaNpc;
 import com.projetoshinobi.registry.ModEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.protocol.game.ClientboundLevelChunkWithLightPacket;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.entity.EntitySpawnReason;
+import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.CrossCollisionBlock;
@@ -18,6 +24,7 @@ import net.minecraft.world.level.block.WallBlock;
 import net.minecraft.world.level.block.entity.SignBlockEntity;
 import net.minecraft.world.level.block.entity.SignText;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraft.world.level.levelgen.Heightmap;
 import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;
@@ -29,6 +36,7 @@ public final class VillagePlacer {
             | Block.UPDATE_SKIP_ALL_SIDEEFFECTS;
     /** Largura da encosta que liga a vila ao terreno natural. */
     private static final int SKIRT = 32;
+    private static final long LIGHT_TIMEOUT_NANOS = 120_000_000_000L;
 
     private VillagePlacer() {}
 
@@ -102,8 +110,44 @@ public final class VillagePlacer {
         }
         connectShapes(level, canvas, origin, pos);
         signs(level, canvas, origin);
+        finishLight(level, origin);
         int people = npcs(level, canvas, origin);
         LOGGER.info("Vila pronta em {} s, com {} moradores.", (System.currentTimeMillis() - start) / 1000, people);
+    }
+
+    /**
+     * Espera a luz ficar pronta, porque ela é calculada em outra thread. Sem isso o jogador recebe os chunks
+     * antes da hora e vê áreas pretas até reabrir o mundo. Quem já está por perto recebe os chunks de novo.
+     */
+    private static void finishLight(ServerLevel level, BlockPos origin) {
+        var chunkSource = level.getChunkSource();
+        var light = chunkSource.getLightEngine();
+        int margin = SKIRT + 16;
+        List<ChunkPos> chunks = ChunkPos.rangeClosed(
+                ChunkPos.containing(origin.offset(-margin, 0, -margin)),
+                ChunkPos.containing(origin.offset(VillageCanvas.SIZE + margin, 0, VillageCanvas.SIZE + margin))).toList();
+        CompletableFuture<?> done = CompletableFuture.allOf(chunks.stream()
+                .map(chunk -> light.waitForPendingTasks(chunk.x(), chunk.z())).toArray(CompletableFuture[]::new));
+        long start = System.nanoTime();
+        while (!done.isDone()) {
+            if (System.nanoTime() - start > LIGHT_TIMEOUT_NANOS) {
+                LOGGER.warn("A luz da vila não terminou a tempo; reabra o mundo se houver áreas escuras.");
+                break;
+            }
+            light.tryScheduleUpdate();
+            if (!chunkSource.pollTask()) {
+                LockSupport.parkNanos(1_000_000);
+            }
+        }
+        LOGGER.info("Luz pronta em {} ms", (System.nanoTime() - start) / 1_000_000);
+        for (ChunkPos pos : chunks) {
+            List<ServerPlayer> watching = chunkSource.chunkMap.getPlayers(pos, false);
+            LevelChunk chunk = watching.isEmpty() ? null : chunkSource.getChunkNow(pos.x(), pos.z());
+            if (chunk != null) {
+                var packet = new ClientboundLevelChunkWithLightPacket(chunk, light, null, null);
+                watching.forEach(player -> player.connection.send(packet));
+            }
+        }
     }
 
     private static void column(ServerLevel level, VillageCanvas canvas, BlockPos origin, int x, int z, BlockPos.MutableBlockPos pos) {
