@@ -3,9 +3,9 @@
 Mod ninja para **Minecraft 26.1.2** com **NeoForge** (26.1.2.130 ou mais novo). Nome provisório.
 
 Ao criar um mundo, o jogador nasce em uma vila ninja original, murada, com cerca de 340 blocos de lado:
-torre-lanterna na praça, castelo do líder em uma ilha, casa de lámen, termas que curam, campo de treinamento,
-academia, hospital, santuário, mercado e quatro distritos de clã. Os moradores andam pelas ruas e conversam
-(botão direito).
+torre-lanterna na praça, sede administrativa de três andares com subsolo e terraço, castelo em uma ilha,
+casa de lámen, termas que curam, campo de treinamento, academia, hospital, santuário, mercado e quatro distritos
+de clã. Os moradores andam pelas ruas e conversam (botão direito).
 
 A primeira abertura do mundo demora mais, porque a vila é construída antes de o jogador entrar.
 
@@ -23,6 +23,14 @@ O nome do próprio mod fica em `gradle.properties` (`mod_name`).
 - `/vila ir`: leva até a entrada da vila.
 - `/vila construir`: constrói a vila em um mundo antigo que ainda não tem uma. Ela substitui o terreno que
   estiver no lugar escolhido, então faça uma cópia do mundo antes.
+- `/vila sede`: explica como construir a sede em uma vila antiga cujo terreno mudou (`/vila sede confirmar`).
+
+Vilas criadas antes da versão 0.1.7 ganham a sede sozinhas, na avenida leste, se o quarteirão ainda estiver como a
+vila foi criada. Se houver qualquer mudança ali, nada é alterado e o jogo avisa.
+
+A mansão do lado de fora do portão leste vem de um arquivo do Dalton
+(`src/main/resources/data/projetoshinobi/construcoes/mansao.schem`), copiado como está. Vilas novas já nascem com ela.
+Nas anteriores à versão 0.1.8, `/vila mansao` explica o que será apagado e `/vila mansao confirmar` constrói.
 
 ## Desenvolver
 
@@ -31,7 +39,8 @@ O nome do próprio mod fica em `gradle.properties` (`mod_name`).
 - `python3 tools/gerar_skins.py` redesenha as skins dos moradores (precisa do Pillow).
   As de Teuchi, Iruka e Izumo foram feitas pelo Dalton e o script não mexe nelas.
 - `python3 tools/aplicar_simbolo.py` leva o símbolo de clã feito pelo Dalton (`tools/arte/simbolo_aurora.png`) para os
-  estandartes, os painéis e as costas dos moradores do distrito da aurora. Rode depois de `gerar_skins.py`.
+  estandartes, os painéis e as costas dos moradores do distrito da aurora, e
+  o símbolo da vila (`tools/arte/simbolo_vila.png`) para a sede. Rode depois de `gerar_skins.py`.
 - `python3 tools/gerar_ninjas.py` monta os ninjas de rua com as roupas dessas skins e outros rostos.
 
 O Gradle baixa o Java 25 sozinho.

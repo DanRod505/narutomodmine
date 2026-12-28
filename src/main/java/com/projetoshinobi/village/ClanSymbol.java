@@ -117,14 +117,7 @@ final class ClanSymbol {
                 banner.setChanged();
             }
         }
-        var variants = level.registryAccess().lookupOrThrow(Registries.PAINTING_VARIANT);
-        for (VillageCanvas.PaintingSpot spot : canvas.paintings) {
-            BlockPos pos = origin.offset(spot.x(), spot.y(), spot.z());
-            Painting painting = new Painting(level, pos, spot.facing(), variants.getOrThrow(spot.variant()));
-            if (!painting.survives() || !level.addFreshEntity(painting)) {
-                LOGGER.warn("Sem lugar para o símbolo do clã em {}", pos);
-            }
-        }
+        VillagePlacer.paintings(level, canvas, origin, VillageCanvas.Area.ALL);
     }
 
     /**
@@ -132,7 +125,7 @@ final class ClanSymbol {
      * Só ocupa lugar vazio, com planta ou do mosaico antigo, para não apagar o que o jogador construiu.
      */
     static void addToOldVillage(ServerLevel level, BlockPos origin) {
-        VillageCanvas canvas = VillageLayout.draw(level.getSeed());
+        VillageCanvas canvas = VillageLayout.draw(level.getSeed(), false, true);
         int placed = 0;
         for (BlockPos cell : canvas.symbolCells) {
             BlockPos pos = origin.offset(cell);

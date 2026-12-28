@@ -47,6 +47,8 @@ public final class VillageEvents {
         data.setOrigin(origin);
         data.setNinjas(NpcLook.NINJAS.size());
         data.markClanSymbol();
+        data.markHeadquarters(true);
+        data.markMansion();
         level.setRespawnData(LevelData.RespawnData.of(level.dimension(), data.spawn().orElseThrow(), 180, 0));
         level.getGameRules().set(GameRules.RESPAWN_RADIUS, 0, level.getServer());
     }
@@ -80,10 +82,52 @@ public final class VillageEvents {
                             Component.translatable(Names.VILLAGE)), true);
                     return 1;
                 }));
+        vila.then(Commands.literal("sede")
+                .executes(context -> {
+                    context.getSource().sendSuccess(() -> Component.translatable("comando.projetoshinobi.sede_aviso"), false);
+                    return 1;
+                })
+                .then(Commands.literal("confirmar").executes(context -> {
+                    ServerLevel level = context.getSource().getServer().overworld();
+                    VillageData data = VillageData.get(level);
+                    if (data.origin().isEmpty() || data.hasHeadquarters()) {
+                        context.getSource().sendFailure(Component.translatable(data.origin().isEmpty()
+                                ? "comando.projetoshinobi.sem_vila" : "comando.projetoshinobi.sede_existe"));
+                        return 0;
+                    }
+                    OldVillageHeadquarters.force();
+                    return 1;
+                })));
+        vila.then(Commands.literal("mansao")
+                .executes(context -> mansion(context.getSource(), false))
+                .then(Commands.literal("confirmar").executes(context -> mansion(context.getSource(), true))));
         event.getDispatcher().register(vila);
     }
 
-    /** Monstros não nascem sozinhos dentro da muralha. */
+    /** Sem confirmação, só explica onde a mansão fica e o que ela apaga. */
+    private static int mansion(CommandSourceStack source, boolean confirmed) {
+        ServerLevel level = source.getServer().overworld();
+        VillageData data = VillageData.get(level);
+        if (data.origin().isEmpty() || data.hasMansion()) {
+            source.sendFailure(Component.translatable(data.origin().isEmpty()
+                    ? "comando.projetoshinobi.sem_vila" : "comando.projetoshinobi.mansao_existe"));
+            return 0;
+        }
+        BlockPos origin = data.origin().get();
+        if (confirmed) {
+            ImportedMansion.addToOldVillage(level, origin);
+            data.markMansion();
+            source.sendSuccess(() -> Component.translatable("comando.projetoshinobi.mansao_pronta"), true);
+        } else {
+            VillageCanvas.Area area = ImportedMansion.CHANGED;
+            source.sendSuccess(() -> Component.translatable("comando.projetoshinobi.mansao_aviso",
+                    origin.getX() + area.x0(), origin.getX() + area.x1(),
+                    origin.getZ() + area.z0(), origin.getZ() + area.z1()), false);
+        }
+        return 1;
+    }
+
+    /** Monstros não nascem sozinhos dentro da muralha nem no terreno da mansão. */
     @SubscribeEvent
     static void onFinalizeSpawn(FinalizeSpawnEvent event) {
         if (event.getSpawnType() == EntitySpawnReason.NATURAL

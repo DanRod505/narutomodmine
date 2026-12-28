@@ -140,13 +140,13 @@ public final class Landmarks {
         hall.npc(4, 0, 12, NpcLook.GUARD_A, 3);
         hall.npc(14, 0, 12, NpcLook.GUARD_B, 3);
 
-        // Gabinete no segundo torreão.
+        // Gabinete de descanso no segundo torreão; o de trabalho fica na sede administrativa.
         second.fill(5, 1, 4, 9, 1, 4, Blocks.DARK_OAK_PLANKS);
         second.set(6, 2, 4, Blocks.CANDLE);
         second.set(8, 2, 4, Blocks.POTTED_CHERRY_SAPLING);
         second.set(7, 1, 3, Buildings.stairs(Blocks.DARK_OAK_STAIRS, Direction.NORTH));
         second.fill(5, 1, 1, 9, 2, 1, Blocks.BOOKSHELF);
-        second.npc(7, 1, 7, NpcLook.LEADER, 4, Names.LEADER);
+        second.npc(7, 1, 7, NpcLook.GUARD_A, 4);
 
         // Sala do conselho no segundo andar e biblioteca no quarto.
         first.fill(7, 5, 9, 13, 5, 9, Blocks.DARK_OAK_PLANKS);

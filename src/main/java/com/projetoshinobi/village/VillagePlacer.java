@@ -9,12 +9,14 @@ import com.mojang.logging.LogUtils;
 import com.projetoshinobi.npc.NinjaNpc;
 import com.projetoshinobi.registry.ModEntities;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.game.ClientboundLevelChunkWithLightPacket;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.entity.EntitySpawnReason;
+import net.minecraft.world.entity.decoration.painting.Painting;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -32,11 +34,15 @@ import org.slf4j.Logger;
 /** Escolhe um terreno, nivela e copia o desenho da vila para o mundo. */
 public final class VillagePlacer {
     private static final Logger LOGGER = LogUtils.getLogger();
-    private static final int FLAGS = Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE | Block.UPDATE_SUPPRESS_DROPS
+    static final int FLAGS = Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE | Block.UPDATE_SUPPRESS_DROPS
             | Block.UPDATE_SKIP_ALL_SIDEEFFECTS;
     /** Largura da encosta que liga a vila ao terreno natural. */
-    private static final int SKIRT = 32;
+    static final int SKIRT = 32;
+    private static final VillageCanvas.Area WITH_SKIRT = VillageCanvas.Area.ALL.grow(SKIRT);
     private static final long LIGHT_TIMEOUT_NANOS = 120_000_000_000L;
+
+    /** Marca quem trabalha na sede, para não confundir com os moradores das casas que havia no lugar dela. */
+    static final String STAFF_TAG = "projetoshinobi.sede";
 
     private VillagePlacer() {}
 
@@ -67,7 +73,16 @@ public final class VillagePlacer {
                 for (int h : heights) {
                     rough += Math.abs(h - median);
                 }
-                double score = rough / 49 + wet * 1.5 + Math.hypot(cx, cz) * 0.4;
+                // O terreno da mansão, do lado de fora do portão leste, também precisa ser plano e seco.
+                for (int i = 0; i < 6; i++) {
+                    int h = generator.getBaseHeight(centerX + 220 + i % 2 * 70, centerZ + (i / 2 - 1) * 54 + 24,
+                            Heightmap.Types.OCEAN_FLOOR_WG, level, random);
+                    rough += Math.abs(h - median);
+                    if (h < sea) {
+                        wet++;
+                    }
+                }
+                double score = rough / 55 + wet * 1.5 + Math.hypot(cx, cz) * 0.4;
                 if (score < bestScore) {
                     bestScore = score;
                     int ground = Math.clamp(median - 1, sea + 1, level.getMaxY() - VillageCanvas.MAX_Y - 1);
@@ -78,16 +93,23 @@ public final class VillagePlacer {
         return best;
     }
 
+    private static List<ChunkPos> chunks(BlockPos origin, VillageCanvas.Area area) {
+        VillageCanvas.Area wide = area.grow(16);
+        return ChunkPos.rangeClosed(ChunkPos.containing(origin.offset(wide.x0(), 0, wide.z0())),
+                ChunkPos.containing(origin.offset(wide.x1(), 0, wide.z1()))).toList();
+    }
+
+    static void generate(ServerLevel level, BlockPos origin, VillageCanvas.Area area) {
+        chunks(origin, area).forEach(chunk -> level.getChunk(chunk.x(), chunk.z()));
+    }
+
     public static void build(ServerLevel level, BlockPos origin) {
         long start = System.currentTimeMillis();
         LOGGER.info("Construindo a vila em {}. Isso leva alguns segundos.", origin);
         VillageCanvas canvas = VillageLayout.draw(level.getSeed());
         // Gera tudo antes de mexer: um chunk novo ainda pode plantar árvores nos vizinhos.
-        for (int cz = origin.getZ() - SKIRT - 16 >> 4; cz <= origin.getZ() + VillageCanvas.SIZE + SKIRT + 16 >> 4; cz++) {
-            for (int cx = origin.getX() - SKIRT - 16 >> 4; cx <= origin.getX() + VillageCanvas.SIZE + SKIRT + 16 >> 4; cx++) {
-                level.getChunk(cx, cz);
-            }
-        }
+        generate(level, origin, WITH_SKIRT);
+        generate(level, origin, ImportedMansion.CHANGED);
         LOGGER.info("Terreno gerado em {} s", (System.currentTimeMillis() - start) / 1000);
         int from = -SKIRT;
         int to = VillageCanvas.SIZE + SKIRT;
@@ -102,17 +124,22 @@ public final class VillagePlacer {
                         if (d <= VillageLayout.WALL) {
                             column(level, canvas, origin, x, z, pos);
                         } else if (d <= VillageLayout.WALL + SKIRT) {
-                            slope(level, origin, x, z, d - VillageLayout.WALL, pos);
+                            boolean road = Math.abs(x - VillageCanvas.CENTER) <= 3 && z > VillageCanvas.CENTER
+                                    || Math.abs(z - VillageLayout.GATE_Z) <= 3;
+                            slope(level, origin, x, z, d - VillageLayout.WALL, road, pos);
                         }
                     }
                 }
             }
         }
-        connectShapes(level, canvas, origin, pos);
-        signs(level, canvas, origin);
+        connectShapes(level, canvas, origin, VillageCanvas.Area.ALL);
+        signs(level, canvas, origin, VillageCanvas.Area.ALL);
         ClanSymbol.hang(level, canvas, origin);
-        finishLight(level, origin);
-        int people = npcs(level, canvas, origin);
+        VillageSymbol.hang(level, canvas, origin);
+        ImportedMansion.build(level, origin);
+        finishLight(level, origin, WITH_SKIRT);
+        finishLight(level, origin, ImportedMansion.CHANGED);
+        int people = npcs(level, canvas, origin, VillageCanvas.Area.ALL);
         LOGGER.info("Vila pronta em {} s, com {} moradores.", (System.currentTimeMillis() - start) / 1000, people);
     }
 
@@ -120,13 +147,10 @@ public final class VillagePlacer {
      * Espera a luz ficar pronta, porque ela é calculada em outra thread. Sem isso o jogador recebe os chunks
      * antes da hora e vê áreas pretas até reabrir o mundo. Quem já está por perto recebe os chunks de novo.
      */
-    private static void finishLight(ServerLevel level, BlockPos origin) {
+    static void finishLight(ServerLevel level, BlockPos origin, VillageCanvas.Area area) {
         var chunkSource = level.getChunkSource();
         var light = chunkSource.getLightEngine();
-        int margin = SKIRT + 16;
-        List<ChunkPos> chunks = ChunkPos.rangeClosed(
-                ChunkPos.containing(origin.offset(-margin, 0, -margin)),
-                ChunkPos.containing(origin.offset(VillageCanvas.SIZE + margin, 0, VillageCanvas.SIZE + margin))).toList();
+        List<ChunkPos> chunks = chunks(origin, area);
         CompletableFuture<?> done = CompletableFuture.allOf(chunks.stream()
                 .map(chunk -> light.waitForPendingTasks(chunk.x(), chunk.z())).toArray(CompletableFuture[]::new));
         long start = System.nanoTime();
@@ -159,17 +183,13 @@ public final class VillagePlacer {
             level.setBlock(pos.set(wx, y, wz), Blocks.AIR.defaultBlockState(), FLAGS);
         }
         for (int y = VillageCanvas.MIN_Y; y <= VillageCanvas.MAX_Y; y++) {
-            BlockState state = canvas.get(x, y, z);
-            if (state == null) {
-                state = (y > 0 ? Blocks.AIR : y == 0 ? Blocks.GRASS_BLOCK : y > -4 ? Blocks.DIRT : Blocks.STONE).defaultBlockState();
-            }
-            level.setBlock(pos.set(wx, origin.getY() + y, wz), state, FLAGS);
+            level.setBlock(pos.set(wx, origin.getY() + y, wz), canvas.stateAt(x, y, z), FLAGS);
         }
         fillBelow(level, wx, origin.getY() + VillageCanvas.MIN_Y - 1, wz, pos);
     }
 
     /** Preenche água ou vazio até achar chão firme. */
-    private static void fillBelow(ServerLevel level, int wx, int y, int wz, BlockPos.MutableBlockPos pos) {
+    static void fillBelow(ServerLevel level, int wx, int y, int wz, BlockPos.MutableBlockPos pos) {
         for (int i = 0; i < 48 && y > level.getMinY(); i++, y--) {
             if (level.getBlockState(pos.set(wx, y, wz)).blocksMotion()) {
                 return;
@@ -182,14 +202,20 @@ public final class VillagePlacer {
         return state.blocksMotion() && !state.is(BlockTags.LOGS) && !state.is(BlockTags.LEAVES);
     }
 
-    private static void slope(ServerLevel level, BlockPos origin, int x, int z, double distance, BlockPos.MutableBlockPos pos) {
+    /** Altura do chão, sem contar água e árvores. */
+    static int naturalGround(ServerLevel level, int wx, int wz, BlockPos.MutableBlockPos pos) {
+        int y = level.getHeight(Heightmap.Types.WORLD_SURFACE, wx, wz);
+        while (y > level.getMinY() && !isGround(level.getBlockState(pos.set(wx, y, wz)))) {
+            y--;
+        }
+        return y;
+    }
+
+    static void slope(ServerLevel level, BlockPos origin, int x, int z, double distance, boolean road, BlockPos.MutableBlockPos pos) {
         int wx = origin.getX() + x;
         int wz = origin.getZ() + z;
         int top = level.getHeight(Heightmap.Types.WORLD_SURFACE, wx, wz);
-        int natural = top;
-        while (natural > level.getMinY() && !isGround(level.getBlockState(pos.set(wx, natural, wz)))) {
-            natural--;
-        }
+        int natural = naturalGround(level, wx, wz, pos);
         double t = Math.min(1, distance / SKIRT);
         t = t * t * (3 - 2 * t);
         int target = (int) Math.round(origin.getY() + (natural - origin.getY()) * t);
@@ -205,8 +231,6 @@ public final class VillagePlacer {
         }
         boolean dirt = surface.is(BlockTags.DIRT) || surface.is(Blocks.GRASS_BLOCK) || surface.is(BlockTags.BASE_STONE_OVERWORLD);
         boolean submerged = target < level.getSeaLevel() - 1;
-        boolean road = Math.abs(x - VillageCanvas.CENTER) <= 3 && z > VillageCanvas.CENTER
-                || Math.abs(z - VillageLayout.GATE_Z) <= 3;
         BlockState cover = road && !submerged ? Blocks.DIRT_PATH.defaultBlockState()
                 : submerged ? Blocks.SAND.defaultBlockState()
                 : dirt ? Blocks.GRASS_BLOCK.defaultBlockState() : surface;
@@ -215,10 +239,11 @@ public final class VillagePlacer {
     }
 
     /** Cercas, painéis de vidro, muros e quinas de telhado se encaixam nos vizinhos. */
-    private static void connectShapes(ServerLevel level, VillageCanvas canvas, BlockPos origin, BlockPos.MutableBlockPos pos) {
+    private static void connectShapes(ServerLevel level, VillageCanvas canvas, BlockPos origin, VillageCanvas.Area area) {
+        BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
         for (int y = 0; y <= VillageCanvas.MAX_Y; y++) {
-            for (int z = 0; z < VillageCanvas.SIZE; z++) {
-                for (int x = 0; x < VillageCanvas.SIZE; x++) {
+            for (int z = area.z0(); z <= area.z1(); z++) {
+                for (int x = area.x0(); x <= area.x1(); x++) {
                     BlockState state = canvas.get(x, y, z);
                     if (state != null && (state.getBlock() instanceof CrossCollisionBlock
                             || state.getBlock() instanceof WallBlock || state.getBlock() instanceof StairBlock)) {
@@ -230,9 +255,9 @@ public final class VillagePlacer {
         }
     }
 
-    private static void signs(ServerLevel level, VillageCanvas canvas, BlockPos origin) {
+    private static void signs(ServerLevel level, VillageCanvas canvas, BlockPos origin, VillageCanvas.Area area) {
         for (VillageCanvas.SignSpot spot : canvas.signs) {
-            if (level.getBlockEntity(origin.offset(spot.x(), spot.y(), spot.z())) instanceof SignBlockEntity sign) {
+            if (area.contains(spot.x(), spot.z()) && level.getBlockEntity(origin.offset(spot.x(), spot.y(), spot.z())) instanceof SignBlockEntity sign) {
                 SignText text = new SignText().setHasGlowingText(true).setColor(net.minecraft.world.item.DyeColor.ORANGE);
                 for (int i = 0; i < spot.lines().length; i++) {
                     if (!spot.lines()[i].isEmpty()) {
@@ -245,9 +270,45 @@ public final class VillagePlacer {
         }
     }
 
-    private static int npcs(ServerLevel level, VillageCanvas canvas, BlockPos origin) {
+    /** Pendura os quadros da área pedida. */
+    static void paintings(ServerLevel level, VillageCanvas canvas, BlockPos origin, VillageCanvas.Area area) {
+        var variants = level.registryAccess().lookupOrThrow(Registries.PAINTING_VARIANT);
+        for (VillageCanvas.PaintingSpot spot : canvas.paintings) {
+            if (!area.contains(spot.x(), spot.z())) {
+                continue;
+            }
+            BlockPos pos = origin.offset(spot.x(), spot.y(), spot.z());
+            Painting painting = new Painting(level, pos, spot.facing(), variants.getOrThrow(spot.variant()));
+            if (!painting.survives() || !level.addFreshEntity(painting)) {
+                LOGGER.warn("Sem lugar para o quadro {} em {}", spot.variant().identifier(), pos);
+            }
+        }
+    }
+
+    /** Copia só uma parte do desenho para uma vila que já existe. */
+    static void buildArea(ServerLevel level, VillageCanvas canvas, BlockPos origin, VillageCanvas.Area area) {
+        BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
+        for (int z = area.z0(); z <= area.z1(); z++) {
+            for (int x = area.x0(); x <= area.x1(); x++) {
+                for (int y = VillageCanvas.MIN_Y; y <= VillageCanvas.MAX_Y; y++) {
+                    level.setBlock(pos.set(origin.getX() + x, origin.getY() + y, origin.getZ() + z),
+                            canvas.stateAt(x, y, z), FLAGS);
+                }
+            }
+        }
+        connectShapes(level, canvas, origin, area);
+        signs(level, canvas, origin, area);
+        paintings(level, canvas, origin, area);
+        VillageSymbol.hang(level, canvas, origin);
+        npcs(level, canvas, origin, area);
+    }
+
+    private static int npcs(ServerLevel level, VillageCanvas canvas, BlockPos origin, VillageCanvas.Area area) {
         int count = 0;
         for (VillageCanvas.NpcSpot spot : canvas.npcs) {
+            if (!area.contains(spot.x(), spot.z())) {
+                continue;
+            }
             BlockPos place = standingSpot(level, origin.offset(spot.x(), spot.y(), spot.z()));
             NinjaNpc npc = place == null ? null : ModEntities.NINJA_NPC.get().create(level, EntitySpawnReason.STRUCTURE);
             if (npc == null) {
@@ -259,6 +320,9 @@ public final class VillagePlacer {
             npc.setHomeTo(place, spot.radius());
             npc.setPersistenceRequired();
             npc.setCustomName(Component.translatable(spot.nameKey() != null ? spot.nameKey() : spot.look().roleKey()));
+            if (VillageLayout.HEADQUARTERS.contains(spot.x(), spot.z())) {
+                npc.addTag(STAFF_TAG);
+            }
             if (level.addFreshEntity(npc)) {
                 count++;
             }
@@ -268,7 +332,9 @@ public final class VillagePlacer {
 
     private static @Nullable BlockPos standingSpot(ServerLevel level, BlockPos wanted) {
         for (BlockPos p : BlockPos.withinManhattan(wanted, 3, 1, 3)) {
-            if (level.getBlockState(p).getCollisionShape(level, p).isEmpty() && level.getFluidState(p).isEmpty()
+            boolean open = level.getBlockState(p).is(BlockTags.WOOL_CARPETS)
+                    || level.getBlockState(p).getCollisionShape(level, p).isEmpty();
+            if (open && level.getFluidState(p).isEmpty()
                     && level.getBlockState(p.above()).getCollisionShape(level, p.above()).isEmpty()
                     && level.getBlockState(p.below()).blocksMotion()) {
                 return p.immutable();

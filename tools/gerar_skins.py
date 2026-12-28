@@ -165,3 +165,5 @@ draw("bamboo_a", "media", "3a2f22", "4f7f3a", "34452a", "d8c65a", scarf="d8c65a"
 draw("bamboo_b", "clara", "4a3a1e", "5f9446", "34452a", "d8c65a", hairstyle="franja", stripes="4a7a38")
 draw("dawn_a", "clara", "c8582c", "f08a4a", "7a3a3a", "f7d060", hairstyle="espetado", scarf="f2a0b0")
 draw("dawn_b", "escura", "3a1f22", "f2a0b0", "7a3a3a", "f7d060", hairstyle="longo", robe="e88a5a")
+draw("clerk", "clara", "4a2f28", "2f6f73", "20343c", "e6c25a", hairstyle="franja", robe="28595d")
+draw("archivist", "media", "9a9ca6", "8a6a4a", "3c3230", "d9d2c0", beard="9a9ca6", robe="74563a")

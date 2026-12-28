@@ -22,6 +22,8 @@ public final class VillageLayout {
     static final int GATE_POST_Z = 334;
     /** Distância que os moradores de rua se afastam do ponto de partida. */
     static final int WALKER_RADIUS = 24;
+    /** Terreno da sede administrativa, de frente para a avenida leste. */
+    static final VillageCanvas.Area HEADQUARTERS = new VillageCanvas.Area(250, 145, 292, 195);
     /** Retângulo das termas (x0, z0, x1, z1), onde a água cura. */
     public static final int[] SPRINGS = {226, 54, 275, 97};
 
@@ -62,22 +64,46 @@ public final class VillageLayout {
     private final VillageCanvas c = new VillageCanvas();
     private final RandomSource random;
 
-    private VillageLayout(long seed) {
+    private VillageLayout(long seed, boolean headquarters) {
         this.random = RandomSource.create(seed);
+        c.headquarters = headquarters ? HEADQUARTERS : null;
     }
 
     public static VillageCanvas draw(long seed) {
-        VillageLayout layout = new VillageLayout(seed);
-        layout.water();
-        layout.roads();
-        layout.wall();
-        layout.landmarks();
-        layout.houses();
-        layout.lamps();
-        layout.dawnGate();
-        layout.greenery();
+        return draw(seed, true, true);
+    }
+
+    /** Só as construções e o mato baixo, para levar a sede a uma vila que já tem as árvores dela. */
+    static VillageCanvas drawWithoutTrees(long seed) {
+        VillageLayout layout = new VillageLayout(seed, true);
+        layout.structures(true);
+        layout.flowers();
+        return layout.c;
+    }
+
+    /** Sem a sede e sem o portal da aurora, o desenho sai igual ao das versões que ainda não tinham essas peças. */
+    static VillageCanvas draw(long seed, boolean headquarters, boolean dawnGate) {
+        VillageLayout layout = new VillageLayout(seed, headquarters);
+        layout.structures(dawnGate);
+        layout.trees();
+        layout.flowers();
         layout.walkers();
         return layout.c;
+    }
+
+    private void structures(boolean dawnGate) {
+        water();
+        roads();
+        wall();
+        landmarks();
+        houses();
+        if (c.headquarters != null) {
+            Headquarters.build(lot(HEADQUARTERS.x0(), HEADQUARTERS.z0(), 43, 51, Direction.SOUTH));
+        }
+        lamps();
+        if (dawnGate) {
+            dawnGate();
+        }
     }
 
     // ---------------------------------------------------------------- água e ruas
@@ -180,6 +206,11 @@ public final class VillageLayout {
         }
     }
 
+    static Block avenue(int x, int z, boolean edge) {
+        int roll = Math.floorMod(x * 7919 ^ z * 6841, 10);
+        return edge ? Blocks.STONE_BRICKS : roll < 6 ? Blocks.POLISHED_ANDESITE : roll < 9 ? Blocks.ANDESITE : Blocks.STONE;
+    }
+
     private void pave(int x, int z, boolean avenue, boolean edge) {
         if (isWater(c, x, z)) {
             return;
@@ -187,7 +218,7 @@ public final class VillageLayout {
         int roll = Math.floorMod(x * 7919 ^ z * 6841, 10);
         Block block;
         if (avenue) {
-            block = edge ? Blocks.STONE_BRICKS : roll < 6 ? Blocks.POLISHED_ANDESITE : roll < 9 ? Blocks.ANDESITE : Blocks.STONE;
+            block = avenue(x, z, edge);
         } else {
             block = edge ? Blocks.PACKED_MUD : roll < 9 ? Blocks.DIRT_PATH : Blocks.PACKED_MUD;
         }
@@ -373,6 +404,8 @@ public final class VillageLayout {
     /** Percorre os dois lados de cada rua e ergue casas onde houver terreno livre. */
     private void houses() {
         int count = 0;
+        // Recebe as casas do terreno da sede: o sorteio continua igual, e as outras casas não mudam de lugar.
+        VillageCanvas discarded = null;
         for (int[] r : ROADS) {
             boolean vertical = r[0] == r[2];
             int from = vertical ? Math.min(r[1], r[3]) : Math.min(r[0], r[2]);
@@ -396,6 +429,18 @@ public final class VillageLayout {
                     Direction front = vertical ? (side > 0 ? Direction.WEST : Direction.EAST)
                             : (side > 0 ? Direction.NORTH : Direction.SOUTH);
                     Frame f = lot(x, z, w, d, front);
+                    // O lote conta o beiral, o degrau da entrada e o caminho até a rua.
+                    VillageCanvas.Area area = new VillageCanvas.Area(x, z, x + sizeX - 1, z + sizeZ - 1).grow(1)
+                            .union(new VillageCanvas.Area(x + front.getStepX() * 2, z + front.getStepZ() * 2,
+                                    x + sizeX - 1 + front.getStepX() * 2, z + sizeZ - 1 + front.getStepZ() * 2));
+                    if (c.headquarters != null && area.touches(HEADQUARTERS)) {
+                        f.reserve(1);
+                        c.headquarters = c.headquarters.union(area);
+                        if (discarded == null) {
+                            discarded = new VillageCanvas();
+                        }
+                        f = new Frame(discarded, x, 0, z, w, d, front);
+                    }
                     int floors = random.nextInt(5) < 3 ? 2 : 1;
                     Buildings.house(f, floors, styleAt(x, z), random);
                     if (styleAt(x, z) == Style.DAWN) {
@@ -452,7 +497,7 @@ public final class VillageLayout {
         ClanSymbol.gate(gate, Style.DAWN);
     }
 
-    private void greenery() {
+    private void trees() {
         for (int attempt = 0; attempt < 5200; attempt++) {
             int x = random.nextInt(VillageCanvas.SIZE);
             int z = random.nextInt(VillageCanvas.SIZE);
@@ -474,6 +519,9 @@ public final class VillageLayout {
                         6 + random.nextInt(3), 4, random);
             }
         }
+    }
+
+    private void flowers() {
         Block[] flowers = {Blocks.SHORT_GRASS, Blocks.SHORT_GRASS, Blocks.SHORT_GRASS, Blocks.FERN, Blocks.POPPY,
                 Blocks.AZURE_BLUET, Blocks.OXEYE_DAISY, Blocks.CORNFLOWER, Blocks.PINK_TULIP, Blocks.AZALEA};
         for (int z = 0; z < VillageCanvas.SIZE; z++) {
