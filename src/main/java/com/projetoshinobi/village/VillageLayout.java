@@ -17,6 +17,9 @@ public final class VillageLayout {
     public static final int GATE_Z = 200;
     public static final int SPAWN_X = 176;
     public static final int SPAWN_Z = 322;
+    /** Posto do guarda do portão principal, do lado de dentro. */
+    static final int GATE_POST_X = 172;
+    static final int GATE_POST_Z = 334;
     /** Retângulo das termas (x0, z0, x1, z1), onde a água cura. */
     public static final int[] SPRINGS = {226, 54, 275, 97};
 
@@ -236,9 +239,9 @@ public final class VillageLayout {
     }
 
     private void landmarks() {
-        Landmarks.gate(lot(162, 336, 29, 9, Direction.SOUTH), Names.VILLAGE);
-        Landmarks.gate(lot(336, 186, 29, 9, Direction.EAST), Names.VILLAGE);
-        Landmarks.gate(lot(8, 186, 29, 9, Direction.WEST), Names.VILLAGE);
+        Landmarks.gate(lot(162, 336, 29, 9, Direction.SOUTH), Names.VILLAGE, NpcLook.IZUMO, Names.IZUMO);
+        Landmarks.gate(lot(336, 186, 29, 9, Direction.EAST), Names.VILLAGE, NpcLook.GUARD_B, null);
+        Landmarks.gate(lot(8, 186, 29, 9, Direction.WEST), Names.VILLAGE, NpcLook.GUARD_B, null);
         repaveGates();
         path(75, 189, 79, 197);
         path(207, 239, 211, 249);

@@ -29,5 +29,6 @@ O nome do próprio mod fica em `gradle.properties` (`mod_name`).
 - `./gradlew runClient` abre o jogo com o mod.
 - `./gradlew build` gera o `.jar` em `build/libs`.
 - `python3 tools/gerar_skins.py` redesenha as skins dos moradores (precisa do Pillow).
+  As de Ichiraku, Iruka e Izumo foram feitas pelo Dalton e o script não mexe nelas.
 
 O Gradle baixa o Java 25 sozinho.

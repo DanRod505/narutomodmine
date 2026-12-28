@@ -12,6 +12,7 @@ import net.minecraft.world.level.block.LadderBlock;
 import net.minecraft.world.level.block.TrapDoorBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BedPart;
+import org.jspecify.annotations.Nullable;
 
 /** Os pontos importantes da vila. Todos são desenhados com a fachada para o sul local. */
 public final class Landmarks {
@@ -250,7 +251,7 @@ public final class Landmarks {
         }
         c.set(cx, 10, cz, Blocks.CAMPFIRE);
         f.wallSign(1, 2, d, "", Names.RAMEN, "", "");
-        f.npc(w / 2, 1, 3, NpcLook.COOK, 2, Names.COOK);
+        f.npc(w / 2, 1, 3, NpcLook.ICHIRAKU, 2, Names.ICHIRAKU);
         f.npc(w / 2 + 1, 1, d + 2, NpcLook.CIVILIAN_A, 6);
         f.npc(w / 2 - 3, 1, d + 2, NpcLook.CHILD_A, 8);
     }
@@ -291,7 +292,7 @@ public final class Landmarks {
                         net.minecraft.world.level.block.state.properties.BellAttachType.CEILING));
         Buildings.hipRoof(bell, 10, s);
         f.wallSign(w / 2 - 2, 2, d, "", Names.ACADEMY, "", "");
-        f.npc(w / 2, 1, 3, NpcLook.SENSEI, 4, Names.SENSEI);
+        f.npc(w / 2, 1, 3, NpcLook.IRUKA, 4, Names.IRUKA);
         f.npc(w / 2 + 3, 1, d + 3, NpcLook.CHILD_A, 10);
         f.npc(w / 2 - 3, 1, d + 3, NpcLook.CHILD_B, 10);
         f.npc(w / 2, 1, d + 4, NpcLook.CHILD_B, 10);
@@ -610,7 +611,7 @@ public final class Landmarks {
     }
 
     /** Portão: duas torres, ponte coberta e uma lanterna enorme sobre a passagem. */
-    public static void gate(Frame f, String sign) {
+    public static void gate(Frame f, String sign, NpcLook innerGuard, @Nullable String innerGuardName) {
         Style s = Style.LANTERN;
         f.reserve(2);
         int m = f.width / 2;
@@ -652,7 +653,7 @@ public final class Landmarks {
         f.wallSign(m, 8, 1, Direction.NORTH, "", sign, "", "");
         f.npc(10, 1, 10, NpcLook.GUARD_A, 2);
         f.npc(f.width - 11, 1, 10, NpcLook.GUARD_B, 2);
-        f.npc(10, 1, -2, NpcLook.GUARD_B, 2);
+        f.npc(10, 1, -2, innerGuard, 2, innerGuardName);
     }
 
     /** Torre de vigia nos cantos da muralha. */

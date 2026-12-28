@@ -11,6 +11,7 @@ import net.minecraft.client.model.geom.builders.CubeListBuilder;
 import net.minecraft.client.model.geom.builders.LayerDefinition;
 import net.minecraft.client.model.geom.builders.MeshDefinition;
 import net.minecraft.client.model.geom.builders.PartDefinition;
+import net.minecraft.client.model.player.PlayerModel;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 
@@ -21,6 +22,7 @@ import net.minecraft.util.Mth;
 public class NinjaNpcModel extends HumanoidModel<NinjaNpcRenderState> {
     public static final ModelLayerLocation LAYER = new ModelLayerLocation(
             Identifier.fromNamespaceAndPath(ProjetoShinobi.MOD_ID, "ninja_npc"), "main");
+    public static final ModelLayerLocation PLAYER_SKIN_LAYER = new ModelLayerLocation(LAYER.model(), "player_skin");
 
     private final ModelPart kasa;
     private final ModelPart ponytail;
@@ -62,6 +64,21 @@ public class NinjaNpcModel extends HumanoidModel<NinjaNpcRenderState> {
         body.addOrReplaceChild("robe", CubeListBuilder.create()
                 .texOffs(100, 44).addBox(-4.5F, 0, -2.5F, 9, 9, 5, new CubeDeformation(0.15F)), PartPose.offset(0, 11, 0));
         return LayerDefinition.create(mesh, 128, 64);
+    }
+
+    /** Mesmo corpo do jogador, para skins comuns de 64x64. As peças extras existem, mas vazias. */
+    public static LayerDefinition createPlayerSkinLayer() {
+        MeshDefinition mesh = PlayerModel.createMesh(CubeDeformation.NONE, false);
+        PartDefinition head = mesh.getRoot().getChild("head");
+        PartDefinition body = mesh.getRoot().getChild("body");
+        for (String part : new String[] {"kasa", "ponytail", "plate"}) {
+            head.addOrReplaceChild(part, CubeListBuilder.create(), PartPose.ZERO);
+        }
+        for (String part : new String[] {"scarf", "scroll", "robe"}) {
+            body.addOrReplaceChild(part, CubeListBuilder.create(), PartPose.ZERO);
+        }
+        body.getChild("scarf").addOrReplaceChild("tail", CubeListBuilder.create(), PartPose.ZERO);
+        return LayerDefinition.create(mesh, 64, 64);
     }
 
     @Override

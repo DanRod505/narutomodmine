@@ -19,5 +19,6 @@ public final class ProjetoShinobiClient {
     @SubscribeEvent
     static void registerLayers(EntityRenderersEvent.RegisterLayerDefinitions event) {
         event.registerLayerDefinition(NinjaNpcModel.LAYER, NinjaNpcModel::createLayer);
+        event.registerLayerDefinition(NinjaNpcModel.PLAYER_SKIN_LAYER, NinjaNpcModel::createPlayerSkinLayer);
     }
 }
