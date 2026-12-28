@@ -4,6 +4,10 @@ import java.util.ArrayList;
 import java.util.List;
 
 import com.projetoshinobi.npc.NpcLook;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.entity.decoration.painting.PaintingVariant;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import org.jspecify.annotations.Nullable;
@@ -24,8 +28,14 @@ public class VillageCanvas {
 
     public record NpcSpot(int x, int y, int z, NpcLook look, int radius, @Nullable String nameKey) {}
 
+    public record PaintingSpot(int x, int y, int z, Direction facing, ResourceKey<PaintingVariant> variant) {}
+
     public final List<SignSpot> signs = new ArrayList<>();
     public final List<NpcSpot> npcs = new ArrayList<>();
+
+    public final List<PaintingSpot> paintings = new ArrayList<>();
+    /** Blocos do símbolo do clã, que também são levados para vilas já construídas. */
+    public final List<BlockPos> symbolCells = new ArrayList<>();
 
     private final BlockState[] blocks = new BlockState[SIZE * SIZE * HEIGHT];
     private final boolean[] reserved = new boolean[SIZE * SIZE];

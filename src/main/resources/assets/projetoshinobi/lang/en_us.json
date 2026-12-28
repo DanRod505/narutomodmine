@@ -1,6 +1,7 @@
 {
   "entity.projetoshinobi.ninja_npc": "Villager of the village",
   "npc.projetoshinobi.formato": "<%1$s> %2$s",
+  "estandarte.projetoshinobi.simbolo_aurora.white": "Clan symbol",
   "comando.projetoshinobi.sem_vila": "This world has no village yet. Use /vila construir.",
   "comando.projetoshinobi.ja_existe": "This world already has a village. Use /vila ir.",
   "comando.projetoshinobi.pronta": "%s is ready. Use /vila ir to visit.",

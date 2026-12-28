@@ -30,6 +30,8 @@ O nome do próprio mod fica em `gradle.properties` (`mod_name`).
 - `./gradlew build` gera o `.jar` em `build/libs`.
 - `python3 tools/gerar_skins.py` redesenha as skins dos moradores (precisa do Pillow).
   As de Teuchi, Iruka e Izumo foram feitas pelo Dalton e o script não mexe nelas.
+- `python3 tools/aplicar_simbolo.py` leva o símbolo de clã feito pelo Dalton (`tools/arte/simbolo_aurora.png`) para os
+  estandartes, os painéis e as costas dos moradores do distrito da aurora. Rode depois de `gerar_skins.py`.
 - `python3 tools/gerar_ninjas.py` monta os ninjas de rua com as roupas dessas skins e outros rostos.
 
 O Gradle baixa o Java 25 sozinho.

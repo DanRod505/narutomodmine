@@ -1,11 +1,15 @@
 package com.projetoshinobi.village;
 
 import com.projetoshinobi.npc.NpcLook;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.entity.decoration.painting.PaintingVariant;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.block.Rotation;
+import net.minecraft.world.level.block.WallBannerBlock;
 import net.minecraft.world.level.block.state.BlockState;
 
 /**
@@ -103,7 +107,31 @@ public class Frame {
 
     /** Tronco deitado no eixo local pedido. */
     public void beam(int x, int y, int z, Block log, Direction.Axis axis) {
-        set(x, y, z, log.defaultBlockState().setValue(RotatedPillarBlock.AXIS, axis));
+        set(x, y, z, lying(log, axis));
+    }
+
+    static BlockState lying(Block log, Direction.Axis axis) {
+        return log.defaultBlockState().setValue(RotatedPillarBlock.AXIS, axis);
+    }
+
+    /** Como set, mas a peça também vai para vilas construídas antes de o símbolo existir. */
+    void setSymbol(int x, int y, int z, BlockState state) {
+        set(x, y, z, state);
+        canvas.symbolCells.add(new BlockPos(worldX(x, z), originY + y, worldZ(x, z)));
+    }
+
+    /** Estandarte do clã virado para a frente local; o pano desce até o bloco de baixo. */
+    void banner(int x, int y, int z) {
+        if (canvas.get(worldX(x, z), originY + y, worldZ(x, z)) == null
+                && canvas.get(worldX(x, z), originY + y - 1, worldZ(x, z)) == null) {
+            setSymbol(x, y, z, Blocks.WHITE_WALL_BANNER.defaultBlockState().setValue(WallBannerBlock.FACING, Direction.SOUTH));
+        }
+    }
+
+    /** Quadro preso no bloco atrás dele; x, y e z são o centro. */
+    void painting(int x, int y, int z, Direction facing, ResourceKey<PaintingVariant> variant) {
+        canvas.paintings.add(new VillageCanvas.PaintingSpot(worldX(x, z), originY + y, worldZ(x, z),
+                rotation.rotate(facing), variant));
     }
 
     /** Placa de parede virada para a frente local, presa no bloco atrás dela. */
