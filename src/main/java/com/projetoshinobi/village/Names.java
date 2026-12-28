@@ -2,7 +2,7 @@ package com.projetoshinobi.village;
 
 /** Chaves da lista única de nomes: assets/projetoshinobi_nomes/lang/en_us.json. */
 public final class Names {
-    private static final String ROOT = "nome.projetoshinobi.";
+    public static final String ROOT = "nome.projetoshinobi.";
 
     public static final String VILLAGE = ROOT + "vila";
     public static final String LEADER = ROOT + "lider";
