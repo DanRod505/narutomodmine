@@ -22,7 +22,8 @@ public class VillageData extends SavedData {
             BlockPos.CODEC.optionalFieldOf("origin").forGetter(d -> d.origin),
             Codec.INT.optionalFieldOf("ninjas", 0).forGetter(d -> d.ninjas),
             Codec.BOOL.optionalFieldOf("simbolo_do_cla", false).forGetter(d -> d.clanSymbol),
-            Codec.STRING.optionalFieldOf("sede", WAITING).forGetter(d -> d.headquarters)
+            Codec.STRING.optionalFieldOf("sede", WAITING).forGetter(d -> d.headquarters),
+            Codec.BOOL.optionalFieldOf("mansao", false).forGetter(d -> d.mansion)
     ).apply(i, VillageData::new));
 
     public static final SavedDataType<VillageData> TYPE = new SavedDataType<>(
@@ -35,12 +36,15 @@ public class VillageData extends SavedData {
     /** Se o distrito da aurora já tem o símbolo do clã. */
     private boolean clanSymbol;
     private String headquarters;
+    /** Se a mansão do lado de fora do portão leste já foi construída. */
+    private boolean mansion;
 
     public VillageData() {
-        this(Optional.empty(), 0, false, WAITING);
+        this(Optional.empty(), 0, false, WAITING, false);
     }
 
-    private VillageData(Optional<BlockPos> origin, int ninjas, boolean clanSymbol, String headquarters) {
+    private VillageData(Optional<BlockPos> origin, int ninjas, boolean clanSymbol, String headquarters, boolean mansion) {
+        this.mansion = mansion;
         this.headquarters = headquarters;
         this.origin = origin;
         this.ninjas = ninjas;
@@ -91,13 +95,26 @@ public class VillageData extends SavedData {
         setDirty();
     }
 
+    public boolean hasMansion() {
+        return mansion;
+    }
+
+    public void markMansion() {
+        this.mansion = true;
+        setDirty();
+    }
+
     public Optional<BlockPos> spawn() {
         return origin.map(o -> o.offset(VillageLayout.SPAWN_X, 1, VillageLayout.SPAWN_Z));
     }
 
     public boolean contains(BlockPos pos) {
-        return origin.isPresent() && pos.getY() > origin.get().getY() - 12
-                && VillageCanvas.octagon(pos.getX() - origin.get().getX(), pos.getZ() - origin.get().getZ()) <= VillageLayout.WALL;
+        if (origin.isEmpty() || pos.getY() <= origin.get().getY() - 12) {
+            return false;
+        }
+        int x = pos.getX() - origin.get().getX();
+        int z = pos.getZ() - origin.get().getZ();
+        return VillageCanvas.octagon(x, z) <= VillageLayout.WALL || mansion && ImportedMansion.AREA.contains(x, z);
     }
 
     public boolean inHotSprings(BlockPos pos) {

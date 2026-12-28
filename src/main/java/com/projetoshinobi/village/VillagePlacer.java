@@ -34,10 +34,11 @@ import org.slf4j.Logger;
 /** Escolhe um terreno, nivela e copia o desenho da vila para o mundo. */
 public final class VillagePlacer {
     private static final Logger LOGGER = LogUtils.getLogger();
-    private static final int FLAGS = Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE | Block.UPDATE_SUPPRESS_DROPS
+    static final int FLAGS = Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE | Block.UPDATE_SUPPRESS_DROPS
             | Block.UPDATE_SKIP_ALL_SIDEEFFECTS;
     /** Largura da encosta que liga a vila ao terreno natural. */
-    private static final int SKIRT = 32;
+    static final int SKIRT = 32;
+    private static final VillageCanvas.Area WITH_SKIRT = VillageCanvas.Area.ALL.grow(SKIRT);
     private static final long LIGHT_TIMEOUT_NANOS = 120_000_000_000L;
 
     /** Marca quem trabalha na sede, para não confundir com os moradores das casas que havia no lugar dela. */
@@ -72,7 +73,16 @@ public final class VillagePlacer {
                 for (int h : heights) {
                     rough += Math.abs(h - median);
                 }
-                double score = rough / 49 + wet * 1.5 + Math.hypot(cx, cz) * 0.4;
+                // O terreno da mansão, do lado de fora do portão leste, também precisa ser plano e seco.
+                for (int i = 0; i < 6; i++) {
+                    int h = generator.getBaseHeight(centerX + 220 + i % 2 * 70, centerZ + (i / 2 - 1) * 54 + 24,
+                            Heightmap.Types.OCEAN_FLOOR_WG, level, random);
+                    rough += Math.abs(h - median);
+                    if (h < sea) {
+                        wet++;
+                    }
+                }
+                double score = rough / 55 + wet * 1.5 + Math.hypot(cx, cz) * 0.4;
                 if (score < bestScore) {
                     bestScore = score;
                     int ground = Math.clamp(median - 1, sea + 1, level.getMaxY() - VillageCanvas.MAX_Y - 1);
@@ -83,16 +93,23 @@ public final class VillagePlacer {
         return best;
     }
 
+    private static List<ChunkPos> chunks(BlockPos origin, VillageCanvas.Area area) {
+        VillageCanvas.Area wide = area.grow(16);
+        return ChunkPos.rangeClosed(ChunkPos.containing(origin.offset(wide.x0(), 0, wide.z0())),
+                ChunkPos.containing(origin.offset(wide.x1(), 0, wide.z1()))).toList();
+    }
+
+    static void generate(ServerLevel level, BlockPos origin, VillageCanvas.Area area) {
+        chunks(origin, area).forEach(chunk -> level.getChunk(chunk.x(), chunk.z()));
+    }
+
     public static void build(ServerLevel level, BlockPos origin) {
         long start = System.currentTimeMillis();
         LOGGER.info("Construindo a vila em {}. Isso leva alguns segundos.", origin);
         VillageCanvas canvas = VillageLayout.draw(level.getSeed());
         // Gera tudo antes de mexer: um chunk novo ainda pode plantar árvores nos vizinhos.
-        for (int cz = origin.getZ() - SKIRT - 16 >> 4; cz <= origin.getZ() + VillageCanvas.SIZE + SKIRT + 16 >> 4; cz++) {
-            for (int cx = origin.getX() - SKIRT - 16 >> 4; cx <= origin.getX() + VillageCanvas.SIZE + SKIRT + 16 >> 4; cx++) {
-                level.getChunk(cx, cz);
-            }
-        }
+        generate(level, origin, WITH_SKIRT);
+        generate(level, origin, ImportedMansion.CHANGED);
         LOGGER.info("Terreno gerado em {} s", (System.currentTimeMillis() - start) / 1000);
         int from = -SKIRT;
         int to = VillageCanvas.SIZE + SKIRT;
@@ -107,7 +124,9 @@ public final class VillagePlacer {
                         if (d <= VillageLayout.WALL) {
                             column(level, canvas, origin, x, z, pos);
                         } else if (d <= VillageLayout.WALL + SKIRT) {
-                            slope(level, origin, x, z, d - VillageLayout.WALL, pos);
+                            boolean road = Math.abs(x - VillageCanvas.CENTER) <= 3 && z > VillageCanvas.CENTER
+                                    || Math.abs(z - VillageLayout.GATE_Z) <= 3;
+                            slope(level, origin, x, z, d - VillageLayout.WALL, road, pos);
                         }
                     }
                 }
@@ -117,7 +136,9 @@ public final class VillagePlacer {
         signs(level, canvas, origin, VillageCanvas.Area.ALL);
         ClanSymbol.hang(level, canvas, origin);
         VillageSymbol.hang(level, canvas, origin);
-        finishLight(level, origin);
+        ImportedMansion.build(level, origin);
+        finishLight(level, origin, WITH_SKIRT);
+        finishLight(level, origin, ImportedMansion.CHANGED);
         int people = npcs(level, canvas, origin, VillageCanvas.Area.ALL);
         LOGGER.info("Vila pronta em {} s, com {} moradores.", (System.currentTimeMillis() - start) / 1000, people);
     }
@@ -126,13 +147,10 @@ public final class VillagePlacer {
      * Espera a luz ficar pronta, porque ela é calculada em outra thread. Sem isso o jogador recebe os chunks
      * antes da hora e vê áreas pretas até reabrir o mundo. Quem já está por perto recebe os chunks de novo.
      */
-    private static void finishLight(ServerLevel level, BlockPos origin) {
+    static void finishLight(ServerLevel level, BlockPos origin, VillageCanvas.Area area) {
         var chunkSource = level.getChunkSource();
         var light = chunkSource.getLightEngine();
-        int margin = SKIRT + 16;
-        List<ChunkPos> chunks = ChunkPos.rangeClosed(
-                ChunkPos.containing(origin.offset(-margin, 0, -margin)),
-                ChunkPos.containing(origin.offset(VillageCanvas.SIZE + margin, 0, VillageCanvas.SIZE + margin))).toList();
+        List<ChunkPos> chunks = chunks(origin, area);
         CompletableFuture<?> done = CompletableFuture.allOf(chunks.stream()
                 .map(chunk -> light.waitForPendingTasks(chunk.x(), chunk.z())).toArray(CompletableFuture[]::new));
         long start = System.nanoTime();
@@ -171,7 +189,7 @@ public final class VillagePlacer {
     }
 
     /** Preenche água ou vazio até achar chão firme. */
-    private static void fillBelow(ServerLevel level, int wx, int y, int wz, BlockPos.MutableBlockPos pos) {
+    static void fillBelow(ServerLevel level, int wx, int y, int wz, BlockPos.MutableBlockPos pos) {
         for (int i = 0; i < 48 && y > level.getMinY(); i++, y--) {
             if (level.getBlockState(pos.set(wx, y, wz)).blocksMotion()) {
                 return;
@@ -184,14 +202,20 @@ public final class VillagePlacer {
         return state.blocksMotion() && !state.is(BlockTags.LOGS) && !state.is(BlockTags.LEAVES);
     }
 
-    private static void slope(ServerLevel level, BlockPos origin, int x, int z, double distance, BlockPos.MutableBlockPos pos) {
+    /** Altura do chão, sem contar água e árvores. */
+    static int naturalGround(ServerLevel level, int wx, int wz, BlockPos.MutableBlockPos pos) {
+        int y = level.getHeight(Heightmap.Types.WORLD_SURFACE, wx, wz);
+        while (y > level.getMinY() && !isGround(level.getBlockState(pos.set(wx, y, wz)))) {
+            y--;
+        }
+        return y;
+    }
+
+    static void slope(ServerLevel level, BlockPos origin, int x, int z, double distance, boolean road, BlockPos.MutableBlockPos pos) {
         int wx = origin.getX() + x;
         int wz = origin.getZ() + z;
         int top = level.getHeight(Heightmap.Types.WORLD_SURFACE, wx, wz);
-        int natural = top;
-        while (natural > level.getMinY() && !isGround(level.getBlockState(pos.set(wx, natural, wz)))) {
-            natural--;
-        }
+        int natural = naturalGround(level, wx, wz, pos);
         double t = Math.min(1, distance / SKIRT);
         t = t * t * (3 - 2 * t);
         int target = (int) Math.round(origin.getY() + (natural - origin.getY()) * t);
@@ -207,8 +231,6 @@ public final class VillagePlacer {
         }
         boolean dirt = surface.is(BlockTags.DIRT) || surface.is(Blocks.GRASS_BLOCK) || surface.is(BlockTags.BASE_STONE_OVERWORLD);
         boolean submerged = target < level.getSeaLevel() - 1;
-        boolean road = Math.abs(x - VillageCanvas.CENTER) <= 3 && z > VillageCanvas.CENTER
-                || Math.abs(z - VillageLayout.GATE_Z) <= 3;
         BlockState cover = road && !submerged ? Blocks.DIRT_PATH.defaultBlockState()
                 : submerged ? Blocks.SAND.defaultBlockState()
                 : dirt ? Blocks.GRASS_BLOCK.defaultBlockState() : surface;

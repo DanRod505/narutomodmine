@@ -28,6 +28,10 @@ O nome do próprio mod fica em `gradle.properties` (`mod_name`).
 Vilas criadas antes da versão 0.1.7 ganham a sede sozinhas, na avenida leste, se o quarteirão ainda estiver como a
 vila foi criada. Se houver qualquer mudança ali, nada é alterado e o jogo avisa.
 
+A mansão do lado de fora do portão leste vem de um arquivo do Dalton
+(`src/main/resources/data/projetoshinobi/construcoes/mansao.schem`), copiado como está. Vilas novas já nascem com ela.
+Nas anteriores à versão 0.1.8, `/vila mansao` explica o que será apagado e `/vila mansao confirmar` constrói.
+
 ## Desenvolver
 
 - `./gradlew runClient` abre o jogo com o mod.

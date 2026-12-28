@@ -206,6 +206,11 @@ public final class VillageLayout {
         }
     }
 
+    static Block avenue(int x, int z, boolean edge) {
+        int roll = Math.floorMod(x * 7919 ^ z * 6841, 10);
+        return edge ? Blocks.STONE_BRICKS : roll < 6 ? Blocks.POLISHED_ANDESITE : roll < 9 ? Blocks.ANDESITE : Blocks.STONE;
+    }
+
     private void pave(int x, int z, boolean avenue, boolean edge) {
         if (isWater(c, x, z)) {
             return;
@@ -213,7 +218,7 @@ public final class VillageLayout {
         int roll = Math.floorMod(x * 7919 ^ z * 6841, 10);
         Block block;
         if (avenue) {
-            block = edge ? Blocks.STONE_BRICKS : roll < 6 ? Blocks.POLISHED_ANDESITE : roll < 9 ? Blocks.ANDESITE : Blocks.STONE;
+            block = avenue(x, z, edge);
         } else {
             block = edge ? Blocks.PACKED_MUD : roll < 9 ? Blocks.DIRT_PATH : Blocks.PACKED_MUD;
         }
