@@ -10,7 +10,6 @@ public enum NpcLook implements StringRepresentable {
     GUARD_A(3, Part.PLATE, Part.SCARF),
     GUARD_B(3, Part.PLATE, Part.PONYTAIL),
     SENSEI(3, Part.PLATE, Part.SCROLL),
-    COOK(3),
     MERCHANT(3, Part.SCROLL, Part.ROBE),
     BATH_KEEPER(3, Part.ROBE, Part.PONYTAIL),
     MONK(3, Part.ROBE, Part.KASA),
@@ -26,10 +25,27 @@ public enum NpcLook implements StringRepresentable {
     BAMBOO_A(3, Part.KASA, Part.SCARF),
     BAMBOO_B(3, Part.PLATE, Part.PONYTAIL),
     DAWN_A(3, Part.SCARF),
-    DAWN_B(3, Part.ROBE, Part.PONYTAIL);
+    DAWN_B(3, Part.ROBE, Part.PONYTAIL),
+    // Personagens com skin feita pelo Dalton, no formato comum de jogador (64x64).
+    TEUCHI(3),
+    IRUKA(3),
+    IZUMO(3),
+    // Ninjas com as roupas dessas skins e outro rosto (tools/gerar_ninjas.py).
+    NOBORU(3),
+    FUMIKA(3),
+    RENZO(3),
+    ORIE(3),
+    YASUO(3),
+    SAYURI(3),
+    MASARU(3),
+    CHISATO(3);
 
     /** Peças extras do modelo, além do corpo humano básico. */
     public enum Part { ROBE, PONYTAIL, SCARF, PLATE, SCROLL, KASA }
+
+    /** Ninjas que circulam pelas ruas, um de cada na vila. */
+    public static final java.util.List<NpcLook> NINJAS = java.util.List.of(
+            NOBORU, FUMIKA, RENZO, ORIE, YASUO, SAYURI, MASARU, CHISATO);
 
     private final String id = name().toLowerCase(Locale.ROOT);
     private final int lines;
@@ -58,7 +74,12 @@ public enum NpcLook implements StringRepresentable {
     }
 
     public boolean isGuard() {
-        return this == GUARD_A || this == GUARD_B;
+        return this == GUARD_A || this == GUARD_B || this == IZUMO;
+    }
+
+    /** Skin de jogador comum, com segunda camada e braços e pernas independentes. */
+    public boolean usesPlayerSkin() {
+        return ordinal() >= TEUCHI.ordinal();
     }
 
     @Override

@@ -14,7 +14,8 @@ import net.minecraft.world.level.saveddata.SavedDataType;
 /** Guarda no save onde a vila foi construída. */
 public class VillageData extends SavedData {
     private static final Codec<VillageData> CODEC = RecordCodecBuilder.create(i -> i.group(
-            BlockPos.CODEC.optionalFieldOf("origin").forGetter(d -> d.origin)
+            BlockPos.CODEC.optionalFieldOf("origin").forGetter(d -> d.origin),
+            Codec.INT.optionalFieldOf("ninjas", 0).forGetter(d -> d.ninjas)
     ).apply(i, VillageData::new));
 
     public static final SavedDataType<VillageData> TYPE = new SavedDataType<>(
@@ -22,13 +23,16 @@ public class VillageData extends SavedData {
 
     /** Canto noroeste da vila, na altura da camada de grama. */
     private Optional<BlockPos> origin;
+    /** Quantos dos ninjas com nome próprio já estão na vila. */
+    private int ninjas;
 
     public VillageData() {
-        this(Optional.empty());
+        this(Optional.empty(), 0);
     }
 
-    private VillageData(Optional<BlockPos> origin) {
+    private VillageData(Optional<BlockPos> origin, int ninjas) {
         this.origin = origin;
+        this.ninjas = ninjas;
     }
 
     public static VillageData get(ServerLevel level) {
@@ -41,6 +45,15 @@ public class VillageData extends SavedData {
 
     public void setOrigin(BlockPos pos) {
         this.origin = Optional.of(pos.immutable());
+        setDirty();
+    }
+
+    public int ninjas() {
+        return ninjas;
+    }
+
+    public void setNinjas(int count) {
+        this.ninjas = count;
         setDirty();
     }
 

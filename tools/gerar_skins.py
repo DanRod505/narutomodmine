@@ -149,7 +149,6 @@ draw("leader", "media", "e6e6ee", "1f5f68", "20343c", "e0a93a", eyes="2f7f7a", h
 draw("guard_a", "clara", "3b2a20", "3a4a5a", "26313d", "e8932c", scarf="2f7f7a", sleeves="26313d")
 draw("guard_b", "escura", "1d1a1c", "3a4a5a", "26313d", "e8932c", hairstyle="longo", sleeves="26313d")
 draw("sensei", "clara", "7b7f88", "4f6b4a", "2f3a30", "d9d2c0", beard="8b8f98", belt="6b4a2c")
-draw("cook", "media", "2a2322", "f0ece2", "39424e", "3f6fae", hairstyle="curto", beard="2a2322", apron="3f6fae")
 draw("merchant", "clara", "8a5a30", "7a4a86", "3c2c4a", "e6c25a", robe="693e74", beard="8a5a30")
 draw("bath_keeper", "palida", "6a3a2a", "7fc4c0", "f0ece2", "ffffff", hairstyle="franja", robe="6db3b0")
 draw("monk", "escura", "3a3030", "c98a3a", "7a4a22", "5a3a22", bald=True, robe="b87c32")
