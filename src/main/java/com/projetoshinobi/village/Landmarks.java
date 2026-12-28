@@ -251,7 +251,7 @@ public final class Landmarks {
         }
         c.set(cx, 10, cz, Blocks.CAMPFIRE);
         f.wallSign(1, 2, d, "", Names.RAMEN, "", "");
-        f.npc(w / 2, 1, 3, NpcLook.ICHIRAKU, 2, Names.ICHIRAKU);
+        f.npc(w / 2, 1, 3, NpcLook.TEUCHI, 2, Names.TEUCHI);
         f.npc(w / 2 + 1, 1, d + 2, NpcLook.CIVILIAN_A, 6);
         f.npc(w / 2 - 3, 1, d + 2, NpcLook.CHILD_A, 8);
     }

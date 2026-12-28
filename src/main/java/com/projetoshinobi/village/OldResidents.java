@@ -13,7 +13,8 @@ import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
 
 /**
  * Mundos criados até a versão 0.1.1: o cozinheiro, o professor da academia e um guarda do portão principal
- * viram Ichiraku, Iruka e Izumo quando são carregados do save.
+ * viram Teuchi, Iruka e Izumo quando são carregados do save.
+ * A 0.1.2 chamava o Teuchi por outro nome, e ele também é trocado.
  */
 @EventBusSubscriber(modid = ProjetoShinobi.MOD_ID)
 final class OldResidents {
@@ -26,8 +27,8 @@ final class OldResidents {
             return;
         }
         String name = nameKey(npc);
-        if (Names.OLD_COOK.equals(name)) {
-            become(npc, NpcLook.ICHIRAKU, Names.ICHIRAKU);
+        if (Names.OLD_COOK.equals(name) || Names.OLD_RAMEN_OWNER.equals(name)) {
+            become(npc, NpcLook.TEUCHI, Names.TEUCHI);
         } else if (Names.OLD_SENSEI.equals(name)) {
             become(npc, NpcLook.IRUKA, Names.IRUKA);
         } else if (npc.getLook() == NpcLook.GUARD_B && keepsMainGate(level, npc)) {

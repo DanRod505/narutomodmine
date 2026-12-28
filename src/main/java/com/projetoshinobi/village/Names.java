@@ -20,13 +20,14 @@ public final class Names {
     public static final String CLAN_HERON = ROOT + "cla.garca";
     public static final String CLAN_BAMBOO = ROOT + "cla.bambu";
     public static final String CLAN_DAWN = ROOT + "cla.aurora";
-    public static final String ICHIRAKU = ROOT + "npc.ichiraku";
+    public static final String TEUCHI = ROOT + "npc.teuchi";
     public static final String IRUKA = ROOT + "npc.iruka";
     public static final String IZUMO = ROOT + "npc.izumo";
 
-    /** Chaves usadas até a versão 0.1.1. Só servem para reconhecer moradores de mundos antigos. */
+    /** Chaves de versões antigas. Só servem para reconhecer moradores de mundos já criados. */
     static final String OLD_COOK = ROOT + "npc.cozinheiro";
     static final String OLD_SENSEI = ROOT + "npc.sensei";
+    static final String OLD_RAMEN_OWNER = ROOT + "npc.ichiraku";
 
     /** Ordem dos argumentos %1$s, %2$s... disponíveis em todas as falas. */
     public static final String[] DIALOGUE_ARGS = {

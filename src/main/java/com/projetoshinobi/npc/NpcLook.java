@@ -27,7 +27,7 @@ public enum NpcLook implements StringRepresentable {
     DAWN_A(3, Part.SCARF),
     DAWN_B(3, Part.ROBE, Part.PONYTAIL),
     // Personagens com skin feita pelo Dalton, no formato comum de jogador (64x64).
-    ICHIRAKU(3),
+    TEUCHI(3),
     IRUKA(3),
     IZUMO(3);
 
@@ -66,7 +66,7 @@ public enum NpcLook implements StringRepresentable {
 
     /** Skin de jogador comum, com segunda camada e braços e pernas independentes. */
     public boolean usesPlayerSkin() {
-        return this == ICHIRAKU || this == IRUKA || this == IZUMO;
+        return this == TEUCHI || this == IRUKA || this == IZUMO;
     }
 
     @Override
