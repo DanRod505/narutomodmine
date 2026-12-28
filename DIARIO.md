@@ -1,0 +1,35 @@
+# Diário
+
+O registro mais novo fica em cima. Cada vez ganha um registro, feito por quem trabalhou, no mesmo pull request.
+As regras estão no `AGENTS.md`.
+
+**Vez de:** quem o Dalton chamar depois de juntar o pull request deste registro.
+
+Modelo:
+
+```
+## AAAA-MM-DD, quem fez: assunto
+Situação: em andamento | encerrado
+- Feito:
+- Falta:
+- Não testado:
+```
+
+---
+
+## 2026-12-28, Claude: preparar o projeto para dois colaboradores
+Situação: encerrado
+- Feito: guia (`AGENTS.md`), este diário, pastas de `entregas/` e o conferidor `tools/verificar_entregas.py`. Nada muda
+  no jogo, que continua na versão 0.1.8.
+- Falta: o Dalton vai preencher a lista de nomes. Até lá, os nomes atuais são provisórios.
+- Não testado: o mod em servidor dedicado e com vários jogadores.
+
+## 2026-12-28, Claude: resumo das versões 0.1.0 a 0.1.8
+Situação: encerrado
+- Feito: vila inicial, luz corrigida ao criar o mundo, nomes longos em duas linhas nas placas, Teuchi, Iruka e Izumo com
+  as skins do Dalton, oito ninjas de rua, símbolo de clã no distrito da aurora, sede administrativa e a mansão
+  que o Dalton fez com o ChatGPT, do lado de fora do portão leste (pull requests 1 a 5).
+- Falta, na mansão: ela foi copiada como veio e tem defeitos conhecidos. Dois grupos de vidro soltos nos cantos da frente,
+  telhado do prédio central entrando no térreo das alas, nenhuma porta, parede escura atrás da cadeira do líder e barris
+  vazios.
+- Falta, no jogo: missões, promoções e virar líder. Os balcões e o quadro da sede já têm lugar para isso.

@@ -34,8 +34,11 @@ Nas anteriores à versão 0.1.8, `/vila mansao` explica o que será apagado e `/
 
 ## Desenvolver
 
+Quem for trabalhar no projeto, pessoa ou assistente, começa pelo [AGENTS.md](AGENTS.md) e pelo [DIARIO.md](DIARIO.md).
+
 - `./gradlew runClient` abre o jogo com o mod.
 - `./gradlew build` gera o `.jar` em `build/libs`.
+- `python3 tools/verificar_entregas.py` confere construções, imagens, nomes e falas.
 - `python3 tools/gerar_skins.py` redesenha as skins dos moradores (precisa do Pillow).
   As de Teuchi, Iruka e Izumo foram feitas pelo Dalton e o script não mexe nelas.
 - `python3 tools/aplicar_simbolo.py` leva o símbolo de clã feito pelo Dalton (`tools/arte/simbolo_aurora.png`) para os
