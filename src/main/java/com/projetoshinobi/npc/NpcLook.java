@@ -29,10 +29,23 @@ public enum NpcLook implements StringRepresentable {
     // Personagens com skin feita pelo Dalton, no formato comum de jogador (64x64).
     TEUCHI(3),
     IRUKA(3),
-    IZUMO(3);
+    IZUMO(3),
+    // Ninjas com as roupas dessas skins e outro rosto (tools/gerar_ninjas.py).
+    NOBORU(3),
+    FUMIKA(3),
+    RENZO(3),
+    ORIE(3),
+    YASUO(3),
+    SAYURI(3),
+    MASARU(3),
+    CHISATO(3);
 
     /** Peças extras do modelo, além do corpo humano básico. */
     public enum Part { ROBE, PONYTAIL, SCARF, PLATE, SCROLL, KASA }
+
+    /** Ninjas que circulam pelas ruas, um de cada na vila. */
+    public static final java.util.List<NpcLook> NINJAS = java.util.List.of(
+            NOBORU, FUMIKA, RENZO, ORIE, YASUO, SAYURI, MASARU, CHISATO);
 
     private final String id = name().toLowerCase(Locale.ROOT);
     private final int lines;
@@ -66,7 +79,7 @@ public enum NpcLook implements StringRepresentable {
 
     /** Skin de jogador comum, com segunda camada e braços e pernas independentes. */
     public boolean usesPlayerSkin() {
-        return this == TEUCHI || this == IRUKA || this == IZUMO;
+        return ordinal() >= TEUCHI.ordinal();
     }
 
     @Override

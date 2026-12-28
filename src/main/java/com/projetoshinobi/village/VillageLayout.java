@@ -20,6 +20,8 @@ public final class VillageLayout {
     /** Posto do guarda do portão principal, do lado de dentro. */
     static final int GATE_POST_X = 172;
     static final int GATE_POST_Z = 334;
+    /** Distância que os moradores de rua se afastam do ponto de partida. */
+    static final int WALKER_RADIUS = 24;
     /** Retângulo das termas (x0, z0, x1, z1), onde a água cura. */
     public static final int[] SPRINGS = {226, 54, 275, 97};
 
@@ -495,6 +497,7 @@ public final class VillageLayout {
     /** Gente circulando pelas ruas, além de quem já tem posto fixo. */
     private void walkers() {
         int placed = 0;
+        int ninjas = 0;
         for (int attempt = 0; attempt < 2000 && placed < 34; attempt++) {
             int x = 20 + random.nextInt(VillageCanvas.SIZE - 40);
             int z = 20 + random.nextInt(VillageCanvas.SIZE - 40);
@@ -503,7 +506,13 @@ public final class VillageLayout {
                 continue;
             }
             NpcLook look = placed % 5 == 0 ? NpcLook.GUARD_A : placed % 5 == 1 ? NpcLook.GUARD_B : residentAt(x, z, random);
-            c.npcs.add(new VillageCanvas.NpcSpot(x, 1, z, look, 24, null));
+            // Os primeiros guardas de rua dão lugar aos ninjas com nome próprio.
+            String name = null;
+            if (look.isGuard() && ninjas < NpcLook.NINJAS.size()) {
+                look = NpcLook.NINJAS.get(ninjas++);
+                name = Names.ninja(look);
+            }
+            c.npcs.add(new VillageCanvas.NpcSpot(x, 1, z, look, WALKER_RADIUS, name));
             placed++;
         }
     }

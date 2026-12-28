@@ -1,5 +1,7 @@
 package com.projetoshinobi.village;
 
+import com.projetoshinobi.npc.NpcLook;
+
 /** Chaves da lista única de nomes: assets/projetoshinobi_nomes/lang/en_us.json. */
 public final class Names {
     private static final String ROOT = "nome.projetoshinobi.";
@@ -23,6 +25,11 @@ public final class Names {
     public static final String TEUCHI = ROOT + "npc.teuchi";
     public static final String IRUKA = ROOT + "npc.iruka";
     public static final String IZUMO = ROOT + "npc.izumo";
+
+    /** Nome de um dos {@link NpcLook#NINJAS}. */
+    public static String ninja(NpcLook look) {
+        return ROOT + "npc." + look.getSerializedName();
+    }
 
     /** Chaves de versões antigas. Só servem para reconhecer moradores de mundos já criados. */
     static final String OLD_COOK = ROOT + "npc.cozinheiro";

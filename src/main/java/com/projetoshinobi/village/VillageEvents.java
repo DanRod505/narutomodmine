@@ -2,6 +2,7 @@ package com.projetoshinobi.village;
 
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.projetoshinobi.ProjetoShinobi;
+import com.projetoshinobi.npc.NpcLook;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.core.BlockPos;
@@ -38,6 +39,7 @@ public final class VillageEvents {
         VillageData data = VillageData.get(level);
         VillagePlacer.build(level, origin);
         data.setOrigin(origin);
+        data.setNinjas(NpcLook.NINJAS.size());
         level.setRespawnData(LevelData.RespawnData.of(level.dimension(), data.spawn().orElseThrow(), 180, 0));
         level.getGameRules().set(GameRules.RESPAWN_RADIUS, 0, level.getServer());
     }

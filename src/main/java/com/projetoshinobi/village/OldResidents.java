@@ -14,6 +14,7 @@ import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
 /**
  * Mundos criados até a versão 0.1.1: o cozinheiro, o professor da academia e um guarda do portão principal
  * viram Teuchi, Iruka e Izumo quando são carregados do save.
+ * Os primeiros guardas de rua a carregar viram os ninjas com nome próprio.
  * A 0.1.2 chamava o Teuchi por outro nome, e ele também é trocado.
  */
 @EventBusSubscriber(modid = ProjetoShinobi.MOD_ID)
@@ -33,6 +34,13 @@ final class OldResidents {
             become(npc, NpcLook.IRUKA, Names.IRUKA);
         } else if (npc.getLook() == NpcLook.GUARD_B && keepsMainGate(level, npc)) {
             become(npc, NpcLook.IZUMO, Names.IZUMO);
+        } else if (npc.getLook().isGuard() && npc.getHomeRadius() == VillageLayout.WALKER_RADIUS) {
+            VillageData data = VillageData.get(level);
+            if (data.origin().isPresent() && data.ninjas() < NpcLook.NINJAS.size()) {
+                NpcLook ninja = NpcLook.NINJAS.get(data.ninjas());
+                become(npc, ninja, Names.ninja(ninja));
+                data.setNinjas(data.ninjas() + 1);
+            }
         }
     }
 
