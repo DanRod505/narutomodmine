@@ -1,0 +1,7 @@
+{
+  "required": true,
+  "package": "com.projetoshinobi.client.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": ["AbstractSignRendererMixin"],
+  "injectors": { "defaultRequire": 1 }
+}
