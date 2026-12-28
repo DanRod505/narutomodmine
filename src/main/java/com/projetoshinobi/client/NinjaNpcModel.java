@@ -89,6 +89,8 @@ public class NinjaNpcModel extends HumanoidModel<NinjaNpcRenderState> {
         ponytail.visible = look.has(NpcLook.Part.PONYTAIL);
         plate.visible = look.has(NpcLook.Part.PLATE);
         scarf.visible = look.has(NpcLook.Part.SCARF);
+        // A ponta do cachecol cobriria o símbolo do clã nas costas.
+        scarfTail.visible = look != NpcLook.DAWN_A;
         scroll.visible = look.has(NpcLook.Part.SCROLL);
         robe.visible = look.has(NpcLook.Part.ROBE);
         float sway = Mth.sin(state.ageInTicks * 0.08F) * 0.05F;

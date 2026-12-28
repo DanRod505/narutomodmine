@@ -1,6 +1,7 @@
 {
   "entity.projetoshinobi.ninja_npc": "Morador da vila",
   "npc.projetoshinobi.formato": "<%1$s> %2$s",
+  "estandarte.projetoshinobi.simbolo_aurora.white": "Símbolo do clã",
   "comando.projetoshinobi.sem_vila": "Este mundo ainda não tem vila. Use /vila construir.",
   "comando.projetoshinobi.ja_existe": "Este mundo já tem uma vila. Use /vila ir.",
   "comando.projetoshinobi.pronta": "%s está pronta. Use /vila ir para visitar.",

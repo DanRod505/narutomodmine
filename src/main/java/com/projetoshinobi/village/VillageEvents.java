@@ -26,11 +26,17 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 public final class VillageEvents {
     private VillageEvents() {}
 
-    /** Mundo novo: ergue a vila antes de o jogador entrar. Mundos antigos usam o comando. */
+    /** Mundo novo: ergue a vila antes de o jogador entrar. Vila antiga: recebe o símbolo do clã, uma vez. */
     @SubscribeEvent
     static void onServerStarted(ServerStartedEvent event) {
         ServerLevel level = event.getServer().overworld();
-        if (level.getGameTime() == 0 && VillageData.get(level).origin().isEmpty()) {
+        VillageData data = VillageData.get(level);
+        if (data.origin().isPresent()) {
+            if (!data.hasClanSymbol()) {
+                ClanSymbol.addToOldVillage(level, data.origin().get());
+                data.markClanSymbol();
+            }
+        } else if (level.getGameTime() == 0) {
             create(level, VillagePlacer.findSite(level, level.getRespawnData().pos()));
         }
     }
@@ -40,6 +46,7 @@ public final class VillageEvents {
         VillagePlacer.build(level, origin);
         data.setOrigin(origin);
         data.setNinjas(NpcLook.NINJAS.size());
+        data.markClanSymbol();
         level.setRespawnData(LevelData.RespawnData.of(level.dimension(), data.spawn().orElseThrow(), 180, 0));
         level.getGameRules().set(GameRules.RESPAWN_RADIUS, 0, level.getServer());
     }

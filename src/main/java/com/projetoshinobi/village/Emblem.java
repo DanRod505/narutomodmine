@@ -15,9 +15,9 @@ public enum Emblem {
     /** Broto de bambu com duas folhas. */
     BAMBOO(Blocks.GREEN_CONCRETE, Blocks.LIME_CONCRETE, Blocks.YELLOW_CONCRETE,
             ".........", ".##.+....", ".####....", "...#+.##.", "....+###.", "....+#...", "..+++....", "....+....", "........."),
-    /** Meio sol nascendo no horizonte. */
+    /** Fundo liso: o símbolo deste clã é o desenho do Dalton, pendurado por {@link ClanSymbol}. */
     DAWN(Blocks.PINK_CONCRETE, Blocks.ORANGE_CONCRETE, Blocks.YELLOW_CONCRETE,
-            "....#....", ".#..#..#.", "..#...#..", "...+++...", "#.+++++.#", "..+++++..", "#########", ".........", "..#####..");
+            ".........", ".........", ".........", ".........", ".........", ".........", ".........", ".........", ".........");
 
     private final Block background;
     private final Block shape;

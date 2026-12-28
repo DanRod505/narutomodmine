@@ -74,6 +74,7 @@ public final class VillageLayout {
         layout.landmarks();
         layout.houses();
         layout.lamps();
+        layout.dawnGate();
         layout.greenery();
         layout.walkers();
         return layout.c;
@@ -397,6 +398,9 @@ public final class VillageLayout {
                     Frame f = lot(x, z, w, d, front);
                     int floors = random.nextInt(5) < 3 ? 2 : 1;
                     Buildings.house(f, floors, styleAt(x, z), random);
+                    if (styleAt(x, z) == Style.DAWN) {
+                        ClanSymbol.house(f);
+                    }
                     for (int step = d + 1; step <= d + 2; step++) {
                         f.set(w / 2, 0, step, Blocks.STONE_BRICKS);
                     }
@@ -439,6 +443,13 @@ public final class VillageLayout {
                 c.set(PLAZA_X + o + 1, 1, PLAZA_Z + i * 15, Buildings.stairs(Blocks.SPRUCE_STAIRS, i > 0 ? Direction.SOUTH : Direction.NORTH));
             }
         }
+    }
+
+    /** Depois dos postes de luz, para a posição das casas continuar igual à das vilas antigas. */
+    private void dawnGate() {
+        Frame gate = lot(60, 204, 9, 1, Direction.NORTH);
+        gate.reserve(0);
+        ClanSymbol.gate(gate, Style.DAWN);
     }
 
     private void greenery() {

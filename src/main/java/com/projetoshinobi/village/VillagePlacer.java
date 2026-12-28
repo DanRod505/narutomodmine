@@ -110,6 +110,7 @@ public final class VillagePlacer {
         }
         connectShapes(level, canvas, origin, pos);
         signs(level, canvas, origin);
+        ClanSymbol.hang(level, canvas, origin);
         finishLight(level, origin);
         int people = npcs(level, canvas, origin);
         LOGGER.info("Vila pronta em {} s, com {} moradores.", (System.currentTimeMillis() - start) / 1000, people);

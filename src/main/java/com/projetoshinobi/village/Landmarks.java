@@ -575,6 +575,10 @@ public final class Landmarks {
         }
         // Painel ao lado da entrada, virado para a rua.
         emblem.panel(f, w - 13, 1, d - 3, s);
+        if (emblem == Emblem.DAWN) {
+            ClanSymbol.panel(f, w - 13, 1, d - 3);
+            ClanSymbol.hall(main);
+        }
         f.wallSign(w - 8, 1, d - 2, "", clan, "", "");
         main.wallSign(main.width / 2 - 2, 2, 13, "", clan, "", "");
         f.npc(w / 2, 1, 8, a, 4);
