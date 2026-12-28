@@ -9,6 +9,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.entity.decoration.painting.PaintingVariant;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import org.jspecify.annotations.Nullable;
 
@@ -37,6 +38,32 @@ public class VillageCanvas {
     /** Blocos do símbolo do clã, que também são levados para vilas já construídas. */
     public final List<BlockPos> symbolCells = new ArrayList<>();
 
+    /** Estandartes com o símbolo da vila. */
+    public final List<BlockPos> villageBanners = new ArrayList<>();
+    /** Área da sede administrativa, contando os lotes de casa que deram lugar a ela. */
+    public @Nullable Area headquarters;
+
+    /** Retângulo do desenho, com as bordas incluídas. */
+    public record Area(int x0, int z0, int x1, int z1) {
+        public static final Area ALL = new Area(0, 0, SIZE - 1, SIZE - 1);
+
+        public boolean contains(int x, int z) {
+            return x >= x0 && z >= z0 && x <= x1 && z <= z1;
+        }
+
+        public boolean touches(Area other) {
+            return x0 <= other.x1 && other.x0 <= x1 && z0 <= other.z1 && other.z0 <= z1;
+        }
+
+        public Area union(Area other) {
+            return new Area(Math.min(x0, other.x0), Math.min(z0, other.z0), Math.max(x1, other.x1), Math.max(z1, other.z1));
+        }
+
+        public Area grow(int margin) {
+            return new Area(x0 - margin, z0 - margin, x1 + margin, z1 + margin);
+        }
+    }
+
     private final BlockState[] blocks = new BlockState[SIZE * SIZE * HEIGHT];
     private final boolean[] reserved = new boolean[SIZE * SIZE];
     private final boolean[] road = new boolean[SIZE * SIZE];
@@ -62,6 +89,13 @@ public class VillageCanvas {
     /** Devolve null onde nada foi desenhado (vira ar acima do chão e terra abaixo). */
     public @Nullable BlockState get(int x, int y, int z) {
         return inside(x, z) && y >= MIN_Y && y <= MAX_Y ? blocks[index(x, y, z)] : null;
+    }
+
+    /** O bloco que vai para o mundo, com ar, grama, terra ou pedra onde nada foi desenhado. */
+    public BlockState stateAt(int x, int y, int z) {
+        BlockState state = get(x, y, z);
+        return state != null ? state
+                : (y > 0 ? Blocks.AIR : y == 0 ? Blocks.GRASS_BLOCK : y > -4 ? Blocks.DIRT : Blocks.STONE).defaultBlockState();
     }
 
     public void clear(int x, int y, int z) {

@@ -128,6 +128,12 @@ public class Frame {
         }
     }
 
+    /** Estandarte com o símbolo da vila, preso no bloco atrás dele. */
+    void villageBanner(int x, int y, int z, Direction facing) {
+        set(x, y, z, Blocks.CYAN_WALL_BANNER.defaultBlockState().setValue(WallBannerBlock.FACING, facing));
+        canvas.villageBanners.add(new BlockPos(worldX(x, z), originY + y, worldZ(x, z)));
+    }
+
     /** Quadro preso no bloco atrás dele; x, y e z são o centro. */
     void painting(int x, int y, int z, Direction facing, ResourceKey<PaintingVariant> variant) {
         canvas.paintings.add(new VillageCanvas.PaintingSpot(worldX(x, z), originY + y, worldZ(x, z),

@@ -47,6 +47,7 @@ public final class VillageEvents {
         data.setOrigin(origin);
         data.setNinjas(NpcLook.NINJAS.size());
         data.markClanSymbol();
+        data.markHeadquarters(true);
         level.setRespawnData(LevelData.RespawnData.of(level.dimension(), data.spawn().orElseThrow(), 180, 0));
         level.getGameRules().set(GameRules.RESPAWN_RADIUS, 0, level.getServer());
     }
@@ -80,6 +81,22 @@ public final class VillageEvents {
                             Component.translatable(Names.VILLAGE)), true);
                     return 1;
                 }));
+        vila.then(Commands.literal("sede")
+                .executes(context -> {
+                    context.getSource().sendSuccess(() -> Component.translatable("comando.projetoshinobi.sede_aviso"), false);
+                    return 1;
+                })
+                .then(Commands.literal("confirmar").executes(context -> {
+                    ServerLevel level = context.getSource().getServer().overworld();
+                    VillageData data = VillageData.get(level);
+                    if (data.origin().isEmpty() || data.hasHeadquarters()) {
+                        context.getSource().sendFailure(Component.translatable(data.origin().isEmpty()
+                                ? "comando.projetoshinobi.sem_vila" : "comando.projetoshinobi.sede_existe"));
+                        return 0;
+                    }
+                    OldVillageHeadquarters.force();
+                    return 1;
+                })));
         event.getDispatcher().register(vila);
     }
 

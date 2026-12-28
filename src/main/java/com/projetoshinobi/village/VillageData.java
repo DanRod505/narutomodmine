@@ -13,10 +13,16 @@ import net.minecraft.world.level.saveddata.SavedDataType;
 
 /** Guarda no save onde a vila foi construída. */
 public class VillageData extends SavedData {
+    /** Situação da sede administrativa em vilas feitas antes dela. */
+    private static final String WAITING = "esperando";
+    private static final String BUILT = "pronta";
+    private static final String REFUSED = "terreno_mexido";
+
     private static final Codec<VillageData> CODEC = RecordCodecBuilder.create(i -> i.group(
             BlockPos.CODEC.optionalFieldOf("origin").forGetter(d -> d.origin),
             Codec.INT.optionalFieldOf("ninjas", 0).forGetter(d -> d.ninjas),
-            Codec.BOOL.optionalFieldOf("simbolo_do_cla", false).forGetter(d -> d.clanSymbol)
+            Codec.BOOL.optionalFieldOf("simbolo_do_cla", false).forGetter(d -> d.clanSymbol),
+            Codec.STRING.optionalFieldOf("sede", WAITING).forGetter(d -> d.headquarters)
     ).apply(i, VillageData::new));
 
     public static final SavedDataType<VillageData> TYPE = new SavedDataType<>(
@@ -28,12 +34,14 @@ public class VillageData extends SavedData {
     private int ninjas;
     /** Se o distrito da aurora já tem o símbolo do clã. */
     private boolean clanSymbol;
+    private String headquarters;
 
     public VillageData() {
-        this(Optional.empty(), 0, false);
+        this(Optional.empty(), 0, false, WAITING);
     }
 
-    private VillageData(Optional<BlockPos> origin, int ninjas, boolean clanSymbol) {
+    private VillageData(Optional<BlockPos> origin, int ninjas, boolean clanSymbol, String headquarters) {
+        this.headquarters = headquarters;
         this.origin = origin;
         this.ninjas = ninjas;
         this.clanSymbol = clanSymbol;
@@ -67,6 +75,19 @@ public class VillageData extends SavedData {
 
     public void markClanSymbol() {
         this.clanSymbol = true;
+        setDirty();
+    }
+
+    public boolean hasHeadquarters() {
+        return BUILT.equals(headquarters);
+    }
+
+    public boolean waitsForHeadquarters() {
+        return origin.isPresent() && WAITING.equals(headquarters);
+    }
+
+    public void markHeadquarters(boolean built) {
+        this.headquarters = built ? BUILT : REFUSED;
         setDirty();
     }
 

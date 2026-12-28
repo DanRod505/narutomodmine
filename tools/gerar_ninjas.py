@@ -203,3 +203,8 @@ for i in range(2, 6):
     for j in range(3, 7):
         chisato.top(i, j, chisato.hair, 1)
 chisato.dots([(0, 0), (0, 3), (0, 4), (1, 0)], "e9e6ea").save()
+
+# Guarda de elite da sede: capuz e meia máscara lisos, com o mesmo colete.
+(Ninja("elite_guard", "izumo", "media", "1d2026", cloth="1d2026", back_symbol=False, band="1d2026", eyes="5a4a3a")
+ .crown([8] * 8, 8).fringe([3, 1, 1, 1, 1, 1, 1, 3]).beard("262a32").dots([(x, 5) for x in range(8)], "262a32")
+ .dots([(3, 6), (4, 6)], "262a32").band().save())

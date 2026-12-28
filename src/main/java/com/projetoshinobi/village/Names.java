@@ -9,6 +9,8 @@ public final class Names {
     public static final String VILLAGE = ROOT + "vila";
     public static final String LEADER = ROOT + "lider";
     public static final String MANSION = ROOT + "mansao";
+    /** Sede administrativa, onde fica o gabinete de quem lidera a vila. */
+    public static final String HEADQUARTERS = ROOT + "sede";
     public static final String RAMEN = ROOT + "ramen";
     public static final String TRAINING = ROOT + "treinamento";
     public static final String SPRINGS = ROOT + "termas";
@@ -39,7 +41,8 @@ public final class Names {
     /** Ordem dos argumentos %1$s, %2$s... disponíveis em todas as falas. */
     public static final String[] DIALOGUE_ARGS = {
             VILLAGE, LEADER, RAMEN, MANSION, TRAINING, SPRINGS, ACADEMY, SHRINE,
-            CLAN_FORGE, CLAN_HERON, CLAN_BAMBOO, CLAN_DAWN, TOWER, MARKET
+            CLAN_FORGE, CLAN_HERON, CLAN_BAMBOO, CLAN_DAWN, TOWER, MARKET,
+            HEADQUARTERS
     };
 
     private Names() {}

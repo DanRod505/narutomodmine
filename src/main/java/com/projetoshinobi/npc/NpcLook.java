@@ -26,6 +26,9 @@ public enum NpcLook implements StringRepresentable {
     BAMBOO_B(3, Part.PLATE, Part.PONYTAIL),
     DAWN_A(3, Part.SCARF),
     DAWN_B(3, Part.ROBE, Part.PONYTAIL),
+    // Quem trabalha na sede administrativa.
+    CLERK(3, Part.ROBE, Part.PONYTAIL),
+    ARCHIVIST(3, Part.ROBE, Part.SCROLL),
     // Personagens com skin feita pelo Dalton, no formato comum de jogador (64x64).
     TEUCHI(3),
     IRUKA(3),
@@ -38,7 +41,9 @@ public enum NpcLook implements StringRepresentable {
     YASUO(3),
     SAYURI(3),
     MASARU(3),
-    CHISATO(3);
+    CHISATO(3),
+    // Guarda que protege a sede e o subsolo dela.
+    ELITE_GUARD(3);
 
     /** Peças extras do modelo, além do corpo humano básico. */
     public enum Part { ROBE, PONYTAIL, SCARF, PLATE, SCROLL, KASA }
