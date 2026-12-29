@@ -1,0 +1,49 @@
+{
+  "variants": {
+    "apoio=cheio,facing=north": {
+      "model": "projetoshinobi:block/escrivaninha"
+    },
+    "apoio=cheio,facing=east": {
+      "model": "projetoshinobi:block/escrivaninha",
+      "y": 90
+    },
+    "apoio=cheio,facing=south": {
+      "model": "projetoshinobi:block/escrivaninha",
+      "y": 180
+    },
+    "apoio=cheio,facing=west": {
+      "model": "projetoshinobi:block/escrivaninha",
+      "y": 270
+    },
+    "apoio=mesa,facing=north": {
+      "model": "projetoshinobi:block/escrivaninha_mesa"
+    },
+    "apoio=mesa,facing=east": {
+      "model": "projetoshinobi:block/escrivaninha_mesa",
+      "y": 90
+    },
+    "apoio=mesa,facing=south": {
+      "model": "projetoshinobi:block/escrivaninha_mesa",
+      "y": 180
+    },
+    "apoio=mesa,facing=west": {
+      "model": "projetoshinobi:block/escrivaninha_mesa",
+      "y": 270
+    },
+    "apoio=laje,facing=north": {
+      "model": "projetoshinobi:block/escrivaninha_laje"
+    },
+    "apoio=laje,facing=east": {
+      "model": "projetoshinobi:block/escrivaninha_laje",
+      "y": 90
+    },
+    "apoio=laje,facing=south": {
+      "model": "projetoshinobi:block/escrivaninha_laje",
+      "y": 180
+    },
+    "apoio=laje,facing=west": {
+      "model": "projetoshinobi:block/escrivaninha_laje",
+      "y": 270
+    }
+  }
+}

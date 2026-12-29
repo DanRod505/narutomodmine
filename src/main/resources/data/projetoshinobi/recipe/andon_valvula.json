@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "W": "#minecraft:planks",
+    "P": "minecraft:paper",
+    "G": "minecraft:glowstone_dust",
+    "C": "minecraft:copper_ingot"
+  },
+  "pattern": [
+    "WPW",
+    "PGP",
+    "WCW"
+  ],
+  "result": {
+    "id": "projetoshinobi:andon_valvula",
+    "count": 2
+  }
+}

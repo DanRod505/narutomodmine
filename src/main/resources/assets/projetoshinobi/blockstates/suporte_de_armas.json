@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "projetoshinobi:block/suporte_de_armas"
+    },
+    "facing=east": {
+      "model": "projetoshinobi:block/suporte_de_armas",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "projetoshinobi:block/suporte_de_armas",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "projetoshinobi:block/suporte_de_armas",
+      "y": 270
+    }
+  }
+}

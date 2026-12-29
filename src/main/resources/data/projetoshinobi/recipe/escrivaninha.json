@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "W": "#minecraft:planks",
+    "B": "minecraft:gold_nugget",
+    "C": "minecraft:copper_ingot"
+  },
+  "pattern": [
+    "WWW",
+    "BCB",
+    "W W"
+  ],
+  "result": {
+    "id": "projetoshinobi:escrivaninha",
+    "count": 2
+  }
+}

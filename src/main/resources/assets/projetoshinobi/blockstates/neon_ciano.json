@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "projetoshinobi:block/neon_ciano"
+    },
+    "facing=east": {
+      "model": "projetoshinobi:block/neon_ciano",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "projetoshinobi:block/neon_ciano",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "projetoshinobi:block/neon_ciano",
+      "y": 270
+    }
+  }
+}

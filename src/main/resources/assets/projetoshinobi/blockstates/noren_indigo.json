@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "projetoshinobi:block/noren_indigo"
+    },
+    "facing=east": {
+      "model": "projetoshinobi:block/noren_indigo",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "projetoshinobi:block/noren_indigo",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "projetoshinobi:block/noren_indigo",
+      "y": 270
+    }
+  }
+}

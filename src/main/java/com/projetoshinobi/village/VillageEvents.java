@@ -109,6 +109,12 @@ public final class VillageEvents {
         vila.then(Commands.literal("mansao")
                 .executes(context -> mansion(context.getSource(), false))
                 .then(Commands.literal("confirmar").executes(context -> mansion(context.getSource(), true))));
+        vila.then(Commands.literal("placas")
+                .executes(context -> RoomSigns.command(context.getSource(), false))
+                .then(Commands.literal("confirmar").executes(context -> RoomSigns.command(context.getSource(), true))));
+        vila.then(Commands.literal("interiores")
+                .executes(context -> Interiors.command(context.getSource(), false))
+                .then(Commands.literal("confirmar").executes(context -> Interiors.command(context.getSource(), true))));
         event.getDispatcher().register(vila);
     }
 

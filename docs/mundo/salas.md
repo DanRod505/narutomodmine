@@ -1,0 +1,55 @@
+# Índice de ambientes · Mundo Ninja
+
+Cada placa tem um código permanente. M identifica a mansão e A identifica a Academia. O mesmo código em dois acessos indica um único ambiente. Use o código ao registrar mudanças no diário.
+
+## Antes de decorar
+
+1. Localize o código na entrada e confirme a altura do piso. As coordenadas são absolutas na seed 260190. A coluna das placas indica o bloco da placa, não um ponto de teleporte.
+2. As faixas indicam áreas de referência. Confira as paredes curvas, estantes, passagens e escadas no jogo antes de editar. Evite preencher a caixa inteira de uma sala ou de uma torre. Preserve as placas e seus suportes.
+3. Móveis, luz e acabamento ficam em [MansionInterior.java](../../src/main/java/com/projetoshinobi/village/MansionInterior.java) e [AcademyInterior.java](../../src/main/java/com/projetoshinobi/village/AcademyInterior.java), com um método por sala. Eles trabalham em um rascunho, e [Interiors.java](../../src/main/java/com/projetoshinobi/village/Interiors.java) só troca no mundo o bloco que ainda está como a construção original deixou. Paredes, andares e escadas continuam em [Academy.java](../../src/main/java/com/projetoshinobi/village/Academy.java), [Office.java](../../src/main/java/com/projetoshinobi/village/Office.java) e no esquema da mansão.
+4. Se mover um acesso, atualize [RoomSigns.java](../../src/main/java/com/projetoshinobi/village/RoomSigns.java), os dois idiomas e esta tabela. Não recicle códigos.
+
+## Trocar a mobília
+
+- Uma sala pode ser refeita no método dela. Quem preferir construir direto em `Academy` ou `Office` deve tirar o método da sala em `MansionInterior` ou `AcademyInterior`, para as duas mobílias não se misturarem.
+- Não ponha móveis sobre degraus, nem no caminho deles. As peças em pé descem sozinhas até a mesa baixa ou a laje que estiver embaixo (propriedade `apoio`, em `Support.java`). Uma peça nova desse tipo usa `standing(...)` em `ModBlocks` e entra em `STANDING`, no gerador.
+- Mundos já decorados só recebem a troca porque `Interiors.RELEASED` lista o que cada versão pôs. A lista de cada uma fica em `data/projetoshinobi/interiores/<versão>.gz`. Ao publicar outra mobília, acrescente a lista dela. O formato está em `Interiors.released()`: nomes dos blocos e, para cada bloco diferente da construção original, a posição a partir de `NorthAxis.BASE` e o número do nome.
+
+## Instalação
+
+Novos mundos da V2 recebem as placas durante a construção. Em um save V2 anterior, um operador pode consultar `/vila placas` e executar `/vila placas confirmar`. O comando não reconstrói prédios nem move móveis. Ele ignora locais ocupados, placas existentes e paredes incompatíveis. A etapa original do save continua registrada. Os códigos identificam a distribuição da etapa 4 em diante. Em versões mais antigas ou reformadas, confira a planta antes de confirmar.
+
+## Mansão
+
+| Código | Ambiente | Piso Y | Placas X, Y, Z | Referência |
+|---|---|---:|---|---|
+| M01 | Recepção | 97 | 458, 99, 477 / 470, 99, 471 / 454, 99, 441 | Entrada sul e balcão central. X 454–474, Z 440–476. |
+| M02 | Espera | 97 | 452, 99, 451 / 476, 99, 451 | Poltronas laterais. X 446–453 e 475–482, Z 451–462. |
+| M03 | Balcões de missões | 97 | 444, 99, 439 / 484, 99, 439 | Mesas laterais. X 439–449 e 479–489, Z 438–448. |
+| M04 | Biblioteca | 97 | 445, 99, 430 / 439, 99, 435 | Torre oeste, estantes e leitura. X 416–438, Z 416–442. |
+| M05 | Enfermaria | 97 | 483, 99, 430 / 489, 99, 435 | Torre leste com leitos. X 489–512, Z 416–446. |
+| M06 | Arquivo | 97 | 455, 99, 424 / 473, 99, 424 | Estantes ao norte das escadas. X 451–477, Z 423–425. |
+| M07 | Conselho | 110 | 454, 112, 438 / 474, 112, 440 | Mesa central e assessoria. X 445–483, Z 439–462. |
+| M08 | Sala de aula | 110 | 445, 112, 430 / 439, 112, 435 | Torre oeste, quadro e bancos. X 420–438, Z 420–442. |
+| M09 | Descanso | 110 | 483, 112, 430 / 489, 112, 435 | Torre leste, mesa e sofás. X 491–507, Z 420–442. |
+| M10 | Gabinete | 125 | 472, 127, 429 / 476, 127, 432 | Torre central, mesa e cadeira. X 450–478, Z 436–454. Preservar os mapas da mesa. |
+
+## Academia
+
+No prédio retangular, a ala oeste ocupa X 325–344 e a leste X 354–373. Nos pisos de aula e exames, Z 386–410. No piso intermediário, a metade norte usa Z 386–396 e a sul Z 398–410. Preserve o corredor e a escada entre as alas. A torre fica ao sul do corredor, centrada em X 349, Z 423.
+
+| Código | Ambiente | Piso Y | Placas X, Y, Z | Referência |
+|---|---|---:|---|---|
+| A01 | Recepção de missões | 97 | 346, 99, 434 / 352, 99, 411 | Torre central, térreo. Balcões dos dois lados da entrada. |
+| A02 | Sala de aula Oeste | 97 | 346, 99, 390 | Sala em degraus, ala oeste. |
+| A03 | Sala de aula Leste | 97 | 352, 99, 390 | Sala em degraus, ala leste. |
+| A04 | Dojo | 97 | 364, 99, 438 / 366, 99, 446 | Anexo leste. X 366–380, Z 430–458. Manter escada e mezanino. |
+| A05 | Ferramentas ninja | 97 | 331, 99, 432 / 329, 99, 437 | Anexo oeste. X 318–329, Z 430–439. |
+| A06 | Diretoria | 110 | 346, 112, 411 | Torre central. Mesa ao fundo, de frente para a entrada, estantes e sofás. |
+| A07 | Sala dos professores | 110 | 346, 112, 390 | Oeste, metade norte. |
+| A08 | Armazém | 110 | 352, 112, 390 | Leste, metade norte. Materiais esportivos. |
+| A09 | Entrevistas | 110 | 346, 112, 403 | Oeste, metade sul. |
+| A10 | Enfermaria | 110 | 352, 112, 403 | Leste, metade sul. Leitos e divisórias. |
+| A11 | Sala dos jounin | 123 | 346, 125, 411 | Torre central, mesa com orbe. |
+| A12 | Exames chuunin | 123 | 346, 125, 390 / 346, 125, 403 | Prova escrita, ala oeste. |
+| A13 | Sala de artes | 123 | 352, 125, 390 / 352, 125, 403 | Ateliê, ala leste. |

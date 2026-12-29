@@ -1,0 +1,94 @@
+{
+  "variants": {
+    "apoio=cheio,facing=north,half=lower": {
+      "model": "projetoshinobi:block/cavalete_lower"
+    },
+    "apoio=mesa,facing=north,half=lower": {
+      "model": "projetoshinobi:block/cavalete_lower_mesa"
+    },
+    "apoio=laje,facing=north,half=lower": {
+      "model": "projetoshinobi:block/cavalete_lower_laje"
+    },
+    "apoio=cheio,facing=east,half=lower": {
+      "model": "projetoshinobi:block/cavalete_lower",
+      "y": 90
+    },
+    "apoio=mesa,facing=east,half=lower": {
+      "model": "projetoshinobi:block/cavalete_lower_mesa",
+      "y": 90
+    },
+    "apoio=laje,facing=east,half=lower": {
+      "model": "projetoshinobi:block/cavalete_lower_laje",
+      "y": 90
+    },
+    "apoio=cheio,facing=south,half=lower": {
+      "model": "projetoshinobi:block/cavalete_lower",
+      "y": 180
+    },
+    "apoio=mesa,facing=south,half=lower": {
+      "model": "projetoshinobi:block/cavalete_lower_mesa",
+      "y": 180
+    },
+    "apoio=laje,facing=south,half=lower": {
+      "model": "projetoshinobi:block/cavalete_lower_laje",
+      "y": 180
+    },
+    "apoio=cheio,facing=west,half=lower": {
+      "model": "projetoshinobi:block/cavalete_lower",
+      "y": 270
+    },
+    "apoio=mesa,facing=west,half=lower": {
+      "model": "projetoshinobi:block/cavalete_lower_mesa",
+      "y": 270
+    },
+    "apoio=laje,facing=west,half=lower": {
+      "model": "projetoshinobi:block/cavalete_lower_laje",
+      "y": 270
+    },
+    "apoio=cheio,facing=north,half=upper": {
+      "model": "projetoshinobi:block/cavalete_upper"
+    },
+    "apoio=mesa,facing=north,half=upper": {
+      "model": "projetoshinobi:block/cavalete_upper_mesa"
+    },
+    "apoio=laje,facing=north,half=upper": {
+      "model": "projetoshinobi:block/cavalete_upper_laje"
+    },
+    "apoio=cheio,facing=east,half=upper": {
+      "model": "projetoshinobi:block/cavalete_upper",
+      "y": 90
+    },
+    "apoio=mesa,facing=east,half=upper": {
+      "model": "projetoshinobi:block/cavalete_upper_mesa",
+      "y": 90
+    },
+    "apoio=laje,facing=east,half=upper": {
+      "model": "projetoshinobi:block/cavalete_upper_laje",
+      "y": 90
+    },
+    "apoio=cheio,facing=south,half=upper": {
+      "model": "projetoshinobi:block/cavalete_upper",
+      "y": 180
+    },
+    "apoio=mesa,facing=south,half=upper": {
+      "model": "projetoshinobi:block/cavalete_upper_mesa",
+      "y": 180
+    },
+    "apoio=laje,facing=south,half=upper": {
+      "model": "projetoshinobi:block/cavalete_upper_laje",
+      "y": 180
+    },
+    "apoio=cheio,facing=west,half=upper": {
+      "model": "projetoshinobi:block/cavalete_upper",
+      "y": 270
+    },
+    "apoio=mesa,facing=west,half=upper": {
+      "model": "projetoshinobi:block/cavalete_upper_mesa",
+      "y": 270
+    },
+    "apoio=laje,facing=west,half=upper": {
+      "model": "projetoshinobi:block/cavalete_upper_laje",
+      "y": 270
+    }
+  }
+}

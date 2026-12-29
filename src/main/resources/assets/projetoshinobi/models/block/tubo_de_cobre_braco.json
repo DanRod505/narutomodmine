@@ -1,0 +1,146 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "projetoshinobi:block/cobre",
+    "cobre": "projetoshinobi:block/cobre",
+    "latao": "projetoshinobi:block/latao"
+  },
+  "elements": [
+    {
+      "from": [
+        6,
+        6,
+        0.1
+      ],
+      "to": [
+        10,
+        10,
+        5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#cobre",
+          "uv": [
+            0,
+            0,
+            4,
+            4
+          ]
+        },
+        "south": {
+          "texture": "#cobre",
+          "uv": [
+            0,
+            0,
+            4,
+            4
+          ]
+        },
+        "east": {
+          "texture": "#cobre",
+          "uv": [
+            0,
+            0,
+            5,
+            4
+          ]
+        },
+        "west": {
+          "texture": "#cobre",
+          "uv": [
+            0,
+            0,
+            5,
+            4
+          ]
+        },
+        "up": {
+          "texture": "#cobre",
+          "uv": [
+            0,
+            0,
+            4,
+            5
+          ]
+        },
+        "down": {
+          "texture": "#cobre",
+          "uv": [
+            0,
+            0,
+            4,
+            5
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        5.5,
+        5.5,
+        0
+      ],
+      "to": [
+        10.5,
+        10.5,
+        1
+      ],
+      "faces": {
+        "north": {
+          "texture": "#latao",
+          "uv": [
+            0,
+            0,
+            5.0,
+            5.0
+          ]
+        },
+        "south": {
+          "texture": "#latao",
+          "uv": [
+            0,
+            0,
+            5.0,
+            5.0
+          ]
+        },
+        "east": {
+          "texture": "#latao",
+          "uv": [
+            0,
+            0,
+            1,
+            5.0
+          ]
+        },
+        "west": {
+          "texture": "#latao",
+          "uv": [
+            0,
+            0,
+            1,
+            5.0
+          ]
+        },
+        "up": {
+          "texture": "#latao",
+          "uv": [
+            0,
+            0,
+            5.0,
+            1
+          ]
+        },
+        "down": {
+          "texture": "#latao",
+          "uv": [
+            0,
+            0,
+            5.0,
+            1
+          ]
+        }
+      }
+    }
+  ]
+}

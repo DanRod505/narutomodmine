@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "projetoshinobi:block/arandela_valvula"
+    },
+    "facing=east": {
+      "model": "projetoshinobi:block/arandela_valvula",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "projetoshinobi:block/arandela_valvula",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "projetoshinobi:block/arandela_valvula",
+      "y": 270
+    }
+  }
+}

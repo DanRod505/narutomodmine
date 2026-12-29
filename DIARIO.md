@@ -17,6 +17,41 @@ Situação: em andamento | encerrado
 
 ---
 
+## 2026-12-29, Claude: peças que encostam sozinhas na mesa baixa
+Situação: encerrado
+- Feito: versão 0.1.17, no mesmo pull request. O Dalton avisou que os objetos ainda flutuavam na 0.1.16, e estava certo: a peça sabia que estava na mesa, mas `gerar_decoracao.py` gravava só o desenho da altura normal. Eu não tinha visto isso nas fotos.
+- Feito: agora é uma propriedade das peças (`apoio`, em `Support.java`). Toda peça que fica em pé mede o topo do bloco de baixo e desce até a mesa baixa ou a laje. Vale para quem coloca à mão, para comandos e quando o bloco de baixo muda. As lanternas de papel também param em mesas e lajes. O que já estava no mundo se acerta quando o lugar carrega, sem comando.
+- Conferido: `verificar_entregas.py`, que agora compara cada modelo com o apoio, build e runGameTestServer. No cliente, coloquei como jogador 12 tipos de peça sobre a mesa baixa e sobre uma laje e olhei as fotos com MakeUp. Também abri um mundo da 0.1.15 e um da 0.1.16.
+- Atenção: nos testes com Iris e MakeUp, o jogo fechou algumas vezes com "Missing sampler Sampler1", na hora de desenhar os olhos de uma aranha, que são do próprio Minecraft. Uma aranha sozinha não repetiu o erro. A causa não foi encontrada.
+- Falta: blocos do próprio Minecraft, como o vaso de flor, continuam na altura normal sobre a mesa baixa. A melhoria dos interiores fica com o ChatGPT.
+- Não testado: computador do Dalton, BSL, multiplayer e servidor dedicado com jogadores.
+
+## 2026-12-28, Claude: correções da decoração, com as fotos do Dalton
+Situação: encerrado
+- Feito: versão 0.1.16, no mesmo pull request. Só mexi no que eu tinha criado. Nas luzes, as faces de duas partes ocupavam o mesmo plano e piscavam com shaders: agora `gerar_decoracao.py` separa essas faces em todas as peças. O que fica sobre a mesa baixa desce até o tampo. Mesas baixas vizinhas viram uma só, com pés nas pontas. As folhas do biombo se emendam em zigue-zague.
+- Feito: em M05, um leito meu tinha apagado dois degraus da escada. Tirei o leito e os degraus voltaram. Tirei as lanternas encaixadas nos corrimãos da mansão, três carteiras de M08 que ficavam sobre o vão, o biombo e o gaveteiro soltos de M02 e os pedaços curtos de neon nas paredes curvas.
+- Em um mundo já decorado com a 0.1.15, use `/vila interiores confirmar` para receber as correções. O jogo reconhece a mobília antiga e só troca o que ninguém mexeu.
+- Conferido: verificar_entregas.py, build e runGameTestServer. No cliente, com Iris, Sodium e os shaders MakeUp 9.6b e Complementary Reimagined r5.10.1, mundo da 0.1.15, mundo da etapa 5 e mundo novo. Nos três, a repetição do comando mudou zero blocos.
+- Para o ChatGPT, já existia antes da decoração: na mansão, a abertura das escadas tem só três blocos de comprimento e a borda do piso fica baixa sobre os degraus. Em M05, a escada nasce dentro da fileira de leitos e a cabeceira desse vão ficou sem leito. Ao lado de M08 há um vão aberto entre as torres.
+- Falta: a melhoria dos interiores fica com o ChatGPT, como o Dalton pediu. Leia antes a seção "Trocar a mobília" em [salas.md](docs/mundo/salas.md).
+- Não testado: computador do Dalton, BSL, multiplayer e servidor dedicado com jogadores.
+
+## 2026-12-28, Claude: interiores da mansão e da Academia
+Situação: encerrado
+- Feito: versão 0.1.15, etapa 6 da V2, por cima das placas do ChatGPT. Refiz a mobília, a luz e o acabamento de M01 a M10 e de A01 a A13, mais corredores e escadas. A função de cada sala, os andares e as placas continuam iguais. As salas de aula A02 e A03 mantêm os degraus e a posição das carteiras. Em A06, a mesa foi para o fundo, de frente para quem entra. Coloquei corrimão nos vãos dos andares, apoio embaixo das escadas da Academia e fechei os buracos das passagens da torre nos dois pisos de cima.
+- Feito: 35 blocos de decoração originais, em estilo retrofuturista japonês, com aba própria no criativo e receita. Servem para as próximas construções. Veja `ModBlocks.java` e `tools/gerar_decoracao.py`.
+- Em mundos V2 que já existem: `/vila interiores` mostra quantos blocos mudariam e `/vila interiores confirmar` instala. Só muda o que ainda está como a construção original deixou.
+- Conferido: verificar_entregas.py, build e runGameTestServer. No cliente, um mundo novo, com fotos de todos os ambientes, e uma cópia da etapa 5: 10.526 blocos trocados, 2 mantidos, zero na repetição, e um bloco de diamante posto antes continuou no lugar. Em uma análise dos blocos, todo o piso livre das 23 salas é alcançado andando, sem pular. A luz média à noite subiu, por exemplo, de 0,4 para 9,5 em A01 e de 0,5 para 9,4 em A06.
+- Falta: alguns cantos ainda têm luz entre 2 e 5 (A02, A03 e M04). O resto da vila continua com os interiores antigos.
+- Não testado: servidor dedicado com jogadores, multiplayer, computador do Dalton, blocos novos com Iris, Sodium ou shaders, leitura visual em inglês, fabricação das receitas à mão e vila antiga (Akarigawa) aberta na 0.1.15.
+
+## 2026-12-28, ChatGPT: sinalização interna da mansão e da Academia
+Situação: encerrado
+- Feito: versão 0.1.14, etapa 5 da V2. Instalei 39 placas para 23 ambientes. Use [o índice de salas](docs/mundo/salas.md) para localizar cada ambiente antes de decorar. Registre os códigos que alterar. A decoração e as paredes foram preservadas.
+- Conferido: verificar_entregas.py, build e GameTest. No Minecraft com a seed 260190, conferi seis acessos visualmente e validei as coordenadas, códigos, chaves de tradução e cera das 39 placas no save. Em uma cópia da etapa 4, ocupei um ponto com um bloco de diamante. A prévia contou 38 posições livres, a instalação colocou 38 e a repetição colocou zero. Conferi o bloco e as 38 placas no save.
+- Falta: em mundos V2 anteriores, consulte `/vila placas` e use `/vila placas confirmar` se quiser instalar. A decoração fica para a próxima tarefa.
+- Não testado: leitura visual em inglês, servidor dedicado com jogadores e reformas que tenham mudado a função das salas.
+
 ## 2026-12-28, Claude: Mundo Ninja com seed fixa
 Situação: encerrado
 - Feito: versão 0.1.13. Tipo de mundo "Mundo Ninja", já escolhido na tela de criar mundo, sempre com a seed 260190. As quatro etapas do ChatGPT são construídas sozinhas nele, sem o argumento `plantaV2`, que saiu. Teuchi, Iruka, Izumo e os oito ninjas foram colocados na vila nova. O save guarda a etapa da planta. As construções do ChatGPT entraram sem mudança.

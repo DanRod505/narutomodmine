@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": "minecraft:gold_nugget",
+    "C": "minecraft:copper_ingot",
+    "R": "minecraft:redstone"
+  },
+  "pattern": [
+    "BCB",
+    "CRC",
+    "BCB"
+  ],
+  "result": {
+    "id": "projetoshinobi:relogio_engrenagem",
+    "count": 1
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "hanging=true": {
+      "model": "projetoshinobi:block/chochin_vermelho_pendurado"
+    },
+    "apoio=cheio,hanging=false": {
+      "model": "projetoshinobi:block/chochin_vermelho_de_pe"
+    },
+    "apoio=mesa,hanging=false": {
+      "model": "projetoshinobi:block/chochin_vermelho_de_pe_mesa"
+    },
+    "apoio=laje,hanging=false": {
+      "model": "projetoshinobi:block/chochin_vermelho_de_pe_laje"
+    }
+  }
+}

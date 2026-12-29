@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "K": "minecraft:book",
+    "P": "minecraft:paper",
+    "F": "minecraft:feather"
+  },
+  "pattern": [
+    "KPF"
+  ],
+  "result": {
+    "id": "projetoshinobi:material_escolar",
+    "count": 1
+  }
+}

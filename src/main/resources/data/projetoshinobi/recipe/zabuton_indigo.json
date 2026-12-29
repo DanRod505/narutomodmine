@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "R": "minecraft:blue_wool",
+    "B": "minecraft:gold_nugget"
+  },
+  "pattern": [
+    "RB"
+  ],
+  "result": {
+    "id": "projetoshinobi:zabuton_indigo",
+    "count": 2
+  }
+}

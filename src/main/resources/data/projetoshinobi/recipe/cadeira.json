@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "W": "#minecraft:planks",
+    "R": "minecraft:red_wool",
+    "S": "minecraft:stick"
+  },
+  "pattern": [
+    "W ",
+    "RW",
+    "SS"
+  ],
+  "result": {
+    "id": "projetoshinobi:cadeira",
+    "count": 2
+  }
+}

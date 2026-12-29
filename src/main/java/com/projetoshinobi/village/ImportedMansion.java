@@ -96,16 +96,14 @@ final class ImportedMansion {
     }
 
     /** Versão sem giro no terreno já preparado da planta ampliada. */
-    static void placeFacingSouth(ServerLevel level, BlockPos center) {
+    static void placeFacingSouth(NorthAxis site) {
         var mansion = load(Rotation.NONE);
-        var p = new BlockPos.MutableBlockPos();
         for (int y = 0; y < HEIGHT; y++) {
             for (int z = 0; z < LENGTH; z++) {
                 for (int x = 0; x < WIDTH; x++) {
                     var state = mansion.blocks[(y * LENGTH + z) * WIDTH + x];
                     if (!state.isAir()) {
-                        level.setBlock(p.setWithOffset(center, x - WIDTH / 2, y - FLOOR, z - LENGTH / 2),
-                                state, VillagePlacer.FLAGS);
+                        site.put(x - WIDTH / 2, y - FLOOR, z - LENGTH / 2 + 24, state);
                     }
                 }
             }

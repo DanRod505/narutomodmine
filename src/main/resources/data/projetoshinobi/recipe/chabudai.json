@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "W": "#minecraft:planks",
+    "S": "minecraft:stick"
+  },
+  "pattern": [
+    "WWW",
+    "S S"
+  ],
+  "result": {
+    "id": "projetoshinobi:chabudai",
+    "count": 2
+  }
+}

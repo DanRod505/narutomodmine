@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "projetoshinobi:block/relogio_engrenagem"
+    },
+    "facing=east": {
+      "model": "projetoshinobi:block/relogio_engrenagem",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "projetoshinobi:block/relogio_engrenagem",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "projetoshinobi:block/relogio_engrenagem",
+      "y": 270
+    }
+  }
+}

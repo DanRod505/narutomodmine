@@ -50,6 +50,7 @@ Nunca envie direto para a `main`, nunca force o histórico e nunca apague o ramo
 | --- | --- |
 | `entregas/` | Material pronto que ainda não entrou no jogo. Cada pasta tem um `LEIA-ME.md` com o formato |
 | `src/main/java/com/projetoshinobi/village/` | A vila. `VillageLayout` é a planta; `Landmarks`, `Buildings` e `Headquarters` são as construções |
+| `src/main/java/com/projetoshinobi/registry/ModBlocks.java` | Blocos de decoração. Aparência, receita e nome saem de `tools/gerar_decoracao.py` |
 | `src/main/java/com/projetoshinobi/npc/` | Moradores. `NpcLook` lista cada um |
 | `src/main/resources/assets/projetoshinobi_nomes/lang/en_us.json` | Lista única de nomes próprios |
 | `src/main/resources/assets/projetoshinobi/lang/` | Falas e outros textos, em `pt_br.json` e `en_us.json` |

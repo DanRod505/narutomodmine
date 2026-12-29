@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "W": "#minecraft:planks",
+    "R": "minecraft:red_wool"
+  },
+  "pattern": [
+    "R ",
+    "RR",
+    "WW"
+  ],
+  "result": {
+    "id": "projetoshinobi:poltrona",
+    "count": 2
+  }
+}
