@@ -1,7 +1,7 @@
 # Guia para quem trabalha neste projeto
 
-Este arquivo vale para qualquer assistente (ChatGPT, Claude ou outro) e para pessoas. Leia inteiro antes de começar.
-Fale com o Dalton em português do Brasil, em linguagem simples.
+Este arquivo vale para qualquer assistente (ChatGPT, Claude, Gemini ou outro) e para pessoas. Leia inteiro antes de começar.
+Fale com o Dalton e com quem colabora com ele em português do Brasil, em linguagem simples.
 
 ## O projeto
 
@@ -14,16 +14,20 @@ nomes e textos são feitos para este projeto. O `README.md` descreve o que já e
 Não há divisão fixa. **O Dalton decide, a cada vez, quem faz e o que faz.** Quem está na vez pode construir, desenhar,
 escrever, integrar no mod, programar e testar. Faça o que ele pediu nesta vez, por inteiro, e nada além.
 
+Hoje colaboram: o Dalton, com o ChatGPT e o Claude, e um amigo dele, com o Gemini. A tarefa do amigo também é
+combinada com o Dalton. Se um pedido sair dela, como mudar a vila ou uma mecânica principal, confirme com o Dalton antes.
+
 ## Um de cada vez
 
-Nunca há dois trabalhando ao mesmo tempo. O `DIARIO.md` diz de quem é a vez.
+Nunca há dois mudando o repositório ao mesmo tempo. O `DIARIO.md` diz de quem é a vez.
 
 **Ao começar:**
 
 1. Atualize a `main` e leia a parte de cima do `DIARIO.md`.
 2. Se o último registro não estiver encerrado, ou se houver pull request aberto de outra pessoa, pare e pergunte ao
    Dalton. Não continue por cima do trabalho dela.
-3. Crie um ramo novo a partir da `main`, com um nome que diga o assunto, como `chatgpt/ponte-do-lago`.
+3. Crie um ramo novo a partir da `main`, com quem fez e o assunto, como `chatgpt/ponte-do-lago` ou
+   `gemini/comidas`.
 
 **Ao terminar:**
 
@@ -31,6 +35,12 @@ Nunca há dois trabalhando ao mesmo tempo. O `DIARIO.md` diz de quem é a vez.
 2. Escreva um registro no alto do `DIARIO.md`: o que foi feito, o que falta, o que não foi testado.
 3. Envie tudo para o GitHub e abra **um** pull request para a `main`, com o que mudou e como foi testado.
 4. Avise o Dalton. **Só ele decide quando juntar.** A vez passa depois disso, quando ele disser para quem.
+
+**Fora da vez** dá para adiantar o que não muda o repositório: desenhar texturas, escrever listas e falas, planejar.
+Guarde no seu computador e não abra pull request até o Dalton passar a vez.
+
+**Quem não é dono do repositório** trabalha em uma cópia (fork) na própria conta do GitHub. Antes de cada vez, clique em
+**Sync fork** na `main` da cópia. O pull request sai do ramo da cópia para a `main` de `DanRod505/narutomodmine`.
 
 Nunca envie direto para a `main`, nunca force o histórico e nunca apague o ramo de outra pessoa.
 
@@ -45,6 +55,7 @@ Nunca envie direto para a `main`, nunca force o histórico e nunca apague o ramo
 | `src/main/resources/assets/projetoshinobi/lang/` | Falas e outros textos, em `pt_br.json` e `en_us.json` |
 | `src/main/resources/assets/projetoshinobi/textures/` | Skins, quadros e estandartes |
 | `src/main/resources/data/projetoshinobi/construcoes/` | Construções `.schem` que já estão no jogo |
+| `docs/` | Explicações mais longas, por assunto |
 | `tools/` | Scripts que geram texturas e conferem as entregas |
 
 ## Construir
@@ -57,6 +68,10 @@ Há dois jeitos. Pergunte ao Dalton se ele não disser qual prefere.
 
 Cuide para que toda sala tenha entrada, luz e altura para andar, para que as escadas subam sem pulo, e para que
 nada fique solto no ar.
+
+## Criar itens, comidas e conquistas
+
+O passo a passo, com os formatos da 26.1.2, está em `docs/itens-e-conquistas.md`.
 
 ## Integrar na vila
 
