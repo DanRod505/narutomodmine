@@ -20,7 +20,7 @@ Situação: em andamento | encerrado
 ## 2026-12-28, Claude: Mundo Ninja com seed fixa
 Situação: encerrado
 - Feito: versão 0.1.13. Tipo de mundo "Mundo Ninja", já escolhido na tela de criar mundo, sempre com a seed 260190. As quatro etapas do ChatGPT são construídas sozinhas nele, sem o argumento `plantaV2`, que saiu. Teuchi, Iruka, Izumo e os oito ninjas foram colocados na vila nova. O save guarda a etapa da planta. As construções do ChatGPT entraram sem mudança.
-- Conferido: verificar_entregas.py, build e GameTest. No cliente, dois mundos novos com a mesma seed, o mesmo nascimento e as mesmas construções. As diferenças foram grama e plantas, que mudam sozinhas. Ao reabrir, um bloco colocado continuou lá e nenhuma moldura se repetiu. Um mundo feito com a main anterior abriu normal, e um mundo de tipo Padrão com outra seed ainda recebe a vila antiga.
+- Conferido: verificar_entregas.py, build e GameTest. No cliente, dois mundos novos com a mesma seed, o mesmo nascimento e as mesmas construções. De 23,8 milhões de blocos comparados, 738 diferiram: 732 de grama ou terra, que mudam sozinhas, e 6 isolados que não identifiquei. Ao reabrir, um bloco colocado continuou lá e nenhuma moldura se repetiu. Um mundo feito com a main anterior abriu normal, e um mundo de tipo Padrão com outra seed ainda recebe a vila antiga.
 - Falta: muralha, portões, demais bairros e moradores. Falas de Teuchi, Izumo e alguns ninjas ainda citam lugares da vila anterior. Os letreiros das lojas são imagens e não seguem a lista de nomes.
 - Não testado: servidor dedicado rodando de verdade (só a leitura do `server.properties`), multiplayer e o computador do Dalton.
 
