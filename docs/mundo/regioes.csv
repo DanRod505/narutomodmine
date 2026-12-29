@@ -1,0 +1,16 @@
+Seed;Região;X;Z;Lado;Passo;Y mínimo;Y mediano;Y máximo;% Y >= 63;Bioma central;Mais frequentes
+260190;Konoha · Folha;464;416;704;8;16;96;167;93.6;plains;plains 56%, meadow 12%, snowy_slopes 10%
+260190;Suna · Areia;-5536;1088;512;16;31;70;123;88.2;desert;desert 64%, badlands 14%, wooded_badlands 14%
+260190;Iwa · Pedra;-1792;-1568;512;16;79;149;256;100.0;stony_peaks;stony_peaks 37%, forest 23%, jungle 14%
+260190;Kumo · Nuvem;2816;64;512;16;27;144;256;99.4;grove;jagged_peaks 39%, grove 31%, snowy_slopes 18%
+260190;Kiri · Névoa;3072;7232;512;16;34;69;111;91.6;plains;plains 32%, forest 28%, flower_forest 18%
+260190;Chuva;-1280;896;480;48;32;64;110;74.4;river;forest 66%, taiga 17%, river 10%
+260190;Grama;-2112;1152;480;48;32;87;153;92.6;meadow;plains 54%, forest 19%, meadow 11%
+260190;Cachoeira;-128;-2048;480;48;39;71;140;76.9;jungle;jungle 55%, river 18%, forest 13%
+260190;Som;1280;-1280;480;48;46;69;118;87.6;old_growth_spruce_taiga;old_growth_spruce_taiga 61%, taiga 21%, old_growth_pine_taiga 10%
+260190;Ferro;2240;-2496;480;48;41;72;128;85.1;snowy_taiga;snowy_taiga 71%, snowy_plains 15%, frozen_river 7%
+260190;Neve;2752;-3200;480;48;34;93;128;86.0;snowy_plains;snowy_plains 64%, snowy_slopes 10%, snowy_taiga 9%
+260190;Ondas;1664;4032;480;48;33;50;93;23.1;beach;lukewarm_ocean 47%, deep_lukewarm_ocean 22%, jungle 21%
+260190;Termas;1664;192;480;48;33;100;157;96.7;meadow;grove 41%, plains 20%, forest 13%
+260190;Floresta da Morte;-2496;448;480;48;47;94;152;89.3;dark_forest;dark_forest 36%, birch_forest 21%, grove 12%
+260190;Vale do Fim;704;-1984;480;48;52;63;111;57.0;river;forest 45%, river 25%, birch_forest 16%

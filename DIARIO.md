@@ -17,6 +17,13 @@ Situação: em andamento | encerrado
 
 ---
 
+## 2026-12-28, ChatGPT: entrega conjunta ao Claude
+Situação: encerrado
+- Feito: quatro etapas no mesmo PR, com [guia de integração](docs/mundo/README.md), planta interativa, altimetria, subsolo, ruas, vielas e coordenadas. As notas de trabalho local abaixo descrevem o estado antes deste envio.
+- Conferido: arquivos da planta, 58 pontos, 15 regiões, caminhos nos dados do save e 16 molduras em cada uma das quatro lojas. Build, cliente e GameTest da 0.1.12 conforme a entrada a seguir.
+- Falta: Claude vai definir a seed 260190 ao criar o mundo e ajustar a seleção da V2. Ela ainda é optativa. Preservar saves existentes.
+- Não testado: seleção automática, ainda não implementada, e multiplayer.
+
 ## 2026-12-28, ChatGPT: primeiros quarteirões da planta V2
 Situação: encerrado
 - Feito: prévia optativa 0.1.12 para seed 260190. Streets usa coordenadas locais da planta, contorna os pátios e mantém o eixo central. Hospital, sete imóveis marcados na V2 e 58 prédios comuns. Ampliei o platô até Z 560 e atrasei o início da subida da avenida para encaixar as lojas. Atlas de quatro letreiros gerado em pixel art, independente da arte do Dalton.

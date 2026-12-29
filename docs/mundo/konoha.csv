@@ -1,0 +1,59 @@
+﻿ID;Setor;Local;X;Z;Proposta
+1;Centro e instituições;Monumento dos Hokages;464;325;Cinco posições na falésia para a fase de Tsunade. A frente da montanha precisa ser alargada e esculpida.
+2;Centro e instituições;Mansão do Hokage;464;440;Projeção do arquivo V2 completo. X 396 a 532 e Z 384 a 496. A fachada sul desemboca na praça. Pátio e muro próprios incluídos.
+3;Centro e instituições;Academia Ninja;349;416;Pátio central, salas e ala de professores junto à montanha.
+4;Centro e instituições;Hospital de Konoha;579;414;Saída para a rua leste e ligação com a arena e o centro.
+5;Centro e instituições;Praça da Folha;464;519;Encontro das avenidas comerciais em frente à mansão.
+6;Centro e instituições;Arena dos exames Chūnin;731;495;Arquibancadas em anel, pátio de combate e circulação externa.
+7;Centro e instituições;Central de missões;353;457;Balcões e espera na ala sul da Academia. A ligação com a sede pode ser coberta.
+8;Centro e instituições;Quartel da ANBU;282;387;Posto restrito junto ao eixo norte, com acesso controlado aos túneis.
+9;Centro e instituições;Polícia de Konoha;220;396;Antiga sede da polícia, próxima ao distrito Uchiha.
+10;Centro e instituições;Inteligência;643;384;Análise de informações e arquivo de relatórios.
+11;Centro e instituições;Interrogatório;645;420;Anexo de segurança com acesso separado.
+12;Centro e instituições;Memorial dos ninjas;226;304;Jardim de homenagem, separado da pedra do Campo 3.
+13;Centro e instituições;Cemitério;292;315;Alamedas silenciosas no alto da encosta.
+14;Distritos dos clãs;Distrito Uchiha;146;384;Conjunto periférico junto ao portão oeste. Inclui o antigo núcleo residencial de Sasuke.
+15;Distritos dos clãs;Distrito Hyūga;782;383;Residências, dojô e jardim interno cercado por muros.
+16;Distritos dos clãs;Distrito Nara;180;601;Pátios arborizados ligados à saída para a reserva do clã.
+17;Distritos dos clãs;Distrito Yamanaka;586;525;Casas e hortas próximas do centro comercial.
+18;Distritos dos clãs;Distrito Akimichi;341;521;Cozinhas comuns e acesso à rua gastronômica.
+19;Distritos dos clãs;Distrito Aburame;744;604;Jardins de cultivo na borda da mata leste.
+20;Distritos dos clãs;Distrito Inuzuka;127;475;Canis e pátios voltados para o acesso oeste.
+21;Distritos dos clãs;Distrito Sarutobi;320;669;Residências em terraços nas encostas do sul.
+22;Distritos dos clãs;Distrito Senju;613;668;Pátio arborizado e antigas casas junto à colina.
+23;Casas e comércio;Apartamento do Naruto;415;551;Apartamento sobre a rua de comércio, perto do Ichiraku.
+24;Casas e comércio;Casa do Sasuke;145;295;Residência histórica na extensão norte do distrito Uchiha.
+25;Casas e comércio;Casa da Sakura;556;491;Moradia próxima ao hospital e à praça.
+26;Casas e comércio;Residência do Kakashi;288;482;Casa em rua secundária a oeste da Academia.
+27;Casas e comércio;Ichiraku Ramen;441;539;Balcão de lámen de frente para a avenida principal.
+28;Casas e comércio;Floricultura Yamanaka;521;546;Loja e acesso aos jardins do clã.
+29;Casas e comércio;Loja de armas ninja;488;539;Armas e equipamentos no lado leste da avenida.
+30;Casas e comércio;Yakiniku Q;381;494;Churrascaria ligada ao comércio do distrito Akimichi.
+31;Casas e comércio;Loja de doces;548;516;Confeitaria na rua que leva ao bairro Yamanaka.
+32;Casas e comércio;Pousada do Portão;425;765;Hospedagem para visitantes junto à entrada sul.
+33;Casas e comércio;Pousada da Ponte;513;622;Pousada próxima ao bairro das cerejeiras.
+34;Casas e comércio;Mercado central;411;626;Bancas dispostas em torno de um pátio público.
+35;Casas e comércio;Biblioteca;286;424;Salas de leitura a oeste da Academia e acesso ao arquivo.
+36;Casas e comércio;Termas;710;391;Banhos quentes e jardim interno no lado leste.
+37;Casas e comércio;Bairro das cerejeiras;518;666;Casas em terraços com áreas de preservação das árvores.
+38;Acessos e arredores;Portão principal;464;813;Entrada sul no eixo da mansão. Avenida de 15 blocos com travessia elevada.
+39;Acessos e arredores;Portão oeste;61;431;Saída para os bosques e o Campo 3.
+40;Acessos e arredores;Portão leste;867;431;Saída para a estrada regional. Será necessário tratar as baixadas.
+41;Acessos e arredores;Passagem norte;464;130;Acesso restrito ao alto do monumento.
+42;Acessos e arredores;Ponte central;464;584;Travessia do canal proposto. O canal requer escavação.
+43;Acessos e arredores;Viaduto sul;464;744;Travessia da faixa de terreno baixo entre a colina e o portão.
+44;Acessos e arredores;Campo de treino 3;93;699;Área de treino com clareira e ligação ao posto oeste.
+45;Acessos e arredores;Pedra memorial;41;647;Pedra de homenagem próxima do Campo 3.
+46;Acessos e arredores;Floresta da Morte · Campo 44;846;793;Reserva para a entrada e um setor da floresta. O restante poderá se estender além da planta.
+47;Acessos e arredores;Floresta do clã Nara;218;806;Reserva florestal a sudoeste, fora da muralha.
+48;Acessos e arredores;Templo do Fogo;233;21;Reserva de implantação regional. A posição é compactada para a escala deste estudo.
+49;Acessos e arredores;Posto de vigilância oeste;32;326;Controle do caminho exterior e ponto de patrulha.
+50;Acessos e arredores;Posto de vigilância leste;885;257;Controle do caminho exterior e ponto de patrulha.
+51;Acessos e arredores;Posto de vigilância sul;385;869;Controle do caminho exterior e ponto de patrulha.
+52;Acessos e arredores;Estrada dos países;464;900;Eixo regional sul. As saídas leste e oeste continuam fora do quadro.
+53;Subsolo;Arquivo da montanha;405;292;Câmara interna sob o monumento.
+54;Subsolo;Abrigo norte;526;285;Refúgio escavado com duas rotas de saída.
+55;Subsolo;Abrigo sul;387;668;Refúgio na colina das cerejeiras.
+56;Subsolo;Quartel da ROOT;251;444;Complexo oculto do lado oeste.
+57;Subsolo;Laboratórios subterrâneos;623;322;Galerias sob o setor de pesquisa.
+58;Subsolo;Abrigo leste;694;610;Refúgio próximo do distrito Aburame.

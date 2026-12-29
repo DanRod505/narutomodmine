@@ -11,6 +11,8 @@ A primeira abertura do mundo demora mais, porque a vila é construída antes de 
 
 ## Prévia da planta V2
 
+[Guia do mundo, planta interativa e integração da seed 260190](docs/mundo/README.md)
+
 O primeiro trecho da planta de 1.024 × 1.024 ocupa a encosta norte e a avenida. A geração é opcional para não trocar a vila completa por uma construção em andamento. No cliente de desenvolvimento, use `./gradlew runClient -PplantaV2` e crie um mundo **novo**, de tipo normal e seed `260190`. Fora do Gradle, o argumento da JVM é `-Dprojetoshinobi.plantaV2=true`. Não é necessário para reabrir um save que já tem o trecho.
 
 - A base local de `NorthAxis` está em X 464, Y 97, Z 416. O jogador nasce na avenida. O comando `/vila ir` volta a esse ponto.
