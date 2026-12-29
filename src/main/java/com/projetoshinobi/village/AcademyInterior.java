@@ -43,6 +43,9 @@ final class AcademyInterior {
         a.jounin();
         a.exams();
         a.arts();
+        for (Block neon : new Block[] {NEON_AMBER.get(), NEON_RED.get()}) {
+            a.d.trimNeon(-13, 1, -6, 13, 40, 20, neon);
+        }
         a.d.rails(13, -4, -30, 4, -5);
         a.d.rails(26, -4, -30, 4, -5);
         a.d.rails(7, 17, 14, 31, 19);
@@ -308,7 +311,7 @@ final class AcademyInterior {
             }
         }
         d.fill(-27, 1, 18, -24, 1, 18, DESK, SOUTH);
-        d.put(-27, 2, 18, GAUGES, NORTH);
+        d.put(-27, 2, 18, TERMINAL, NORTH);
         d.put(-26, 2, 18, STUDY, SOUTH);
         d.put(-24, 2, 18, ANDON);
         d.set(-30, 1, 17, SMITHING_TABLE);

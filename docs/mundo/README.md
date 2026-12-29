@@ -1,6 +1,6 @@
 # Mundo do Projeto Shinobi · integração da planta V2
 
-**Versão 0.1.15 • Minecraft Java 26.1.2 • NeoForge 26.1.2.130 • Overworld normal • seed decimal 260190**
+**Versão 0.1.16 • Minecraft Java 26.1.2 • NeoForge 26.1.2.130 • Overworld normal • seed decimal 260190**
 
 As quatro primeiras etapas de Konoha foram feitas na 0.1.12. Desde a 0.1.13 elas são construídas sozinhas em todo mundo novo do tipo **Mundo Ninja**, que já vem escolhido e usa sempre esta seed.
 

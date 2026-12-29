@@ -349,6 +349,13 @@ def noren(name):
             box(8.3, 1, 7.6, 15.7, 14, 8.4, name, north=name + "_d", south=name + "_e")]
 
 
+def screen(side, angle):
+    """Folha do biombo, inclinada. Passa um pouco do bloco para encontrar a folha vizinha, inclinada ao contrário."""
+    rot = ("y", angle, [8, 8, 8])
+    return [box(-.6, 0, 7.5, 16.6, 16, 8.5, "laca", rot=rot, north="biombo_" + side, south="biombo_" + side)] + [
+        box(x, 0, 7.2, x + .8, 16, 8.8, "latao", rot=rot) for x in (-.6, 15.8)]
+
+
 def models():
     m = {}
     for color, tex in (("chochin", "papel"), ("chochin_vermelho", "papel_vermelho")):
@@ -382,8 +389,9 @@ def models():
                                box(5, 0, 14.5, 11, 16, 16, "cobre"), box(7, -4, 14.8, 9, 0, 15.6, "latao")]
     m["painel_manometros"] = [box(1, 2, 14, 15, 14, 16, "laca", north="mostradores"), box(3, 14, 14, 5, 16, 16, "cobre"),
                               box(11, 0, 14, 13, 2, 16, "cobre"), box(7, 0, 13.5, 9, 2, 16, "latao")]
-    m["chabudai"] = legs(1, 1, 15, 15, 7) + [box(0, 7, 0, 16, 9, 16, "laca"), box(2, 9, 2, 14, 9.2, 14, "latao"),
-                                            box(3, 9, 3, 13, 9.4, 13, "laca")]
+    m["chabudai"] = legs(1, 1, 15, 15, 7) + [box(0, 7, 0, 16, 9, 16, "laca")] + [
+        box(*a, "latao") for a in ((1.5, 9, 1.5, 14.5, 9.2, 2.5), (1.5, 9, 13.5, 14.5, 9.2, 14.5),
+                                   (1.5, 9, 2.5, 2.5, 9.2, 13.5), (13.5, 9, 2.5, 14.5, 9.2, 13.5))]
     m["zabuton_vermelho"], m["zabuton_indigo"] = seat("tecido_vermelho"), seat("tecido_indigo")
     m["escrivaninha"] = [box(0, 13, 0, 16, 16, 16, "laca"), box(0, 0, 2, 16, 13, 4, "laca"),
                          box(0, 12, 1, 16, 13, 2, "latao"), box(0, 0, 1, 16, 2, 2, "latao"),
@@ -412,10 +420,8 @@ def models():
             box(0, y, 12.5, 11, y + 1, 13.5, t), box(11, y - .5, 12, 11.7, y + 1.5, 14, "latao"),
             box(11.7, y, 12.5, 16, y + 1, 13.5, "ferro"))]
     m["noren_indigo"], m["noren_vermelho"] = noren("noren_indigo"), noren("noren_vermelho")
-    tilt = lambda a: ("y", a, [8, 8, 8])
-    m["biombo"] = {half: [box(0, 0, 7.5, 16, 16, 8.5, "laca", north="biombo_" + side, south="biombo_" + side, rot=tilt(22.5)),
-                          box(-.4, 0, 7, .6, 16, 9, "latao", rot=tilt(22.5))] for half, side in
-                   (("lower", "baixo"), ("upper", "alto"))}
+    m["biombo"] = {half + fold: screen(side, angle) for half, side in (("lower", "baixo"), ("upper", "alto"))
+                   for fold, angle in (("", 22.5), ("_dobra", -22.5))}
     m["kakemono_montanha"], m["kakemono_engrenagem"] = wall_scroll("kakemono_montanha"), wall_scroll("kakemono_engrenagem")
     m["boneco_de_treino"] = {
         "lower": [box(4, 0, 4, 12, 2, 12, "ferro"), box(6.5, 2, 6.5, 9.5, 8, 9.5, "laca"), box(4, 8, 5, 12, 16, 11, "tatame_lado")],
@@ -435,10 +441,81 @@ UV = {"_e": [8, 0, 16, 16], "_d": [0, 0, 8, 16], "pintura_alto": [0, 0, 16, 11],
 TALL = {"biombo", "kakemono_montanha", "kakemono_engrenagem", "boneco_de_treino", "cavalete"}
 HANG = {"chochin", "chochin_vermelho"}
 # Sem frente: o mesmo desenho dos quatro lados.
-ROUND = {"painel_kumiko", "lustre_engrenagem", "andon_valvula", "chabudai"}
+ROUND = {"painel_kumiko", "lustre_engrenagem"}
+
+
+# Desce até o tampo quando está em cima da mesa baixa. Igual a TableBlock.TOP - 16.
+LOW = {"andon_valvula", "radio_valvulas", "terminal", "bonsai", "jogo_de_cha", "material_escolar"}
+DROP = -7
+INSET = 0.1
+
+
+def corners(e):
+    """Caixa no plano xz já girada em torno de y, como quatro pontos."""
+    (x0, _, z0), (x1, _, z1) = e["from"], e["to"]
+    points = [(x0, z0), (x1, z0), (x1, z1), (x0, z1)]
+    if "rotation" not in e:
+        return points
+    a, (ox, _, oz) = math.radians(e["rotation"]["angle"]), e["rotation"]["origin"]
+    return [(ox + (x - ox) * math.cos(a) + (z - oz) * math.sin(a), oz - (x - ox) * math.sin(a) + (z - oz) * math.cos(a))
+            for x, z in points]
+
+
+def overlap(p, q):
+    """Se dois retângulos do plano xz se cruzam com folga."""
+    for poly in (p, q):
+        for i in range(4):
+            (x0, z0), (x1, z1) = poly[i], poly[(i + 1) % 4]
+            nx, nz = z0 - z1, x1 - x0
+            a, b = [nx * x + nz * z for x, z in p], [nx * x + nz * z for x, z in q]
+            if max(a) <= min(b) + 1e-3 or max(b) <= min(a) + 1e-3:
+                return False
+    return True
+
+
+def clash(a, b):
+    """Lado em que duas peças têm a face no mesmo plano, uma por cima da outra: na tela, elas piscam."""
+    turned_alike = a.get("rotation") == b.get("rotation")
+    for axis in range(3):
+        if axis != 1 and not turned_alike:
+            continue
+        for end in ("from", "to"):
+            if abs(a[end][axis] - b[end][axis]) > INSET / 2 or (axis, end, a[end][axis]) == (1, "from", 0):
+                continue  # A face apoiada no chão nunca aparece.
+            if turned_alike:
+                hit = all(min(a["to"][i], b["to"][i]) - max(a["from"][i], b["from"][i]) > 1e-3 for i in range(3) if i != axis)
+            else:
+                hit = overlap(corners(a), corners(b))
+            if hit:
+                return axis, end
+    return None
+
+
+def separate(elements):
+    """Recua um pouco a face menor de cada par que divide o mesmo plano."""
+    def area(e, axis):
+        return math.prod(e["to"][i] - e["from"][i] for i in range(3) if i != axis)
+
+    for _ in range(300):
+        pair = next(((a, b, c) for i, a in enumerate(elements) for b in elements[:i] if (c := clash(a, b))), None)
+        if not pair:
+            return elements
+        a, b, (axis, end) = pair
+        thin = a if area(a, axis) <= area(b, axis) else b
+        thin[end][axis] = round(thin[end][axis] + (INSET if end == "from" else -INSET), 3)
+    raise ValueError("faces sobrepostas demais")
+
+
+def lowered(elements):
+    elements = json.loads(json.dumps(elements))
+    for e in elements:
+        for end in ("from", "to"):
+            e[end][1] += DROP
+    return elements
 
 
 def model(elements):
+    elements = separate(elements)
     used = set()
     for e in elements:
         for face in e["faces"].values():
@@ -450,7 +527,9 @@ def model(elements):
             face["texture"] = "#" + key
             used.add(key)
     first = elements[0]["faces"]["up"]["texture"][1:]
-    return {"parent": "minecraft:block/block",
+    # Em peça acesa, a sombra de canto do jogo vira mancha na própria luz.
+    lamp = {"ambientocclusion": False} if any("light_emission" in e for e in elements) else {}
+    return {"parent": "minecraft:block/block", **lamp,
             "textures": {"particle": MOD + "block/" + first, **{k: MOD + "block/" + k for k in sorted(used)}},
             "elements": elements}
 
@@ -479,6 +558,23 @@ def pipes():
     for side, turn in {**{k: {"y": v} for k, v in ROTATION.items()}, "up": {"x": 270}, "down": {"x": 90}}.items():
         parts.append({"when": {side: "true"}, "apply": {"model": MOD + "block/tubo_de_cobre_braco", **{k: v for k, v in turn.items() if v}}})
     write(ASSETS / "blockstates/tubo_de_cobre.json", {"multipart": parts})
+
+
+def tables():
+    """Mesa baixa que emenda nas vizinhas: tampo, um filete por lado livre e um canto conforme os dois lados dele."""
+    pieces = {"tampo": [box(0, 7, 0, 16, 9, 16, "laca")], "lado": [box(2.5, 9, 1.5, 13.5, 9.2, 2.5, "latao")],
+              "ponta": [box(1, 0, 1, 3, 7, 3, "laca"), box(1.5, 9, 1.5, 2.5, 9.2, 2.5, "latao")],
+              "segue": [box(0, 9, 1.5, 2.5, 9.2, 2.5, "latao")], "desce": [box(1.5, 9, 0, 2.5, 9.2, 2.5, "latao")]}
+    for name, parts in pieces.items():
+        write(ASSETS / f"models/block/chabudai_{name}.json", model(parts))
+    rules = [{"apply": {"model": MOD + "block/chabudai_tampo"}}]
+    sides = list(ROTATION)
+    for i, side in enumerate(sides):
+        left = sides[i - 1]
+        for name, when in (("lado", {side: "false"}), ("ponta", {side: "false", left: "false"}),
+                           ("segue", {side: "false", left: "true"}), ("desce", {side: "true", left: "false"})):
+            rules.append({"when": when, "apply": turned("chabudai_" + name, side)})
+    write(ASSETS / "blockstates/chabudai.json", {"multipart": rules})
 
 
 # id: nome, nome em inglês, receita (linhas, ingredientes, quantidade)
@@ -542,8 +638,9 @@ def main():
         elif name in TALL:
             for half, piece in parts.items():
                 write(ASSETS / f"models/block/{name}_{half}.json", model(piece))
+                fold = f"dobra={str(half.endswith('_dobra')).lower()}," if name == "biombo" else ""
                 for facing in ROTATION:
-                    variants[f"facing={facing},half={half}"] = turned(f"{name}_{half}", facing)
+                    variants[f"{fold}facing={facing},half={half.removesuffix('_dobra')}"] = turned(f"{name}_{half}", facing)
             both = json.loads(json.dumps(parts["lower"])) + [
                 {**e, "from": [e["from"][0], e["from"][1] + 16, e["from"][2]], "to": [e["to"][0], e["to"][1] + 16, e["to"][2]]}
                 for e in json.loads(json.dumps(parts["upper"]))]
@@ -552,11 +649,19 @@ def main():
             write(ASSETS / f"models/item/{name}.json", whole)
             item = None
         else:
+            if name in LOW:
+                write(ASSETS / f"models/block/{name}_baixo.json", model(lowered(parts)))
+                for facing in ROTATION:
+                    for low in (False, True):
+                        variants[f"baixo={str(low).lower()},facing={facing}"] = turned(name + "_baixo" * low, facing)
             write(ASSETS / f"models/block/{name}.json", model(parts))
-            variants = {"": {"model": f"{MOD}block/{name}"}} if name in ROUND else {
+            variants = variants or {"": {"model": f"{MOD}block/{name}"}} if name in ROUND else {
                 f"facing={facing}": turned(name, facing) for facing in ROTATION}
             item = name
-        write(ASSETS / f"blockstates/{name}.json", {"variants": variants})
+        if name == "chabudai":
+            tables()
+        else:
+            write(ASSETS / f"blockstates/{name}.json", {"variants": variants})
         write(ASSETS / f"items/{name}.json", {"model": {"type": "minecraft:model",
               "model": f"{MOD}block/{item}" if item else f"{MOD}item/{name}"}})
     write(ASSETS / "items/tubo_de_cobre.json", {"model": {"type": "minecraft:model", "model": MOD + "item/tubo_de_cobre"}})

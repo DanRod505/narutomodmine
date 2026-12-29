@@ -1,7 +1,161 @@
 {
-  "variants": {
-    "": {
-      "model": "projetoshinobi:block/chabudai"
+  "multipart": [
+    {
+      "apply": {
+        "model": "projetoshinobi:block/chabudai_tampo"
+      }
+    },
+    {
+      "when": {
+        "north": "false"
+      },
+      "apply": {
+        "model": "projetoshinobi:block/chabudai_lado"
+      }
+    },
+    {
+      "when": {
+        "north": "false",
+        "west": "false"
+      },
+      "apply": {
+        "model": "projetoshinobi:block/chabudai_ponta"
+      }
+    },
+    {
+      "when": {
+        "north": "false",
+        "west": "true"
+      },
+      "apply": {
+        "model": "projetoshinobi:block/chabudai_segue"
+      }
+    },
+    {
+      "when": {
+        "north": "true",
+        "west": "false"
+      },
+      "apply": {
+        "model": "projetoshinobi:block/chabudai_desce"
+      }
+    },
+    {
+      "when": {
+        "east": "false"
+      },
+      "apply": {
+        "model": "projetoshinobi:block/chabudai_lado",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "east": "false",
+        "north": "false"
+      },
+      "apply": {
+        "model": "projetoshinobi:block/chabudai_ponta",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "east": "false",
+        "north": "true"
+      },
+      "apply": {
+        "model": "projetoshinobi:block/chabudai_segue",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "east": "true",
+        "north": "false"
+      },
+      "apply": {
+        "model": "projetoshinobi:block/chabudai_desce",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "south": "false"
+      },
+      "apply": {
+        "model": "projetoshinobi:block/chabudai_lado",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "south": "false",
+        "east": "false"
+      },
+      "apply": {
+        "model": "projetoshinobi:block/chabudai_ponta",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "south": "false",
+        "east": "true"
+      },
+      "apply": {
+        "model": "projetoshinobi:block/chabudai_segue",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "south": "true",
+        "east": "false"
+      },
+      "apply": {
+        "model": "projetoshinobi:block/chabudai_desce",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "west": "false"
+      },
+      "apply": {
+        "model": "projetoshinobi:block/chabudai_lado",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "west": "false",
+        "south": "false"
+      },
+      "apply": {
+        "model": "projetoshinobi:block/chabudai_ponta",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "west": "false",
+        "south": "true"
+      },
+      "apply": {
+        "model": "projetoshinobi:block/chabudai_segue",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "west": "true",
+        "south": "false"
+      },
+      "apply": {
+        "model": "projetoshinobi:block/chabudai_desce",
+        "y": 270
+      }
     }
-  }
+  ]
 }

@@ -6,8 +6,14 @@ Cada placa tem um código permanente. M identifica a mansão e A identifica a Ac
 
 1. Localize o código na entrada e confirme a altura do piso. As coordenadas são absolutas na seed 260190. A coluna das placas indica o bloco da placa, não um ponto de teleporte.
 2. As faixas indicam áreas de referência. Confira as paredes curvas, estantes, passagens e escadas no jogo antes de editar. Evite preencher a caixa inteira de uma sala ou de uma torre. Preserve as placas e seus suportes.
-3. Móveis, luz e acabamento ficam em [MansionInterior.java](../../src/main/java/com/projetoshinobi/village/MansionInterior.java) e [AcademyInterior.java](../../src/main/java/com/projetoshinobi/village/AcademyInterior.java), com um método por sala. Eles trabalham em um rascunho, e [Interiors.java](../../src/main/java/com/projetoshinobi/village/Interiors.java) só troca no mundo o bloco que ainda está como a construção original deixou. Paredes, andares e escadas continuam em [Academy.java](../../src/main/java/com/projetoshinobi/village/Academy.java), [Office.java](../../src/main/java/com/projetoshinobi/village/Office.java) e no esquema da mansão. Um mundo já decorado com uma versão anterior da mobília não reconhece uma mudança feita depois: os blocos dela contam como mudados por alguém.
+3. Móveis, luz e acabamento ficam em [MansionInterior.java](../../src/main/java/com/projetoshinobi/village/MansionInterior.java) e [AcademyInterior.java](../../src/main/java/com/projetoshinobi/village/AcademyInterior.java), com um método por sala. Eles trabalham em um rascunho, e [Interiors.java](../../src/main/java/com/projetoshinobi/village/Interiors.java) só troca no mundo o bloco que ainda está como a construção original deixou. Paredes, andares e escadas continuam em [Academy.java](../../src/main/java/com/projetoshinobi/village/Academy.java), [Office.java](../../src/main/java/com/projetoshinobi/village/Office.java) e no esquema da mansão.
 4. Se mover um acesso, atualize [RoomSigns.java](../../src/main/java/com/projetoshinobi/village/RoomSigns.java), os dois idiomas e esta tabela. Não recicle códigos.
+
+## Trocar a mobília
+
+- Uma sala pode ser refeita no método dela. Quem preferir construir direto em `Academy` ou `Office` deve tirar o método da sala em `MansionInterior` ou `AcademyInterior`, para as duas mobílias não se misturarem.
+- Não ponha móveis sobre degraus, nem no caminho deles. Peças de mesa (`TabletopBlock`) descem sozinhas até o tampo da mesa baixa.
+- Mundos já decorados só recebem a troca porque `Interiors.RELEASED` lista o que cada versão pôs. A lista de cada uma fica em `data/projetoshinobi/interiores/<versão>.gz`. Ao publicar outra mobília, acrescente a lista dela. O formato está em `Interiors.released()`: nomes dos blocos e, para cada bloco diferente da construção original, a posição a partir de `NorthAxis.BASE` e o número do nome.
 
 ## Instalação
 

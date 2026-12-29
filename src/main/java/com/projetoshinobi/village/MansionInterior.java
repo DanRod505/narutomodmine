@@ -47,6 +47,7 @@ final class MansionInterior {
         m.office();
         m.hangings();
         m.lights();
+        m.d.trimNeon(-56, 1, -8, 56, 42, 60, NEON_AMBER.get());
         for (int floor : new int[] {13, 28}) {
             m.d.rails(floor, -52, -3, 52, 55);
         }
@@ -108,16 +109,19 @@ final class MansionInterior {
                         }
                         d.set(x, y, z, CHOCHIN_RED.get().defaultBlockState().setValue(BlockStateProperties.HANGING, true));
                     } else if (d.air(x, y + 1, z) && d.is(x, y - 1, z, DARK_OAK_PLANKS)) {
-                        // Corrimão das escadas: uma lanterna a cada três degraus.
-                        if (y == 14 || y == 29) {
-                            d.set(x, y, z, AIR);
-                        } else if (Math.floorMod(x, 3) == 0) {
-                            d.put(x, y, z, ANDON);
-                        } else {
-                            d.set(x, y, z, DARK_OAK_SLAB);
-                        }
+                        // Corrimão das escadas inteiro, sem luminária encaixada entre os degraus.
+                        d.set(x, y, z, y == 14 || y == 29 ? AIR : DARK_OAK_SLAB);
+                    } else if ((y == 12 || y == 25) && d.is(x, y - 1, z, DARK_OAK_PLANKS) && !d.air(x, y + 1, z)) {
+                        d.set(x, y, z, DARK_OAK_PLANKS); // Fim do corrimão, embaixo do piso de cima.
                     } else {
                         d.put(x, y, z, ANDON);
+                    }
+                }
+                // Luz invisível acima dos degraus, na coluna do meio da escada.
+                for (int y = 2; y < 28; y += 3) {
+                    if (d.is(x, y, z, SPRUCE_STAIRS) && d.is(x, y, z - 1, SPRUCE_STAIRS) && d.is(x, y, z + 1, SPRUCE_STAIRS)
+                            && d.free(x, y + 2, z)) {
+                        d.set(x, y + 2, z, LIGHT);
                     }
                 }
                 for (int floor : FLOORS) {
@@ -226,9 +230,8 @@ final class MansionInterior {
         d.fill(c - 1, 1, 41, c + 1, 1, 41, TABLE, SOUTH);
         d.put(c, 2, 41, TEA);
         d.put(c + side, 2, 41, STUDY, SOUTH);
-        d.put(c + 4 * side, 1, 39, TANSU, side < 0 ? EAST : WEST);
-        d.put(c + 4 * side, 2, 39, RADIO, side < 0 ? EAST : WEST);
-        d.put(c + 4 * side, 1, 43, SCREEN, side < 0 ? EAST : WEST);
+        d.put(c + 3 * side, 1, 37, TANSU, SOUTH);
+        d.put(c + 3 * side, 2, 37, RADIO, SOUTH);
         d.hang(c, 6, 41, CHOCHIN);
     }
 
@@ -288,12 +291,17 @@ final class MansionInterior {
             for (int z = 0; z <= 30; z++) {
                 if (d.is(x, 1, z, CYAN_WOOL) && !d.is(x - 1, 1, z, CYAN_WOOL) && !d.is(x, 1, z - 1, CYAN_WOOL)
                         && d.is(x + 2, 1, z, CYAN_WOOL)) {
+                    // Neste vão passa a escada: o leito não cabe e os degraus ficam livres.
+                    boolean stairs = d.is(x + 1, 1, z + 1, SPRUCE_STAIRS);
                     for (int j = z; j <= z + 3; j++) {
                         for (int i = x; i <= x + 2; i++) {
                             if (d.is(i, 1, j, CYAN_WOOL)) {
                                 d.clear(i, 1, j, i, 2, j);
                             }
                         }
+                    }
+                    if (stairs) {
+                        continue;
                     }
                     bed(x + 1, 1, z);
                     d.put(x, 1, z, TANSU, SOUTH);
@@ -381,6 +389,9 @@ final class MansionInterior {
         d.clear(-43, y, 14, -27, y + 3, 26);
         for (int z : new int[] {15, 18, 21}) {
             for (int c : new int[] {-41, -35, -29}) {
+                if (!d.solid(c, y - 1, z)) {
+                    continue; // Aqui o piso termina no vão entre as torres.
+                }
                 d.fill(c - 1, y, z, c + 1, y, z, DESK, NORTH);
                 d.put(c - 1, y, z + 1, CHAIR, NORTH);
                 d.put(c + 1, y, z + 1, CHAIR, NORTH);

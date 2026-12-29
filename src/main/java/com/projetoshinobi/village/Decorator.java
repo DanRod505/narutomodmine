@@ -7,6 +7,9 @@ import java.util.function.BiPredicate;
 import java.util.function.Supplier;
 
 import com.projetoshinobi.block.PipeBlock;
+import com.projetoshinobi.block.ScreenBlock;
+import com.projetoshinobi.block.TableBlock;
+import com.projetoshinobi.block.TabletopBlock;
 import com.projetoshinobi.block.TallDecorBlock;
 import com.projetoshinobi.registry.ModBlocks;
 import net.minecraft.core.BlockPos;
@@ -95,7 +98,9 @@ final class Decorator {
     }
 
     static BlockState facing(Block block, Direction front) {
-        return block.defaultBlockState().setValue(BlockStateProperties.HORIZONTAL_FACING, front);
+        BlockState state = block.defaultBlockState();
+        return state.hasProperty(BlockStateProperties.HORIZONTAL_FACING)
+                ? state.setValue(BlockStateProperties.HORIZONTAL_FACING, front) : state;
     }
 
     /** Peça com frente. As de dois blocos ganham as duas metades. */
@@ -220,6 +225,50 @@ final class Decorator {
                         break;
                     }
                 }
+            }
+        }
+    }
+
+    /** Tira os pedaços de neon com menos de três blocos seguidos, que nas paredes curvas parecem luz quebrada. */
+    void trimNeon(int x0, int y0, int z0, int x1, int y1, int z1, Block neon) {
+        Set<BlockPos> loose = new HashSet<>();
+        for (int x = x0; x <= x1; x++) {
+            for (int z = z0; z <= z1; z++) {
+                for (int y = y0; y <= y1; y++) {
+                    BlockState state = get(x, y, z);
+                    if (!state.is(neon)) {
+                        continue;
+                    }
+                    Direction along = state.getValue(BlockStateProperties.HORIZONTAL_FACING).getClockWise();
+                    int length = 1;
+                    for (int way : new int[] {-1, 1}) {
+                        for (int i = way; get(x + i * along.getStepX(), y, z + i * along.getStepZ()) == state; i += way) {
+                            length++;
+                        }
+                    }
+                    if (length < 3) {
+                        loose.add(at(x, y, z));
+                    }
+                }
+            }
+        }
+        loose.forEach(pos -> blocks.put(pos, Blocks.AIR.defaultBlockState()));
+    }
+
+    /** Junta as mesas baixas vizinhas, desce para o tampo o que está em cima delas e dobra os biombos. */
+    static void settle(Map<BlockPos, BlockState> blocks) {
+        BlockState air = Blocks.AIR.defaultBlockState();
+        for (var entry : blocks.entrySet()) {
+            BlockState state = entry.getValue();
+            if (state.getBlock() instanceof TableBlock table) {
+                for (Direction side : Direction.Plane.HORIZONTAL) {
+                    state = table.joined(state, side, blocks.getOrDefault(entry.getKey().relative(side), air));
+                }
+                entry.setValue(state);
+            } else if (state.getBlock() instanceof ScreenBlock) {
+                entry.setValue(ScreenBlock.folded(state, entry.getKey()));
+            } else if (state.getBlock() instanceof TabletopBlock) {
+                entry.setValue(TabletopBlock.resting(state, blocks.getOrDefault(entry.getKey().below(), air)));
             }
         }
     }

@@ -1,5 +1,6 @@
 {
   "parent": "minecraft:block/block",
+  "ambientocclusion": false,
   "textures": {
     "particle": "projetoshinobi:block/latao",
     "cobre": "projetoshinobi:block/cobre",

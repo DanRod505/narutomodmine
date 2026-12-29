@@ -1,33 +1,63 @@
 {
   "variants": {
-    "facing=north,half=lower": {
+    "dobra=false,facing=north,half=lower": {
       "model": "projetoshinobi:block/biombo_lower"
     },
-    "facing=east,half=lower": {
+    "dobra=false,facing=east,half=lower": {
       "model": "projetoshinobi:block/biombo_lower",
       "y": 90
     },
-    "facing=south,half=lower": {
+    "dobra=false,facing=south,half=lower": {
       "model": "projetoshinobi:block/biombo_lower",
       "y": 180
     },
-    "facing=west,half=lower": {
+    "dobra=false,facing=west,half=lower": {
       "model": "projetoshinobi:block/biombo_lower",
       "y": 270
     },
-    "facing=north,half=upper": {
+    "dobra=true,facing=north,half=lower": {
+      "model": "projetoshinobi:block/biombo_lower_dobra"
+    },
+    "dobra=true,facing=east,half=lower": {
+      "model": "projetoshinobi:block/biombo_lower_dobra",
+      "y": 90
+    },
+    "dobra=true,facing=south,half=lower": {
+      "model": "projetoshinobi:block/biombo_lower_dobra",
+      "y": 180
+    },
+    "dobra=true,facing=west,half=lower": {
+      "model": "projetoshinobi:block/biombo_lower_dobra",
+      "y": 270
+    },
+    "dobra=false,facing=north,half=upper": {
       "model": "projetoshinobi:block/biombo_upper"
     },
-    "facing=east,half=upper": {
+    "dobra=false,facing=east,half=upper": {
       "model": "projetoshinobi:block/biombo_upper",
       "y": 90
     },
-    "facing=south,half=upper": {
+    "dobra=false,facing=south,half=upper": {
       "model": "projetoshinobi:block/biombo_upper",
       "y": 180
     },
-    "facing=west,half=upper": {
+    "dobra=false,facing=west,half=upper": {
       "model": "projetoshinobi:block/biombo_upper",
+      "y": 270
+    },
+    "dobra=true,facing=north,half=upper": {
+      "model": "projetoshinobi:block/biombo_upper_dobra"
+    },
+    "dobra=true,facing=east,half=upper": {
+      "model": "projetoshinobi:block/biombo_upper_dobra",
+      "y": 90
+    },
+    "dobra=true,facing=south,half=upper": {
+      "model": "projetoshinobi:block/biombo_upper_dobra",
+      "y": 180
+    },
+    "dobra=true,facing=west,half=upper": {
+      "model": "projetoshinobi:block/biombo_upper_dobra",
       "y": 270
     }
   }

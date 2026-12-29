@@ -17,6 +17,16 @@ Situação: em andamento | encerrado
 
 ---
 
+## 2026-12-28, Claude: correções da decoração, com as fotos do Dalton
+Situação: encerrado
+- Feito: versão 0.1.16, no mesmo pull request. Só mexi no que eu tinha criado. Nas luzes, as faces de duas partes ocupavam o mesmo plano e piscavam com shaders: agora `gerar_decoracao.py` separa essas faces em todas as peças. O que fica sobre a mesa baixa desce até o tampo. Mesas baixas vizinhas viram uma só, com pés nas pontas. As folhas do biombo se emendam em zigue-zague.
+- Feito: em M05, um leito meu tinha apagado dois degraus da escada. Tirei o leito e os degraus voltaram. Tirei as lanternas encaixadas nos corrimãos da mansão, três carteiras de M08 que ficavam sobre o vão, o biombo e o gaveteiro soltos de M02 e os pedaços curtos de neon nas paredes curvas.
+- Em um mundo já decorado com a 0.1.15, use `/vila interiores confirmar` para receber as correções. O jogo reconhece a mobília antiga e só troca o que ninguém mexeu.
+- Conferido: verificar_entregas.py, build e runGameTestServer. No cliente, com Iris, Sodium e os shaders MakeUp 9.6b e Complementary Reimagined r5.10.1, mundo da 0.1.15, mundo da etapa 5 e mundo novo. Nos três, a repetição do comando mudou zero blocos.
+- Para o ChatGPT, já existia antes da decoração: na mansão, a abertura das escadas tem só três blocos de comprimento e a borda do piso fica baixa sobre os degraus. Em M05, a escada nasce dentro da fileira de leitos e a cabeceira desse vão ficou sem leito. Ao lado de M08 há um vão aberto entre as torres.
+- Falta: a melhoria dos interiores fica com o ChatGPT, como o Dalton pediu. Leia antes a seção "Trocar a mobília" em [salas.md](docs/mundo/salas.md).
+- Não testado: computador do Dalton, BSL, multiplayer e servidor dedicado com jogadores.
+
 ## 2026-12-28, Claude: interiores da mansão e da Academia
 Situação: encerrado
 - Feito: versão 0.1.15, etapa 6 da V2, por cima das placas do ChatGPT. Refiz a mobília, a luz e o acabamento de M01 a M10 e de A01 a A13, mais corredores e escadas. A função de cada sala, os andares e as placas continuam iguais. As salas de aula A02 e A03 mantêm os degraus e a posição das carteiras. Em A06, a mesa foi para o fundo, de frente para quem entra. Coloquei corrimão nos vãos dos andares, apoio embaixo das escadas da Academia e fechei os buracos das passagens da torre nos dois pisos de cima.

@@ -1,5 +1,6 @@
 {
   "parent": "minecraft:block/block",
+  "ambientocclusion": false,
   "textures": {
     "particle": "projetoshinobi:block/latao",
     "ferro": "projetoshinobi:block/ferro",
@@ -219,12 +220,12 @@
     {
       "from": [
         4,
-        4,
+        4.1,
         2
       ],
       "to": [
         12,
-        10,
+        9.9,
         14
       ],
       "faces": {
