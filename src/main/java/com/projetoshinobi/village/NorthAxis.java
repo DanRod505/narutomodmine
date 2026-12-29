@@ -15,7 +15,7 @@ import static net.minecraft.world.level.block.Blocks.*;
 /** Primeiro trecho da planta 1024. Coordenadas locais em blocos, +Z para sul. */
 final class NorthAxis {
     /** Aumente a cada etapa nova da construção. O save guarda a etapa com que o mundo foi criado. */
-    static final int STAGE = 4;
+    static final int STAGE = 5;
     static final BlockPos BASE = new BlockPos(464, 97, 416);
     static final BlockPos SPAWN = BASE.offset(0, 1, 127);
     private static final VillageCanvas.Area NORTH = new VillageCanvas.Area(-185,-174,185,176);
@@ -45,6 +45,7 @@ final class NorthAxis {
         b.avenue();
         Academy.build(b);
         Streets.build(b);
+        RoomSigns.apply(level, true);
         VillagePlacer.finishLight(level, BASE, NORTH);
         VillagePlacer.finishLight(level, BASE, SOUTH);
         int people = Residents.settle(level);

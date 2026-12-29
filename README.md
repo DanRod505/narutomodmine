@@ -20,7 +20,7 @@ A tela de criar mundo já abre com o tipo **Mundo Ninja** escolhido. Ele usa o t
 - Mundos que já existem não mudam.
 - Em servidor dedicado, um `server.properties` novo já vem com `level-type=projetoshinobi:mundo_ninja`. Em um arquivo que já existe, troque essa linha antes de criar o mundo.
 
-Coordenadas, planta interativa e próximas etapas: [guia do mundo](docs/mundo/README.md).
+Coordenadas, planta interativa e próximas etapas: [guia do mundo](docs/mundo/README.md). Veja também o [índice de salas da mansão e da Academia](docs/mundo/salas.md) com os códigos das placas, pisos e coordenadas.
 
 ## Trocar os nomes
 

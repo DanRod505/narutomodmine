@@ -17,6 +17,13 @@ Situação: em andamento | encerrado
 
 ---
 
+## 2026-12-28, ChatGPT: sinalização interna da mansão e da Academia
+Situação: encerrado
+- Feito: versão 0.1.14, etapa 5 da V2. Instalei 39 placas para 23 ambientes. Use [o índice de salas](docs/mundo/salas.md) para localizar cada ambiente antes de decorar. Registre os códigos que alterar. A decoração e as paredes foram preservadas.
+- Conferido: verificar_entregas.py, build e GameTest. No Minecraft com a seed 260190, conferi seis acessos visualmente e validei as coordenadas, códigos, chaves de tradução e cera das 39 placas no save. Em uma cópia da etapa 4, ocupei um ponto com um bloco de diamante. A prévia contou 38 posições livres, a instalação colocou 38 e a repetição colocou zero. Conferi o bloco e as 38 placas no save.
+- Falta: em mundos V2 anteriores, consulte `/vila placas` e use `/vila placas confirmar` se quiser instalar. A decoração fica para a próxima tarefa.
+- Não testado: leitura visual em inglês, servidor dedicado com jogadores e reformas que tenham mudado a função das salas.
+
 ## 2026-12-28, Claude: Mundo Ninja com seed fixa
 Situação: encerrado
 - Feito: versão 0.1.13. Tipo de mundo "Mundo Ninja", já escolhido na tela de criar mundo, sempre com a seed 260190. As quatro etapas do ChatGPT são construídas sozinhas nele, sem o argumento `plantaV2`, que saiu. Teuchi, Iruka, Izumo e os oito ninjas foram colocados na vila nova. O save guarda a etapa da planta. As construções do ChatGPT entraram sem mudança.
