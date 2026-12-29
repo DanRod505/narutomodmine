@@ -31,7 +31,7 @@ import net.minecraft.world.phys.AABB;
  */
 final class Interiors {
     /** O que cada versão já publicada pôs no mundo. Ao publicar outra mobília, guarde a lista dela aqui também. */
-    private static final String[] RELEASED = {"0.1.15", "0.1.16"};
+    private static final String[] RELEASED = {"0.1.15", "0.1.16", "0.1.18"};
 
     private Interiors() {}
 
@@ -40,6 +40,7 @@ final class Interiors {
     static void decorate(NorthAxis draft) {
         MansionInterior.decorate(draft);
         AcademyInterior.decorate(draft);
+        MansionAccess.build(draft);
         Decorator.settle(draft.blocks());
     }
 
@@ -108,6 +109,7 @@ final class Interiors {
         NorthAxis.loadBuildings(level);
         Result result = apply(level, install);
         if (install) {
+            RoomSigns.routes(level, true);
             NorthAxis.finishBuildings(level);
         }
         String key = "comando.projetoshinobi.interiores." + (install ? "fim" : "previa");

@@ -17,6 +17,13 @@ Situação: em andamento | encerrado
 
 ---
 
+## 2026-12-29, ChatGPT: acessos da mansão
+Situação: encerrado
+- Feito: versão 0.1.18, etapa 7. Três caixas de escada com retorno em U, portais, sete placas de direção, saídas cobertas e quatro galerias. O quadro da M08 e as carteiras mudaram para ficarem de frente um para o outro, a mesa de M06 recuou e a escada de M05 tem divisória. A chegada de M10 fica a oeste. As rotas e os limites estão em [salas.md](docs/mundo/salas.md).
+- Conferido: verificar_entregas.py, build, GameTest e cliente em português sem shaders. Em mundo novo e numa cópia da 0.1.17, simulei o movimento do jogador em sobrevivência sem saltar pelas sete subidas e pelas quatro galerias. Na cópia, a prévia e a execução de /vila interiores indicaram 5.338 mudanças, a repetição deu zero. Entre 21.168 posições com blocos em pelo menos uma das duas leituras na faixa de circulação, só diferiu o bloco de diamante colocado para testar a preservação.
+- Falta: reforma da mobília do gabinete e antessala dependem da próxima tarefa. Manter os portais e passagens livres. O comando para saves antigos compara bloco a bloco. Uma intervenção no meio de um lance pode deixar a passagem incompleta.
+- Não testado: shaders, multiplayer, descidas automatizadas ou todos os layouts de mundos personalizados.
+
 ## 2026-12-29, Claude: peças que encostam sozinhas na mesa baixa
 Situação: encerrado
 - Feito: versão 0.1.17, no mesmo pull request. O Dalton avisou que os objetos ainda flutuavam na 0.1.16, e estava certo: a peça sabia que estava na mesa, mas `gerar_decoracao.py` gravava só o desenho da altura normal. Eu não tinha visto isso nas fotos.

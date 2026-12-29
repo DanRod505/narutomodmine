@@ -27,6 +27,13 @@ final class RoomSigns {
     private record Spot(String code, int x, int y, int z, Direction face, Block support) {
         SignText text() {
             String key = PREFIX + code.toLowerCase(Locale.ROOT);
+            if (code.startsWith("via")) {
+                return new SignText().setColor(DyeColor.ORANGE).setHasGlowingText(true)
+                        .setMessage(0, Component.translatable(PREFIX + "escada"))
+                        .setMessage(1, Component.literal("------------"))
+                        .setMessage(2, Component.translatable(key))
+                        .setMessage(3, Component.literal(face == Direction.WEST ? ">>>" : "<<<"));
+            }
             String floor = y == 99 ? "terreo" : y == 112 ? "meio" : "alto";
             return new SignText().setColor(DyeColor.ORANGE).setHasGlowingText(true)
                     .setMessage(0, Component.literal("- " + code + " -"))
@@ -89,9 +96,28 @@ final class RoomSigns {
         return cells;
     }
 
+    // Os apoios destas placas são construídos pela reforma, depois da decoração.
+    private static final Spot[] ROUTES = {
+        new Spot("via1", 459, 99, 435, Direction.SOUTH, Blocks.STRIPPED_DARK_OAK_LOG),
+        new Spot("via2", 459, 112, 435, Direction.SOUTH, Blocks.STRIPPED_DARK_OAK_LOG),
+        new Spot("via3", 460, 127, 432, Direction.WEST, Blocks.OCHRE_FROGLIGHT),
+        new Spot("via4", 425, 99, 427, Direction.WEST, Blocks.OCHRE_FROGLIGHT),
+        new Spot("via5", 495, 99, 427, Direction.WEST, Blocks.OCHRE_FROGLIGHT),
+        new Spot("via3", 425, 112, 427, Direction.WEST, Blocks.OCHRE_FROGLIGHT),
+        new Spot("via3", 495, 112, 427, Direction.WEST, Blocks.OCHRE_FROGLIGHT)
+    };
+
+    static int routes(ServerLevel level, boolean install) {
+        return apply(level, install, ROUTES);
+    }
+
     static int apply(ServerLevel level, boolean install) {
+        return apply(level, install, SPOTS) + routes(level, install);
+    }
+
+    private static int apply(ServerLevel level, boolean install, Spot[] spots) {
         int count = 0;
-        for (Spot spot : SPOTS) {
+        for (Spot spot : spots) {
             BlockPos wall = new BlockPos(spot.x, spot.y, spot.z);
             BlockPos pos = wall.relative(spot.face);
             if (!level.getBlockState(wall).is(spot.support) || !level.isEmptyBlock(pos)) continue;
@@ -117,7 +143,7 @@ final class RoomSigns {
         }
         int count = apply(level, install);
         String key = "comando.projetoshinobi.placas." + (install ? "fim" : "previa");
-        source.sendSuccess(() -> Component.translatable(key, count, SPOTS.length - count), install);
+        source.sendSuccess(() -> Component.translatable(key, count, SPOTS.length + ROUTES.length - count), install);
         return count;
     }
 }

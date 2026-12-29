@@ -19,6 +19,20 @@ Cada placa tem um código permanente. M identifica a mansão e A identifica a Ac
 
 Novos mundos da V2 recebem as placas durante a construção. Em um save V2 anterior, um operador pode consultar `/vila placas` e executar `/vila placas confirmar`. O comando não reconstrói prédios nem move móveis. Ele ignora locais ocupados, placas existentes e paredes incompatíveis. A etapa original do save continua registrada. Os códigos identificam a distribuição da etapa 4 em diante. Em versões mais antigas ou reformadas, confira a planta antes de confirmar.
 
+## Circulação da mansão
+
+Desde a etapa 7, [MansionAccess.java](../../src/main/java/com/projetoshinobi/village/MansionAccess.java) fecha os vãos originais e constrói as escadas depois da mobília. As coordenadas abaixo são pontos de partida no mundo, na altura dos pés. Olhe para leste, suba, vire à esquerda no patamar e volte para oeste. O lance seguinte começa do mesmo lado da torre. A porta na cobertura abre para oeste.
+
+| Torre | X | Z de partida | Y dos pés, incluindo a cobertura | Destino |
+|---|---:|---:|---|---|
+| Central | 458 | 434 | 98 → 111 → 126 → 140 | Conselho, gabinete e terraço |
+| Oeste | 423 | 429 | 98 → 111 → 121 | Biblioteca, sala de aula e terraço |
+| Leste | 493 | 429 | 98 → 111 → 121 | Enfermaria, descanso e terraço |
+
+- Mantenha livres os patamares e o acesso pelo oeste. No gabinete, o jogador chega a oeste da mesa. Reserve a passagem sob o portal até a frente da mesa na próxima reforma.
+- As galerias entre as torres ficam em X 438–444 e 484–490, com passagem em Z 431–435 nos pisos Y 97 e 110. As sete placas de escada são direcionais, além dos códigos de sala.
+- Em um mundo existente, consulte `/vila interiores` antes de usar `/vila interiores confirmar`. A prévia conta os blocos de interiores, sem as placas adicionais. O comando inclui a decoração de versões anteriores nos dois edifícios. Ele não altera a etapa registrada no save. Em áreas personalizadas, faça uma cópia antes e inspecione os lances depois. A comparação é por bloco e não garante uma escada completa se algum trecho já foi editado.
+
 ## Mansão
 
 | Código | Ambiente | Piso Y | Placas X, Y, Z | Referência |

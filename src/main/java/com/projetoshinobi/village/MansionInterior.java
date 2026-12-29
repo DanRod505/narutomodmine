@@ -254,13 +254,13 @@ final class MansionInterior {
 
     // M06
     private void archive() {
-        d.fill(-1, 1, 11, 1, 1, 11, TABLE, SOUTH);
+        d.fill(-1, 1, 9, 1, 1, 9, TABLE, SOUTH);
         for (int x = -1; x <= 1; x += 2) {
-            d.put(x, 1, 10, CUSHION_RED);
-            d.put(x, 1, 12, CUSHION_BLUE);
+            d.put(x, 1, 8, CUSHION_RED);
+            d.put(x, 1, 10, CUSHION_BLUE);
         }
-        d.put(-1, 2, 11, STUDY, SOUTH);
-        d.put(1, 2, 11, ANDON);
+        d.put(-1, 2, 9, STUDY, SOUTH);
+        d.put(1, 2, 9, ANDON);
         d.wall(0, 2, 4, SCROLL_GEAR, SOUTH);
         for (int x : new int[] {-8, 0, 8}) {
             d.hang(x, 6, 10, CHOCHIN);
@@ -386,9 +386,10 @@ final class MansionInterior {
     // M08
     private void classroom() {
         int y = 14;
+        d.clear(-41, y, 5, -29, y + 5, 5);
         d.clear(-43, y, 14, -27, y + 3, 26);
-        for (int z : new int[] {15, 18, 21}) {
-            for (int c : new int[] {-41, -35, -29}) {
+        for (int z : new int[] {18, 21, 24}) {
+            for (int c : new int[] {-43, -38, -33}) {
                 if (!d.solid(c, y - 1, z)) {
                     continue; // Aqui o piso termina no vão entre as torres.
                 }
@@ -398,14 +399,14 @@ final class MansionInterior {
                 d.put(c + (z % 2 == 0 ? 1 : -1), y + 1, z, STUDY, SOUTH);
             }
         }
-        d.fill(-37, y, 7, -35, y, 7, DESK, SOUTH);
-        d.put(-36, y, 6, CHAIR, SOUTH);
-        d.put(-37, y + 1, 7, ANDON);
-        d.put(-35, y + 1, 7, RADIO, NORTH);
-        for (int x : new int[] {-41, -35, -29}) {
-            d.hang(x, y + 5, 17, CHOCHIN);
+        d.fill(-37, y, 16, -35, y, 16, DESK, SOUTH);
+        d.put(-36, y, 15, CHAIR, SOUTH);
+        d.put(-37, y + 1, 16, ANDON);
+        d.put(-35, y + 1, 16, RADIO, NORTH);
+        for (int x : new int[] {-43, -38, -33}) {
+            d.hang(x, y + 5, 21, CHOCHIN);
         }
-        d.hang(-36, y + 5, 9, CHANDELIER);
+        d.hang(-36, y + 5, 16, CHANDELIER);
     }
 
     // M09
