@@ -17,6 +17,13 @@ Situação: em andamento | encerrado
 
 ---
 
+## 2026-12-28, ChatGPT: escarpa, placas e ampliação da Academia
+Situação: encerrado
+- Feito: prévia optativa 0.1.11 da planta V2. Esculpi os cinco rostos na escarpa, acrescentei construções cenográficas na rocha e substituí os traços das placas por um atlas próprio gerado em pixel art. A Academia ganhou pátio com balanço, muros parciais, dojo, almoxarifado, salas especializadas e atendimento na torre. A disposição adapta a seção Locais da Wiki Naruto e combina épocas. O arquivo de símbolos do Dalton foi preservado.
+- Conferido: build, verificar_entregas.py, GameTest padrão, duas gerações da seed 260190 e uma cópia da etapa 02 no cliente. Capturas locais. A etapa antiga conserva as construções.
+- Falta: restante da vila e sistemas de jogo. Balanço, trilha na montanha, casas da escarpa e atendimento de missões são cenográficos. Sem publicação.
+- Não testado: multiplayer, servidor dedicado com jogadores e instalação externa.
+
 ## 2026-12-28, ChatGPT: monumento, Academia e gabinete da planta V2
 Situação: encerrado
 - Feito: prévia 0.1.10. Cinco Hokages em níveis distintos, torre e seis salas em degraus, gabinete com mesa, janelas e emblemas. As partes fora das fotos são interpretações. Mapas em molduras guardam os letreiros. A geração continua opcional na seed 260190.
