@@ -1,15 +1,14 @@
 # Mundo do Projeto Shinobi · integração da planta V2
 
-**Entrega 0.1.12 • Minecraft Java 26.1.2 • NeoForge 26.1.2.130 • Overworld normal • seed decimal 260190**
+**Versão 0.1.13 • Minecraft Java 26.1.2 • NeoForge 26.1.2.130 • Overworld normal • seed decimal 260190**
 
-O PR entrega quatro etapas da construção de Konoha. A escolha automática da seed é a próxima tarefa do Claude. Hoje a seed sozinha não ativa o bairro. A vila anterior continua como padrão.
+As quatro primeiras etapas de Konoha foram feitas na 0.1.12. Desde a 0.1.13 elas são construídas sozinhas em todo mundo novo do tipo **Mundo Ninja**, que já vem escolhido e usa sempre esta seed.
 
-## Como reproduzir agora
+## Como ver no jogo
 
-1. Execute `./gradlew runClient -PplantaV2` na raiz. No PowerShell use `.\gradlew.bat runClient -PplantaV2`. Num perfil instalado, use o argumento de JVM `-Dprojetoshinobi.plantaV2=true` no processo que hospeda o mundo.
-2. Crie um mundo **novo**, tipo normal, seed `260190`, com geração de estruturas ligada. Para inspecionar, habilite comandos. Aguarde a mensagem de eixo norte pronto no log. A construção inicial carrega terreno e recalcula iluminação.
-3. Confira `/seed` e use `/vila ir` com permissão. O jogador deve chegar à avenida em **464, 98, 543**, olhando para norte. Use `/gamemode spectator` e `/tp @s 464 181 599 180 22` para a vista geral.
-4. Salve e reabra sem o argumento. A marca persistida mantém o traçado. Uma construção anterior não recebe as novas quadras automaticamente. Use uma cópia para testar saves existentes.
+1. Execute `./gradlew runClient` na raiz e crie um mundo sem mudar o tipo. A construção inicial leva de um a dois minutos.
+2. O jogador nasce na avenida em **464, 98, 543**, olhando para norte. `/vila ir` volta a esse ponto. Para a vista geral use `/gamemode spectator` e `/tp @s 464 181 599 180 22`.
+3. Um mundo já criado não recebe etapas novas. Para ver uma etapa nova, crie outro mundo.
 
 ## Mapa do mundo
 
@@ -49,15 +48,17 @@ Abra [planta.html](planta.html) no navegador após baixar ou clonar **a pasta in
 | Floricultura | 521 | 546 | Loja |
 | Apartamento do Naruto | 415 | 551 | Volume residencial inicial |
 
-Além desses pontos há 58 prédios comuns e a avenida até Z 813. A muralha completa, os distritos, o subsolo e as outras vilas ainda são planos. Moradores, comércio, cura e missões da vila anterior ainda precisam de integração.
+Além desses pontos há 58 prédios comuns e a avenida até Z 813. A muralha completa, os distritos, o subsolo e as outras vilas ainda são planos. Teuchi, Iruka, Izumo e os oito ninjas já moram aqui. Os demais moradores, comércio, cura e missões da vila anterior ainda precisam de integração.
 
-## Para o Claude implementar a seed fixa
+## Como a seed fixa funciona
 
-1. **Criação do mundo.** Aplique `260190L` às opções de geração antes de criar o Overworld e de gerar o primeiro chunk. Considere separadamente o cliente integrado e o servidor dedicado. Preserve as opções de mundos existentes e os mundos especiais de testes. Não tente mudar a seed em `ServerStartedEvent`, quando parte do terreno já existe.
-2. **Seleção da construção.** Em [VillageEvents.java](../../src/main/java/com/projetoshinobi/village/VillageEvents.java), revise a condição de `onServerStarted`. Hoje ela exige origem ausente, tempo zero, propriedade da prévia, seed correta e gerador `NoiseBasedChunkGenerator`. Essa classe sozinha não garante o preset normal. Ao tornar a V2 padrão nos mundos novos do mod, substitua a dependência da propriedade e mantenha uma decisão explícita sobre o gerador. Se só fixar a seed, o caminho alternativo ainda chama `findSite` e cria a vila antiga.
-3. **Persistência.** Chame `NorthAxis.build(level)` uma vez, depois `data.markNorthAxis()`, defina o respawn em `NorthAxis.SPAWN` com yaw 180 e raio zero. Nunca execute os dois construtores no mesmo mundo. [VillageData.java](../../src/main/java/com/projetoshinobi/village/VillageData.java) lê `eixo_norte` como falso se ausente. O marcador também evita a segunda mansão e atualizações legadas da sede. Ele não distingue as quatro etapas. Planeje um campo de versão antes de qualquer migração futura.
-4. **Sistemas.** Revise posições de NPCs, comandos, limites de proteção e termas antes de reaproveitar deslocamentos de `VillageLayout`. O traçado novo tem outra origem e tamanho. A marca da V2 desativa a verificação das termas antigas. Não remova o caminho legado dos saves antigos.
-5. **Aceite.** Crie dois mundos novos com a seleção automática e confirme seed, spawn, entradas e coordenadas iguais. Reabra após alterar um bloco e verifique que a alteração sobreviveu e as molduras não duplicaram. Reabra uma cópia da vila antiga e uma da prévia. Teste servidor dedicado e jogador novo. Rode `python tools/verificar_entregas.py` e `./gradlew build runGameTestServer`. O GameTest padrão não valida visualmente a V2.
+- **Tipo de mundo.** `data/projetoshinobi/worldgen/world_preset/mundo_ninja.json` é uma cópia do tipo normal. A seed e a chave do tipo ficam em [NinjaWorld.java](../../src/main/java/com/projetoshinobi/village/NinjaWorld.java).
+- **Criação no cliente.** Os mixins em `client/mixin` deixam o tipo já escolhido e aplicam a seed antes de qualquer terreno ser gerado. Ao trocar de tipo, a seed volta a ser livre.
+- **Servidor dedicado.** `DedicatedServerPropertiesMixin` faz o mesmo com o `level-type` de um `server.properties` novo.
+- **Escolha da vila.** `VillageEvents.onServerStarted` chama `NinjaWorld.matches`: seed certa, gerador e biomas normais. O save não guarda o tipo, então um mundo Padrão com essa seed também vale. Os dois construtores nunca rodam no mesmo mundo.
+- **Etapa no save.** `VillageData` guarda `eixo_norte` e, desde a 0.1.13, `etapa_v2`. Ao terminar uma etapa nova, aumente `NorthAxis.STAGE`. O campo permite que uma atualização futura saiba o que cada mundo tem.
+- **Moradores.** [Residents.java](../../src/main/java/com/projetoshinobi/village/Residents.java) lista cada um com coordenadas locais. Ao crescer a cidade, acrescente ali.
+- **Ainda sem tratamento.** O limite de `NorthAxis.contains`, que impede monstros, cobre só o trecho construído. As termas da V2 ainda não existem.
 
 ## Arquitetura da construção
 

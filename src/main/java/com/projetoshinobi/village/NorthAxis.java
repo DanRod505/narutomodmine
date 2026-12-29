@@ -14,7 +14,8 @@ import static net.minecraft.world.level.block.Blocks.*;
 
 /** Primeiro trecho da planta 1024. Coordenadas locais em blocos, +Z para sul. */
 final class NorthAxis {
-    static final long SEED = 260190L;
+    /** Aumente a cada etapa nova da construção. O save guarda a etapa com que o mundo foi criado. */
+    static final int STAGE = 4;
     static final BlockPos BASE = new BlockPos(464, 97, 416);
     static final BlockPos SPAWN = BASE.offset(0, 1, 127);
     private static final VillageCanvas.Area NORTH = new VillageCanvas.Area(-185,-174,185,176);
@@ -46,7 +47,8 @@ final class NorthAxis {
         Streets.build(b);
         VillagePlacer.finishLight(level, BASE, NORTH);
         VillagePlacer.finishLight(level, BASE, SOUTH);
-        LogUtils.getLogger().info("Planta V2: eixo norte pronto");
+        int people = Residents.settle(level);
+        LogUtils.getLogger().info("Planta V2: eixo norte pronto, com {} moradores", people);
     }
 
     void put(int x, int y, int z, Block b) {

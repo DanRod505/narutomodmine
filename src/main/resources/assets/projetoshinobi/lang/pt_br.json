@@ -1,5 +1,6 @@
 {
   "entity.projetoshinobi.ninja_npc": "Morador da vila",
+  "generator.projetoshinobi.mundo_ninja": "Mundo Ninja",
   "npc.projetoshinobi.formato": "<%1$s> %2$s",
   "estandarte.projetoshinobi.simbolo_aurora.white": "Símbolo do clã",
   "comando.projetoshinobi.sem_vila": "Este mundo ainda não tem vila. Use /vila construir.",

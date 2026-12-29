@@ -7,6 +7,7 @@ import java.util.concurrent.locks.LockSupport;
 
 import com.mojang.logging.LogUtils;
 import com.projetoshinobi.npc.NinjaNpc;
+import com.projetoshinobi.npc.NpcLook;
 import com.projetoshinobi.registry.ModEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
@@ -309,17 +310,10 @@ public final class VillagePlacer {
             if (!area.contains(spot.x(), spot.z())) {
                 continue;
             }
-            BlockPos place = standingSpot(level, origin.offset(spot.x(), spot.y(), spot.z()));
-            NinjaNpc npc = place == null ? null : ModEntities.NINJA_NPC.get().create(level, EntitySpawnReason.STRUCTURE);
+            NinjaNpc npc = resident(level, origin.offset(spot.x(), spot.y(), spot.z()), spot.look(), spot.nameKey(), spot.radius());
             if (npc == null) {
-                LOGGER.warn("Sem lugar para o NPC {} em {}", spot.look(), spot);
                 continue;
             }
-            npc.setLook(spot.look());
-            npc.snapTo(place.getX() + 0.5, place.getY(), place.getZ() + 0.5, level.getRandom().nextFloat() * 360, 0);
-            npc.setHomeTo(place, spot.radius());
-            npc.setPersistenceRequired();
-            npc.setCustomName(Component.translatable(spot.nameKey() != null ? spot.nameKey() : spot.look().roleKey()));
             if (VillageLayout.HEADQUARTERS.contains(spot.x(), spot.z())) {
                 npc.addTag(STAFF_TAG);
             }
@@ -328,6 +322,22 @@ public final class VillagePlacer {
             }
         }
         return count;
+    }
+
+    /** Prepara um morador perto do ponto pedido, sem pôr no mundo. Devolve nulo se não houver onde pisar. */
+    static @Nullable NinjaNpc resident(ServerLevel level, BlockPos wanted, NpcLook look, @Nullable String nameKey, int radius) {
+        BlockPos place = standingSpot(level, wanted);
+        NinjaNpc npc = place == null ? null : ModEntities.NINJA_NPC.get().create(level, EntitySpawnReason.STRUCTURE);
+        if (npc == null) {
+            LOGGER.warn("Sem lugar para o NPC {} em {}", look, wanted);
+            return null;
+        }
+        npc.setLook(look);
+        npc.snapTo(place.getX() + 0.5, place.getY(), place.getZ() + 0.5, level.getRandom().nextFloat() * 360, 0);
+        npc.setHomeTo(place, radius);
+        npc.setPersistenceRequired();
+        npc.setCustomName(Component.translatable(nameKey != null ? nameKey : look.roleKey()));
+        return npc;
     }
 
     private static @Nullable BlockPos standingSpot(ServerLevel level, BlockPos wanted) {

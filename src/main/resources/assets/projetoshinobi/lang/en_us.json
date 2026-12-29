@@ -1,5 +1,6 @@
 {
   "entity.projetoshinobi.ninja_npc": "Villager of the village",
+  "generator.projetoshinobi.mundo_ninja": "Ninja World",
   "npc.projetoshinobi.formato": "<%1$s> %2$s",
   "estandarte.projetoshinobi.simbolo_aurora.white": "Clan symbol",
   "comando.projetoshinobi.sem_vila": "This world has no village yet. Use /vila construir.",
