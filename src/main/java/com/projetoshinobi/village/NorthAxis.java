@@ -8,6 +8,12 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.levelgen.Heightmap;
+import org.jspecify.annotations.Nullable;
+
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Map;
+import java.util.Set;
 
 import static java.lang.Math.*;
 import static net.minecraft.world.level.block.Blocks.*;
@@ -15,16 +21,49 @@ import static net.minecraft.world.level.block.Blocks.*;
 /** Primeiro trecho da planta 1024. Coordenadas locais em blocos, +Z para sul. */
 final class NorthAxis {
     /** Aumente a cada etapa nova da construção. O save guarda a etapa com que o mundo foi criado. */
-    static final int STAGE = 5;
+    static final int STAGE = 6;
     static final BlockPos BASE = new BlockPos(464, 97, 416);
     static final BlockPos SPAWN = BASE.offset(0, 1, 127);
     private static final VillageCanvas.Area NORTH = new VillageCanvas.Area(-185,-174,185,176);
     private static final VillageCanvas.Area SOUTH = new VillageCanvas.Area(-38,177,38,405);
+    /** A Academia e a mansão. */
+    private static final VillageCanvas.Area BUILDINGS = new VillageCanvas.Area(-152,-36,72,84);
     private final ServerLevel world;
     private final BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
+    /** Quando existe, os blocos vão para este rascunho, em posições absolutas, e o mundo não muda. */
+    private final @Nullable Map<BlockPos, BlockState> draft;
 
-    private NorthAxis(ServerLevel world) {
+    private final Set<BlockPos> frames = new HashSet<>();
+
+    private NorthAxis(ServerLevel world, @Nullable Map<BlockPos, BlockState> draft) {
         this.world = world;
+        this.draft = draft;
+    }
+
+    /** A mansão e a Academia como saem da construção, sem tocar no mundo. Dos letreiros, guarda só o lugar. */
+    static NorthAxis draft(ServerLevel level) {
+        var b = new NorthAxis(level, new HashMap<>());
+        ImportedMansion.placeFacingSouth(b);
+        Office.build(b);
+        Academy.build(b);
+        return b;
+    }
+
+    Map<BlockPos, BlockState> blocks() {
+        return draft;
+    }
+
+    /** Onde ficam as molduras dos letreiros. */
+    Set<BlockPos> frames() {
+        return frames;
+    }
+
+    static void loadBuildings(ServerLevel level) {
+        VillagePlacer.generate(level, BASE, BUILDINGS);
+    }
+
+    static void finishBuildings(ServerLevel level) {
+        VillagePlacer.finishLight(level, BASE, BUILDINGS);
     }
 
     static boolean contains(BlockPos p) {
@@ -34,17 +73,18 @@ final class NorthAxis {
     }
 
     static void build(ServerLevel level) {
-        var b = new NorthAxis(level);
+        var b = new NorthAxis(level, null);
         LogUtils.getLogger().info("Planta V2: preparando a montanha e o eixo norte");
         VillagePlacer.generate(level, BASE, NORTH);
         VillagePlacer.generate(level, BASE, SOUTH);
         b.terrain();
         Monument.carve(b);
-        ImportedMansion.placeFacingSouth(level, BASE.offset(0,0,24));
+        ImportedMansion.placeFacingSouth(b);
         Office.build(b);
         b.avenue();
         Academy.build(b);
         Streets.build(b);
+        Interiors.apply(level, true);
         RoomSigns.apply(level, true);
         VillagePlacer.finishLight(level, BASE, NORTH);
         VillagePlacer.finishLight(level, BASE, SOUTH);
@@ -57,6 +97,10 @@ final class NorthAxis {
     }
 
     void put(int x, int y, int z, BlockState state) {
+        if (draft != null) {
+            draft.put(BASE.offset(x,y,z), state);
+            return;
+        }
         world.setBlock(pos.setWithOffset(BASE,x,y,z),state,VillagePlacer.FLAGS);
     }
 
@@ -67,6 +111,11 @@ final class NorthAxis {
     }
 
     void plaque(int x,int y,int z,Direction face,int w,int h,int style) {
+        if (draft != null) {
+            for (int col=0; col<w; col++) for (int row=0; row<h; row++)
+                frames.add(BASE.offset(x,y-row,z).relative(face.getCounterClockWise(),col));
+            return;
+        }
         Plaques.place(world,BASE.offset(x,y,z),face,w,h,style);
     }
 

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": "minecraft:gold_nugget",
+    "P": "minecraft:paper",
+    "G": "minecraft:glowstone_dust"
+  },
+  "pattern": [
+    "BPB",
+    "PGP",
+    "BPB"
+  ],
+  "result": {
+    "id": "projetoshinobi:chochin",
+    "count": 2
+  }
+}

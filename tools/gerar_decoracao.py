@@ -1,0 +1,582 @@
+"""Desenha os blocos de decoração: texturas 16x16, modelos, estados, receitas, saques e nomes.
+
+Rode a partir da raiz do projeto: python3 tools/gerar_decoracao.py
+Precisa do Pillow. O comportamento de cada bloco (forma, luz, se atravessa) está em registry/ModBlocks.java.
+Nos modelos, a frente olha para o norte (z = 0) e o fundo encosta em z = 16.
+"""
+import json
+import math
+import random
+from pathlib import Path
+
+from PIL import Image, ImageDraw
+
+RES = Path("src/main/resources")
+ASSETS = RES / "assets/projetoshinobi"
+DATA = RES / "data/projetoshinobi"
+MOD = "projetoshinobi:"
+
+PRETO, FERRO, LATAO, LATAO_CLARO = (38, 30, 32), (74, 80, 88), (190, 142, 58), (236, 198, 104)
+COBRE, COBRE_CLARO, LACA, LACA_CLARA = (168, 92, 56), (214, 134, 88), (62, 34, 30), (94, 54, 42)
+VERMELHO, VERMELHO_CLARO, INDIGO, INDIGO_CLARO = (166, 42, 36), (206, 72, 54), (34, 56, 100), (62, 92, 146)
+PAPEL, TINTA, AMBAR, CIANO, NEON = (246, 228, 184), (52, 44, 50), (255, 186, 82), (112, 246, 236), (255, 98, 80)
+PALHA, PALHA_ESCURA, FOLHA, FOLHA_CLARA = (190, 180, 112), (164, 152, 90), (62, 104, 52), (98, 146, 70)
+
+
+def mix(a, b, t):
+    return tuple(round(x + (y - x) * t) for x, y in zip(a, b))
+
+
+def dim(c, f):
+    return tuple(max(0, min(255, round(v * f))) for v in c)
+
+
+# ---------------------------------------------------------------- texturas
+
+def canvas(color, noise=0.05, seed=0, h=16):
+    rng = random.Random(seed)
+    im = Image.new("RGB", (16, h))
+    im.putdata([dim(color, 1 + rng.uniform(-noise, noise)) for _ in range(16 * h)])
+    return im, ImageDraw.Draw(im)
+
+
+def metal(base, light, seed):
+    im, d = canvas(base, 0.04, seed)
+    for x in range(16):
+        t = max(0, 1 - abs(x - 4) / 4)
+        for y in range(16):
+            im.putpixel((x, y), mix(im.getpixel((x, y)), light, t * 0.6))
+    d.line((0, 0, 15, 0), light)
+    d.line((0, 15, 15, 15), dim(base, 0.7))
+    for x, y in ((1, 2), (14, 2), (1, 13), (14, 13)):
+        d.point((x, y), dim(base, 0.6))
+        d.point((x, y - 1), light)
+    return im
+
+
+def wood(base, light, seed):
+    im, _ = canvas(base, 0.05, seed)
+    rng = random.Random(seed)
+    for y in range(16):
+        t = rng.choice((0, 0, 0.15, 0.35))
+        for x in range(16):
+            if rng.random() < 0.85:
+                im.putpixel((x, y), mix(im.getpixel((x, y)), light, t))
+    return im
+
+
+def paper(seed, band=None):
+    im, d = canvas(PAPEL, 0.02, seed)
+    for y in range(1, 16, 3):
+        d.line((0, y, 15, y), dim(PAPEL, 0.84))
+    if band:
+        for y in range(16):
+            for x in range(16):
+                if y % 3 != 1:
+                    im.putpixel((x, y), mix(im.getpixel((x, y)), band, 0.82))
+    return im
+
+
+def gear(d, cx, cy, r, color, hole, teeth=8, turn=0.0):
+    for i in range(teeth):
+        a = turn + i * math.tau / teeth
+        x, y = cx + math.cos(a) * r, cy + math.sin(a) * r
+        d.rectangle((round(x - .5), round(y - .5), round(x + .5), round(y + .5)), color)
+    d.ellipse((cx - r + 1, cy - r + 1, cx + r - 1, cy + r - 1), color)
+    if hole:
+        d.ellipse((cx - 1, cy - 1, cx + 1, cy + 1), hole)
+
+
+def frame(im, color, light=None):
+    d = ImageDraw.Draw(im)
+    d.rectangle((0, 0, 15, im.height - 1), outline=color)
+    if light:
+        d.line((0, 0, 15, 0), light)
+        d.line((0, 0, 0, im.height - 1), light)
+    return im
+
+
+def textures():
+    t = {"latao": metal(LATAO, LATAO_CLARO, 1), "cobre": metal(COBRE, COBRE_CLARO, 2),
+         "ferro": metal(FERRO, (122, 130, 138), 3), "laca": wood(LACA, LACA_CLARA, 4),
+         "papel": paper(5), "papel_vermelho": paper(6, VERMELHO_CLARO)}
+    for name, c in (("papel", VERMELHO), ("papel_vermelho", LATAO_CLARO)):
+        im = t[name].copy()
+        gear(ImageDraw.Draw(im), 7.5, 7.5, 5, c, t[name].getpixel((8, 8)), 8)
+        t[name + "_emblema"] = im
+    for name, c in (("ambar", AMBAR), ("ciano", CIANO), ("neon", NEON)):
+        im, d = canvas(c, 0.02, 7)
+        for y in range(16):
+            for x in range(16):
+                im.putpixel((x, y), mix(c, (255, 255, 250), 0.75 if y in (7, 8) else 0.4 if y in (6, 9) else 0.1))
+        t[name] = im
+    for name, c, light in (("tecido_vermelho", VERMELHO, VERMELHO_CLARO), ("tecido_indigo", INDIGO, INDIGO_CLARO)):
+        im, _ = canvas(c, 0.05, 8)
+        for y in range(16):
+            for x in range(16):
+                if (x + y) % 4 == 0 and (x - y) % 4 == 0:
+                    im.putpixel((x, y), light)
+        t[name] = frame(im, dim(c, 0.72))
+
+    # Treliça kumiko: madeira na frente do papel aceso.
+    im = paper(9)
+    d = ImageDraw.Draw(im)
+    for a in range(-16, 32, 8):
+        d.line((a, 0, a + 15, 15), LACA_CLARA)
+        d.line((a, 15, a + 15, 0), LACA_CLARA)
+    d.line((0, 8, 15, 8), LACA_CLARA)
+    d.line((8, 0, 8, 15), LACA_CLARA)
+    d.rectangle((7, 7, 9, 9), LATAO)
+    t["kumiko"] = frame(im, LACA, LATAO)
+
+    im, d = canvas(PALHA, 0.03, 10)
+    for y in range(0, 16, 2):
+        d.line((0, y, 15, y), PALHA_ESCURA)
+    for x in range(0, 16, 4):
+        for y in range(16):
+            im.putpixel((x, y), dim(im.getpixel((x, y)), 0.93))
+    t["tatame_lado"] = im.copy()
+    for y in range(16):
+        im.putpixel((0, y), INDIGO_CLARO if y % 8 == 3 else INDIGO)
+    t["tatame"] = im
+
+    # Monitor: três quadros, com as linhas andando.
+    im = Image.new("RGB", (16, 64))
+    rng = random.Random(11)
+    lines = [[(x, x + rng.randint(1, 3)) for x in range(2, 12, 4)] if rng.random() < .8 else [(2, rng.randint(5, 13))]
+             for _ in range(12)]
+    for f in range(4):
+        d = ImageDraw.Draw(im)
+        d.rectangle((0, f * 16, 15, f * 16 + 15), (12, 34, 40))
+        for i in range(6):
+            for a, b in lines[(i + f) % 12]:
+                d.line((a, f * 16 + 2 + i * 2, b, f * 16 + 2 + i * 2), CIANO if i % 3 else AMBAR)
+        d.rectangle((0, f * 16, 15, f * 16 + 15), outline=(30, 70, 76))
+    t["tela"] = im
+
+    # Relógio: quatro quadros da engrenagem girando.
+    im = Image.new("RGB", (16, 64))
+    for f in range(4):
+        face, d = canvas(PAPEL, 0.02, 12)
+        d.rectangle((0, 0, 15, 15), outline=LATAO)
+        for i in range(12):
+            a = i * math.tau / 12
+            d.point((round(7.5 + math.cos(a) * 6), round(7.5 + math.sin(a) * 6)), TINTA)
+        gear(d, 7.5, 7.5, 4, LATAO, None, 8, f * math.tau / 32)
+        d.line((7, 7, 7, 3), VERMELHO)
+        d.line((8, 8, 11, 10), TINTA)
+        im.paste(face, (0, f * 16))
+    t["relogio"] = im
+
+    im, d = canvas(LACA, 0.05, 13)
+    for cx, cy, a, c in ((4, 4, 2.4, VERMELHO), (11, 4, -.6, VERMELHO), (4, 11, -2, TINTA), (11, 11, .5, VERMELHO)):
+        d.ellipse((cx - 3, cy - 3, cx + 3, cy + 3), PAPEL, LATAO)
+        d.line((cx, cy, round(cx + 2 * math.cos(a)), round(cy + 2 * math.sin(a))), c)
+    t["mostradores"] = im
+
+    # Rádio: tela de sintonia, grade e botões.
+    im, d = canvas(LACA_CLARA, 0.05, 14)
+    d.rectangle((1, 2, 14, 6), AMBAR, LATAO)
+    d.line((9, 3, 9, 5), VERMELHO)
+    for x in range(2, 14, 2):
+        d.point((x, 5), TINTA)
+    for x in range(1, 9, 2):
+        d.line((x, 8, x, 14), dim(LACA, 0.7))
+    for y in (9, 13):
+        d.rectangle((11, y - 1, 13, y + 1), LATAO)
+        d.point((12, y - 1), LATAO_CLARO)
+    t["radio"] = im
+
+    im, d = canvas(LACA, 0.05, 15)
+    rng = random.Random(15)
+    for y in range(3):
+        for x in range(4):
+            cx, cy = 2 + x * 4, 3 + y * 5
+            if rng.random() < .86:
+                c = rng.choice((VERMELHO, INDIGO, LATAO, FOLHA))
+                d.rectangle((cx - 1, cy - 1, cx + 1, cy + 1), PAPEL)
+                d.point((cx, cy), c)
+        d.line((0, 5 + y * 5, 15, 5 + y * 5), LACA_CLARA)
+    t["pergaminhos"] = frame(im, LACA_CLARA, LATAO)
+
+    im = wood(LACA_CLARA, (126, 76, 54), 16)
+    d = ImageDraw.Draw(im)
+    for box in ((1, 1, 14, 4), (1, 6, 7, 9), (8, 6, 14, 9), (1, 11, 14, 14)):
+        d.rectangle(box, outline=LACA)
+        x, y = (box[0] + box[2]) // 2, (box[1] + box[3] + 1) // 2
+        d.rectangle((x - 1, y, x + 1, y), LATAO_CLARO)
+    for x, y in ((0, 0), (15, 0), (0, 15), (15, 15), (0, 5), (15, 5), (0, 10), (15, 10)):
+        d.point((x, y), LATAO)
+    t["tansu"] = im
+
+    im, d = canvas(LACA, 0.05, 17)
+    rng = random.Random(17)
+    for y in (4, 9, 14):
+        for x in range(2, 14, 3):
+            c = rng.choice((CIANO, NEON, AMBAR, FOLHA_CLARA, PAPEL))
+            d.rectangle((x, y - 2, x + 1, y), c)
+            d.point((x, y - 3), LATAO)
+        d.line((0, y + 1, 15, y + 1), LATAO)
+    t["remedios"] = frame(im, LATAO)
+
+    im, d = canvas(FOLHA, 0.12, 18)
+    rng = random.Random(18)
+    for _ in range(50):
+        d.point((rng.randrange(16), rng.randrange(16)), rng.choice((FOLHA_CLARA, dim(FOLHA, .75))))
+    t["folhas"] = im
+
+    # Biombo: ondas, sol e chaminés, em dois blocos de altura.
+    im, d = canvas((224, 196, 128), 0.03, 19, 32)
+    d.ellipse((3, 4, 10, 11), VERMELHO_CLARO)
+    d.rectangle((11, 9, 12, 20), TINTA)
+    d.rectangle((13, 12, 14, 20), LACA_CLARA)
+    d.line((12, 7, 14, 5), (200, 172, 116))
+    for y in range(32):
+        for x in range(16):
+            for base, c in ((18, INDIGO_CLARO), (22, INDIGO), (27, dim(INDIGO, .7))):
+                top = base + 2 * math.sin((x + base) * math.tau / 16)
+                if y >= top:
+                    im.putpixel((x, y), PAPEL if y - top < 1 else c)
+    split(t, "biombo", frame(im, LACA, LATAO))
+
+    im, d = canvas(PAPEL, 0.02, 20, 32)
+    for x in range(16):
+        for top, c in ((14 + abs(x - 6) * 1.3, 0.45), (20 + abs(x - 12) * 1.1, 0.8)):
+            for y in range(32):
+                if top <= y < 27 and (c > .5 or y < 24):
+                    im.putpixel((x, y), mix(PAPEL, TINTA, c * (1 - (y - top) / 16)))
+    d.ellipse((10, 5, 13, 8), VERMELHO_CLARO)
+    split(t, "kakemono_montanha", scroll(im))
+    im, d = canvas(PAPEL, 0.02, 21, 32)
+    gear(d, 7.5, 11, 5, TINTA, PAPEL, 8)
+    gear(d, 5.5, 20, 3, VERMELHO, PAPEL, 6)
+    d.line((11, 18, 11, 26), TINTA)
+    d.point((11, 28), VERMELHO)
+    split(t, "kakemono_engrenagem", scroll(im))
+
+    im, d = canvas((232, 224, 204), 0.03, 22)
+    d.ellipse((2, 2, 8, 8), VERMELHO_CLARO)
+    d.line((1, 12, 5, 8, 9, 12, 12, 9, 15, 12), INDIGO, 2)
+    d.rectangle((1, 13, 14, 14), FOLHA_CLARA)
+    t["pintura"] = frame(im, LACA_CLARA)
+
+    for name, c in (("noren_indigo", INDIGO), ("noren_vermelho", VERMELHO)):
+        im, d = canvas(c, 0.05, 23)
+        gear(d, 7.5, 7.5, 4, PAPEL, c, 8)
+        d.line((0, 13, 15, 13), mix(c, PAPEL, .5))
+        t[name] = im
+    im, d = canvas(PAPEL, 0.02, 24)
+    for y in range(2, 15, 2):
+        d.line((2, y, 13 - y % 3, y), mix(PAPEL, TINTA, .55))
+    t["escrito"] = im
+    return t
+
+
+def scroll(im):
+    d = ImageDraw.Draw(im)
+    d.rectangle((0, 0, 15, 3), INDIGO)
+    d.rectangle((0, 28, 15, 31), INDIGO)
+    d.line((0, 3, 15, 3), LATAO)
+    d.line((0, 28, 15, 28), LATAO)
+    d.line((0, 0, 0, 31), INDIGO)
+    d.line((15, 0, 15, 31), INDIGO)
+    return im
+
+
+def split(t, name, im):
+    t[name + "_alto"], t[name + "_baixo"] = im.crop((0, 0, 16, 16)), im.crop((0, 16, 16, 32))
+
+
+# ---------------------------------------------------------------- modelos
+
+def box(x0, y0, z0, x1, y1, z1, tex, glow=0, rot=None, **faces):
+    """Caixa de um material. faces troca a textura de uma face, usando a imagem inteira nela."""
+    e = {"from": [x0, y0, z0], "to": [x1, y1, z1], "faces": {}}
+    for side in ("north", "south", "east", "west", "up", "down"):
+        name = faces.get(side)
+        e["faces"][side] = {"texture": "#" + (name or tex)}
+        w, h = {"n": (x1 - x0, y1 - y0), "s": (x1 - x0, y1 - y0), "e": (z1 - z0, y1 - y0),
+                "w": (z1 - z0, y1 - y0)}.get(side[0], (x1 - x0, z1 - z0))
+        # Sem uv o jogo usa a posição, que sai da imagem quando a peça passa do bloco.
+        e["faces"][side]["uv"] = [0, 0, 16, 16] if name else [0, 0, min(16, w), min(16, h)]
+        if not name and tex in FULL:
+            e["faces"][side]["uv"] = [0, 0, 16, 16]
+    if glow:
+        e["light_emission"] = glow
+        e["shade"] = False
+    if rot:
+        e["rotation"] = {"origin": rot[2], "axis": rot[0], "angle": rot[1]}
+    return e
+
+
+FULL = {"ambar", "ciano", "neon", "papel", "papel_vermelho"}
+
+
+def chochin(kind, hang):
+    """Lanterna redonda em camadas, com aros de latão e uma engrenagem pintada."""
+    y, paper_tex, sign = 1 if hang else 0, kind, kind + "_emblema"
+    parts = [box(5, y, 5, 11, y + 1, 11, "latao"), box(4, y + 1, 4, 12, y + 2, 12, paper_tex, 15)]
+    parts += [box(2, y + 3, 4, 14, y + 9, 12, paper_tex, 15, east=sign, west=sign),
+              box(4, y + 3, 2, 12, y + 9, 14, paper_tex, 15, north=sign, south=sign),
+              box(3, y + 2, 3, 13, y + 10, 13, paper_tex, 15), box(4, y + 10, 4, 12, y + 11, 12, paper_tex, 15),
+              box(5, y + 11, 5, 11, y + 12, 11, "latao")]
+    return parts + ([box(7, 13, 7, 9, 16, 9, "ferro")] if hang else [box(7, 12, 7, 9, 13, 9, "ferro")])
+
+
+def tubes(y0, y1, points, r=1):
+    return [box(x - r, y0, z - r, x + r, y1, z + r, "ambar", 15) for x, z in points]
+
+
+def legs(x0, z0, x1, z1, h, w=2, tex="laca"):
+    return [box(x, 0, z, x + w, h, z + w, tex) for x in (x0, x1 - w) for z in (z0, z1 - w)]
+
+
+def seat(cloth):
+    return [box(1, 0, 1, 15, 3, 15, cloth, up=cloth), box(7, 3, 7, 9, 3.5, 9, "latao")]
+
+
+def neon(tex):
+    return [box(0, 7, 13.5, 16, 9, 15.5, tex, 15), box(1, 6, 13, 3, 10, 16, "latao"), box(13, 6, 13, 15, 10, 16, "latao")]
+
+
+def wall_scroll(name):
+    return {"lower": [box(1, 2, 15, 15, 16, 15.5, "laca", north=name + "_baixo"), box(0, 1, 14, 16, 3, 16, "latao")],
+            "upper": [box(1, 0, 15, 15, 14, 15.5, "laca", north=name + "_alto"), box(0, 13, 14, 16, 15, 16, "latao")]}
+
+
+def noren(name):
+    return [box(0, 14, 7, 16, 16, 9, "laca"), box(0.3, 1, 7.6, 7.7, 14, 8.4, name, north=name + "_e", south=name + "_d"),
+            box(8.3, 1, 7.6, 15.7, 14, 8.4, name, north=name + "_d", south=name + "_e")]
+
+
+def models():
+    m = {}
+    for color, tex in (("chochin", "papel"), ("chochin_vermelho", "papel_vermelho")):
+        m[color] = {"pendurado": chochin(tex, True), "de_pe": chochin(tex, False)}
+    m["andon_valvula"] = [box(3, 0, 3, 13, 2, 13, "latao")] + legs(3, 3, 13, 13, 14, 1.5) + [
+        box(4, 3, 4, 12, 13, 12, "papel", 15, north="kumiko", south="kumiko", east="kumiko", west="kumiko"),
+        box(3, 13, 3, 13, 14.5, 13, "laca"), box(6, 14.5, 6, 10, 15.5, 10, "latao")]
+    m["painel_kumiko"] = [box(0, 13, 0, 16, 16, 16, "laca", 15, down="kumiko")]
+    m["arandela_valvula"] = [box(5, 3, 14, 11, 13, 16, "latao"), box(6, 4, 10, 10, 5.5, 14, "cobre"),
+                             box(6, 5.5, 9, 10, 12, 13, "ambar", 15), box(5.5, 12, 8.5, 10.5, 13.5, 13.5, "cobre")]
+    ring = []
+    for i, (axis, angle) in enumerate(((None, 0), ("y", 45))):
+        rot = (axis, angle, [8, 8, 8]) if axis else None
+        for a in ((-7, 6, 2, -4, 9, 14), (20, 6, 2, 23, 9, 14), (2, 6, -7, 14, 9, -4), (2, 6, 20, 14, 9, 23)):
+            ring.append(box(*a, "latao", rot=rot))
+        for a in ((-9, 6.5, 6, -7, 8.5, 10), (23, 6.5, 6, 25, 8.5, 10), (6, 6.5, -9, 10, 8.5, -7), (6, 6.5, 23, 10, 8.5, 25)):
+            ring.append(box(*a, "cobre", rot=rot))
+    m["lustre_engrenagem"] = ring + [box(-4, 7, 7, 20, 8.5, 9, "laca"), box(7, 7, -4, 9, 8.5, 20, "laca"),
+        box(5, 5, 5, 11, 11, 11, "cobre"), box(7, 11, 7, 9, 16, 9, "ferro"), box(6, 1, 6, 10, 5, 10, "ambar", 15)
+        ] + tubes(9, 14, ((-5.5, 8), (21.5, 8), (8, -5.5), (8, 21.5)), 1.5) + [
+        box(x - 2, 14, z - 2, x + 2, 15, z + 2, "latao") for x, z in ((-5.5, 8), (21.5, 8), (8, -5.5), (8, 21.5))]
+    for color, tex in (("ciano", "ciano"), ("vermelho", "neon"), ("ambar", "ambar")):
+        m["neon_" + color] = neon(tex)
+    m["radio_valvulas"] = [box(1, 1, 4, 15, 11, 13, "laca", north="radio"), box(2, 0, 5, 14, 1, 12, "latao"),
+                           box(3, 11, 7, 5, 14, 9, "ambar", 12), box(7, 11, 7, 9, 14, 9, "ambar", 12),
+                           box(12, 11, 9, 13, 16, 10, "latao")]
+    m["terminal"] = [box(2, 0, 3, 14, 2, 14, "latao"), box(1, 2, 5, 15, 14, 15, "laca"),
+                     box(2, 3, 4, 14, 13, 5, "latao"), box(3, 4, 3.8, 13, 12, 4, "tela", 13, north="tela"),
+                     box(3, 14, 8, 6, 15.5, 12, "cobre"), box(3, 0, 0, 13, 1, 3, "ferro", up="escrito")]
+    m["relogio_engrenagem"] = [box(1, 1, 14, 15, 15, 16, "latao", north="relogio"), box(0, 5, 14.5, 16, 11, 16, "cobre"),
+                               box(5, 0, 14.5, 11, 16, 16, "cobre"), box(7, -4, 14.8, 9, 0, 15.6, "latao")]
+    m["painel_manometros"] = [box(1, 2, 14, 15, 14, 16, "laca", north="mostradores"), box(3, 14, 14, 5, 16, 16, "cobre"),
+                              box(11, 0, 14, 13, 2, 16, "cobre"), box(7, 0, 13.5, 9, 2, 16, "latao")]
+    m["chabudai"] = legs(1, 1, 15, 15, 7) + [box(0, 7, 0, 16, 9, 16, "laca"), box(2, 9, 2, 14, 9.2, 14, "latao"),
+                                            box(3, 9, 3, 13, 9.4, 13, "laca")]
+    m["zabuton_vermelho"], m["zabuton_indigo"] = seat("tecido_vermelho"), seat("tecido_indigo")
+    m["escrivaninha"] = [box(0, 13, 0, 16, 16, 16, "laca"), box(0, 0, 2, 16, 13, 4, "laca"),
+                         box(0, 12, 1, 16, 13, 2, "latao"), box(0, 0, 1, 16, 2, 2, "latao"),
+                         box(5, 4, 1.5, 11, 10, 2, "laca", north="mostradores"),
+                         box(0, 0, 4, 2, 13, 15, "laca"), box(14, 0, 4, 16, 13, 15, "laca")]
+    m["cadeira"] = legs(2, 2, 14, 14, 7) + [box(2, 7, 2, 14, 9, 14, "tecido_vermelho"), box(2, 9, 12, 4, 20, 14, "laca"),
+                                           box(12, 9, 12, 14, 20, 14, "laca"), box(4, 12, 12.5, 12, 19, 13.5, "tecido_vermelho"),
+                                           box(2, 20, 12, 14, 21, 14, "latao")]
+    m["poltrona"] = [box(0, 0, 1, 16, 3, 16, "laca"), box(0, 3, 0, 16, 8, 12, "tecido_vermelho", up="tecido_vermelho"),
+                     box(0, 3, 12, 16, 17, 16, "tecido_vermelho", north="tecido_vermelho"), box(0, 17, 12, 16, 18, 16, "latao")]
+    m["bonsai"] = [box(3, 0, 4, 13, 4, 12, "cobre"), box(4, 4, 5, 12, 4.5, 11, "folhas"), box(7, 4, 7, 9, 9, 9, "laca"),
+                   box(8, 8, 7.5, 12, 9.5, 9, "laca"), box(3, 9, 4, 10, 12, 11, "folhas"), box(5, 12, 5, 9, 14, 10, "folhas"),
+                   box(9, 9.5, 5, 14, 12, 11, "folhas")]
+    m["jogo_de_cha"] = [box(1, 0, 3, 15, 1, 13, "laca"), box(5, 1, 5, 10, 5, 10, "ferro"), box(6.5, 5, 6.5, 8.5, 6, 8.5, "latao"),
+                        box(10, 3, 7, 12, 4, 8, "ferro"), box(12, 1, 4, 14, 3, 6, "cobre"), box(12, 1, 9, 14, 3, 11, "cobre"),
+                        box(2, 1, 6, 4, 3, 8, "cobre")]
+    m["material_escolar"] = [box(2, 0, 3, 9, 0.5, 12, "papel", up="escrito"), box(10, 0, 8, 15, 1.5, 14, "tecido_vermelho"),
+                             box(10.5, 1.5, 8.5, 14.5, 3, 13.5, "tecido_indigo"), box(11, 0, 3, 13, 2, 5, "ferro"),
+                             box(11.7, 2, 3.7, 12.3, 6, 4.3, "latao")]
+    m["estante_pergaminhos"] = [box(0, 0, 0, 16, 16, 16, "laca", north="pergaminhos", south="pergaminhos")]
+    m["tansu"] = [box(0, 0, 0, 16, 16, 16, "laca", north="tansu")]
+    m["armario_remedios"] = [box(0, 0, 0, 16, 16, 16, "laca", north="remedios")]
+    m["tatame"] = [box(0, 0, 0, 16, 16, 16, "tatame_lado", up="tatame", down="tatame_lado")]
+    m["suporte_de_armas"] = [box(1, 2, 14, 3, 15, 16, "laca"), box(13, 2, 14, 15, 15, 16, "laca")] + [
+        p for y, t in ((4, "tecido_vermelho"), (8, "tecido_indigo"), (12, "laca")) for p in (
+            box(0, y, 12.5, 11, y + 1, 13.5, t), box(11, y - .5, 12, 11.7, y + 1.5, 14, "latao"),
+            box(11.7, y, 12.5, 16, y + 1, 13.5, "ferro"))]
+    m["noren_indigo"], m["noren_vermelho"] = noren("noren_indigo"), noren("noren_vermelho")
+    tilt = lambda a: ("y", a, [8, 8, 8])
+    m["biombo"] = {half: [box(0, 0, 7.5, 16, 16, 8.5, "laca", north="biombo_" + side, south="biombo_" + side, rot=tilt(22.5)),
+                          box(-.4, 0, 7, .6, 16, 9, "latao", rot=tilt(22.5))] for half, side in
+                   (("lower", "baixo"), ("upper", "alto"))}
+    m["kakemono_montanha"], m["kakemono_engrenagem"] = wall_scroll("kakemono_montanha"), wall_scroll("kakemono_engrenagem")
+    m["boneco_de_treino"] = {
+        "lower": [box(4, 0, 4, 12, 2, 12, "ferro"), box(6.5, 2, 6.5, 9.5, 8, 9.5, "laca"), box(4, 8, 5, 12, 16, 11, "tatame_lado")],
+        "upper": [box(4, 0, 5, 12, 5, 11, "tatame_lado"), box(-1, 1, 7, 17, 3, 9, "laca"), box(3.8, 3, 4.8, 12.2, 4.2, 11.2, "tecido_vermelho"),
+                  box(5, 6, 5, 11, 12, 11, "tatame_lado"), box(4.8, 9.5, 4.8, 11.2, 11, 11.2, "tecido_indigo"),
+                  box(6.5, 5, 6.5, 9.5, 6, 9.5, "laca")]}
+    m["cavalete"] = {
+        "lower": [box(2, 0, 6, 3.5, 16, 7.5, "laca"), box(12.5, 0, 6, 14, 16, 7.5, "laca"), box(7, 0, 11, 9, 16, 12.5, "laca"),
+                  box(1, 10, 4, 15, 11.5, 8, "latao"), box(1, 11.5, 5, 15, 16, 6, "papel_tela", north="pintura_baixo")],
+        "upper": [box(1, 0, 5, 15, 9, 6, "papel_tela", north="pintura_alto"), box(7, 0, 7, 9, 12, 8.5, "laca")]}
+    return m
+
+
+ALIAS = {"noren_indigo_e": "noren_indigo", "noren_indigo_d": "noren_indigo", "noren_vermelho_e": "noren_vermelho",
+         "noren_vermelho_d": "noren_vermelho", "papel_tela": "papel", "pintura_alto": "pintura", "pintura_baixo": "pintura"}
+UV = {"_e": [8, 0, 16, 16], "_d": [0, 0, 8, 16], "pintura_alto": [0, 0, 16, 11], "pintura_baixo": [0, 11, 16, 16]}
+TALL = {"biombo", "kakemono_montanha", "kakemono_engrenagem", "boneco_de_treino", "cavalete"}
+HANG = {"chochin", "chochin_vermelho"}
+# Sem frente: o mesmo desenho dos quatro lados.
+ROUND = {"painel_kumiko", "lustre_engrenagem", "andon_valvula", "chabudai"}
+
+
+def model(elements):
+    used = set()
+    for e in elements:
+        for face in e["faces"].values():
+            key = face["texture"][1:]
+            for end, uv in UV.items():
+                if key.endswith(end) and key in ALIAS:
+                    face["uv"] = uv
+            key = ALIAS.get(key, key)
+            face["texture"] = "#" + key
+            used.add(key)
+    first = elements[0]["faces"]["up"]["texture"][1:]
+    return {"parent": "minecraft:block/block",
+            "textures": {"particle": MOD + "block/" + first, **{k: MOD + "block/" + k for k in sorted(used)}},
+            "elements": elements}
+
+
+def write(path, value):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(value, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
+ROTATION = {"north": 0, "east": 90, "south": 180, "west": 270}
+
+
+def turned(name, facing):
+    return {"model": f"{MOD}block/{name}", **({"y": ROTATION[facing]} if ROTATION[facing] else {})}
+
+
+def pipes():
+    """Tubo de cobre: um miolo e um braço para cada lado ligado."""
+    core = [box(5, 5, 5, 11, 11, 11, "latao")]
+    arm = [box(6, 6, 0, 10, 10, 5, "cobre"), box(5.5, 5.5, 0, 10.5, 10.5, 1, "latao")]
+    write(ASSETS / "models/block/tubo_de_cobre.json", model(core))
+    write(ASSETS / "models/block/tubo_de_cobre_braco.json", model(arm))
+    whole = core + [box(6, 6, 0, 10, 10, 5, "cobre"), box(6, 6, 11, 10, 10, 16, "cobre")]
+    write(ASSETS / "models/item/tubo_de_cobre.json", model(whole))
+    parts = [{"apply": {"model": MOD + "block/tubo_de_cobre"}}]
+    for side, turn in {**{k: {"y": v} for k, v in ROTATION.items()}, "up": {"x": 270}, "down": {"x": 90}}.items():
+        parts.append({"when": {side: "true"}, "apply": {"model": MOD + "block/tubo_de_cobre_braco", **{k: v for k, v in turn.items() if v}}})
+    write(ASSETS / "blockstates/tubo_de_cobre.json", {"multipart": parts})
+
+
+# id: nome, nome em inglês, receita (linhas, ingredientes, quantidade)
+B, C, G, P, R, S, W = ("minecraft:gold_nugget", "minecraft:copper_ingot", "minecraft:glowstone_dust", "minecraft:paper",
+                       "minecraft:redstone", "minecraft:stick", "#minecraft:planks")
+RED, BLUE = "minecraft:red_wool", "minecraft:blue_wool"
+BLOCKS = {
+    "chochin": ("Lanterna chochin", "Chochin Lantern", ("BPB", "PGP", "BPB"), dict(B=B, P=P, G=G), 2),
+    "chochin_vermelho": ("Lanterna chochin vermelha", "Red Chochin Lantern", ("LD",), dict(L=MOD + "chochin", D="minecraft:red_dye"), 1),
+    "andon_valvula": ("Andon de válvula", "Valve Andon Lamp", ("WPW", "PGP", "WCW"), dict(W=W, P=P, G=G, C=C), 2),
+    "painel_kumiko": ("Painel de luz kumiko", "Kumiko Light Panel", ("SPS", "PGP", "SPS"), dict(S=S, P=P, G=G), 4),
+    "arandela_valvula": ("Arandela de válvula", "Valve Wall Lamp", ("C", "G", "C"), dict(C=C, G=G), 2),
+    "lustre_engrenagem": ("Lustre de engrenagem", "Gear Chandelier", ("BCB", "GRG", "BCB"), dict(B=B, C=C, G=G, R=R), 1),
+    "neon_ciano": ("Neon ciano", "Cyan Neon Tube", ("BDB", "GGG"), dict(B=B, D="minecraft:cyan_dye", G=G), 6),
+    "neon_vermelho": ("Neon vermelho", "Red Neon Tube", ("BDB", "GGG"), dict(B=B, D="minecraft:red_dye", G=G), 6),
+    "neon_ambar": ("Neon âmbar", "Amber Neon Tube", ("BDB", "GGG"), dict(B=B, D="minecraft:orange_dye", G=G), 6),
+    "radio_valvulas": ("Rádio de válvulas", "Valve Radio", ("CGC", "WRW"), dict(C=C, G=G, W=W, R=R), 1),
+    "terminal": ("Terminal de fósforo", "Phosphor Terminal", ("CCC", "CLC", "WRW"), dict(C=C, L="minecraft:glass", W=W, R=R), 1),
+    "relogio_engrenagem": ("Relógio de engrenagem", "Gear Clock", ("BCB", "CRC", "BCB"), dict(B=B, C=C, R=R), 1),
+    "painel_manometros": ("Painel de manômetros", "Gauge Panel", ("CLC", "WWW"), dict(C=C, L="minecraft:glass", W=W), 2),
+    "tubo_de_cobre": ("Tubo de cobre", "Copper Pipe", ("CC", "CC"), dict(C=C), 16),
+    "chabudai": ("Mesa baixa chabudai", "Chabudai Table", ("WWW", "S S"), dict(W=W, S=S), 2),
+    "zabuton_vermelho": ("Almofada zabuton vermelha", "Red Zabuton", ("RB",), dict(R=RED, B=B), 2),
+    "zabuton_indigo": ("Almofada zabuton índigo", "Indigo Zabuton", ("RB",), dict(R=BLUE, B=B), 2),
+    "escrivaninha": ("Escrivaninha com manômetros", "Gauge Desk", ("WWW", "BCB", "W W"), dict(W=W, B=B, C=C), 2),
+    "cadeira": ("Cadeira laqueada", "Lacquered Chair", ("W ", "RW", "SS"), dict(W=W, R=RED, S=S), 2),
+    "poltrona": ("Poltrona vermelha", "Red Armchair", ("R ", "RR", "WW"), dict(W=W, R=RED), 2),
+    "bonsai": ("Bonsai em vaso de cobre", "Bonsai in Copper Pot", (" L ", "CDC", " C "), dict(L="#minecraft:saplings", C=C, D="minecraft:dirt"), 1),
+    "jogo_de_cha": ("Jogo de chá", "Tea Set", ("I C", "WWW"), dict(I="minecraft:iron_ingot", C=C, W=W), 1),
+    "material_escolar": ("Material de estudo", "Study Set", ("KPF",), dict(K="minecraft:book", P=P, F="minecraft:feather"), 1),
+    "estante_pergaminhos": ("Estante de pergaminhos", "Scroll Shelf", ("WWW", "PPP", "WWW"), dict(W=W, P=P), 2),
+    "tansu": ("Gaveteiro tansu", "Tansu Drawers", ("WWW", "BWB", "WWW"), dict(W=W, B=B), 2),
+    "armario_remedios": ("Armário de remédios", "Medicine Cabinet", ("WLW", "LBL", "WLW"), dict(W=W, L="minecraft:glass_bottle", B=B), 2),
+    "tatame": ("Tatame", "Tatami", ("HH",), dict(H="minecraft:hay_block"), 8),
+    "suporte_de_armas": ("Suporte de espadas de treino", "Training Sword Rack", ("SSS", "WIW", "SSS"), dict(S=S, W=W, I="minecraft:iron_ingot"), 1),
+    "noren_indigo": ("Noren índigo", "Indigo Noren", ("SSS", "RRR"), dict(S=S, R=BLUE), 4),
+    "noren_vermelho": ("Noren vermelho", "Red Noren", ("SSS", "RRR"), dict(S=S, R=RED), 4),
+    "biombo": ("Biombo das ondas", "Wave Folding Screen", ("WPW", "BPB", "WPW"), dict(W=W, P=P, B=B), 2),
+    "kakemono_montanha": ("Kakemono da montanha", "Mountain Scroll", ("B", "P", "B"), dict(B=B, P=P), 1),
+    "kakemono_engrenagem": ("Kakemono das engrenagens", "Gear Scroll", ("C", "P", "C"), dict(C=C, P=P), 1),
+    "boneco_de_treino": ("Boneco de treino", "Training Dummy", (" H ", "SHS", " S "), dict(H="minecraft:hay_block", S=S), 1),
+    "cavalete": ("Cavalete de pintura", "Painting Easel", ("SPS", "S S"), dict(S=S, P=P), 1),
+}
+
+
+def main():
+    for name, im in textures().items():
+        path = ASSETS / f"textures/block/{name}.png"
+        path.parent.mkdir(parents=True, exist_ok=True)
+        im.save(path, optimize=True)
+        if im.height > 16:
+            write(path.with_suffix(".png.mcmeta"), {"animation": {"frametime": 12 if name == "tela" else 5}})
+    pipes()
+    for name, parts in models().items():
+        variants = {}
+        if name in HANG:
+            for hang, end in (("true", "pendurado"), ("false", "de_pe")):
+                write(ASSETS / f"models/block/{name}_{end}.json", model(parts[end]))
+                variants[f"hanging={hang}"] = {"model": f"{MOD}block/{name}_{end}"}
+            item = name + "_de_pe"
+        elif name in TALL:
+            for half, piece in parts.items():
+                write(ASSETS / f"models/block/{name}_{half}.json", model(piece))
+                for facing in ROTATION:
+                    variants[f"facing={facing},half={half}"] = turned(f"{name}_{half}", facing)
+            both = json.loads(json.dumps(parts["lower"])) + [
+                {**e, "from": [e["from"][0], e["from"][1] + 16, e["from"][2]], "to": [e["to"][0], e["to"][1] + 16, e["to"][2]]}
+                for e in json.loads(json.dumps(parts["upper"]))]
+            whole = model(both)
+            whole["display"] = {"gui": {"rotation": [20, 215, 0], "translation": [0, -3.5, 0], "scale": [.42, .42, .42]}}
+            write(ASSETS / f"models/item/{name}.json", whole)
+            item = None
+        else:
+            write(ASSETS / f"models/block/{name}.json", model(parts))
+            variants = {"": {"model": f"{MOD}block/{name}"}} if name in ROUND else {
+                f"facing={facing}": turned(name, facing) for facing in ROTATION}
+            item = name
+        write(ASSETS / f"blockstates/{name}.json", {"variants": variants})
+        write(ASSETS / f"items/{name}.json", {"model": {"type": "minecraft:model",
+              "model": f"{MOD}block/{item}" if item else f"{MOD}item/{name}"}})
+    write(ASSETS / "items/tubo_de_cobre.json", {"model": {"type": "minecraft:model", "model": MOD + "item/tubo_de_cobre"}})
+
+    for name, (_, _, rows, keys, count) in BLOCKS.items():
+        write(DATA / f"recipe/{name}.json", {"type": "minecraft:crafting_shaped", "category": "misc", "key": keys,
+                                            "pattern": list(rows), "result": {"id": MOD + name, "count": count}})
+        entry = {"type": "minecraft:item", "name": MOD + name}
+        if name in TALL:
+            entry["conditions"] = [{"condition": "minecraft:block_state_property", "block": MOD + name,
+                                    "properties": {"half": "lower"}}]
+        write(DATA / f"loot_table/blocks/{name}.json", {"type": "minecraft:block", "pools": [
+            {"rolls": 1, "entries": [entry], "conditions": [{"condition": "minecraft:survives_explosion"}]}]})
+    for code, column in (("pt_br", 0), ("en_us", 1)):
+        path = ASSETS / f"lang/{code}.json"
+        table = json.loads(path.read_text(encoding="utf-8"))
+        table["aba.projetoshinobi.decoracao"] = ("Projeto Shinobi: decoração", "Projeto Shinobi: Decoration")[column]
+        table.update({f"block.projetoshinobi.{name}": info[column] for name, info in BLOCKS.items()})
+        path.write_text(json.dumps(table, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
+if __name__ == "__main__":
+    main()

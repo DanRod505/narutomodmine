@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "projetoshinobi:block/poltrona"
+    },
+    "facing=east": {
+      "model": "projetoshinobi:block/poltrona",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "projetoshinobi:block/poltrona",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "projetoshinobi:block/poltrona",
+      "y": 270
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "L": "#minecraft:saplings",
+    "C": "minecraft:copper_ingot",
+    "D": "minecraft:dirt"
+  },
+  "pattern": [
+    " L ",
+    "CDC",
+    " C "
+  ],
+  "result": {
+    "id": "projetoshinobi:bonsai",
+    "count": 1
+  }
+}

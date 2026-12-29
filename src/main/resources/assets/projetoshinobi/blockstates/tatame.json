@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "projetoshinobi:block/tatame"
+    },
+    "facing=east": {
+      "model": "projetoshinobi:block/tatame",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "projetoshinobi:block/tatame",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "projetoshinobi:block/tatame",
+      "y": 270
+    }
+  }
+}

@@ -1,6 +1,8 @@
 package com.projetoshinobi.village;
 
+import java.util.HashSet;
 import java.util.Locale;
+import java.util.Set;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -75,6 +77,17 @@ final class RoomSigns {
         new Spot("A13", 353, 125, 390, Direction.WEST, Blocks.WHITE_CONCRETE),
         new Spot("A13", 353, 125, 403, Direction.WEST, Blocks.WHITE_CONCRETE)
     };
+
+    /** Cada placa e a parede que a segura. A decoração não pode ocupar esses lugares. */
+    static Set<BlockPos> cells() {
+        Set<BlockPos> cells = new HashSet<>();
+        for (Spot spot : SPOTS) {
+            BlockPos wall = new BlockPos(spot.x, spot.y, spot.z);
+            cells.add(wall);
+            cells.add(wall.relative(spot.face));
+        }
+        return cells;
+    }
 
     static int apply(ServerLevel level, boolean install) {
         int count = 0;

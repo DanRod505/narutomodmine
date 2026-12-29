@@ -6,7 +6,7 @@ Cada placa tem um código permanente. M identifica a mansão e A identifica a Ac
 
 1. Localize o código na entrada e confirme a altura do piso. As coordenadas são absolutas na seed 260190. A coluna das placas indica o bloco da placa, não um ponto de teleporte.
 2. As faixas indicam áreas de referência. Confira as paredes curvas, estantes, passagens e escadas no jogo antes de editar. Evite preencher a caixa inteira de uma sala ou de uma torre. Preserve as placas e seus suportes.
-3. No código, ajuste a sala correspondente em [Academy.java](../../src/main/java/com/projetoshinobi/village/Academy.java) ou [Office.java](../../src/main/java/com/projetoshinobi/village/Office.java). Para outros ambientes da mansão, faça a intervenção localizada após importar o esquema, sem substituir a estrutura toda.
+3. Móveis, luz e acabamento ficam em [MansionInterior.java](../../src/main/java/com/projetoshinobi/village/MansionInterior.java) e [AcademyInterior.java](../../src/main/java/com/projetoshinobi/village/AcademyInterior.java), com um método por sala. Eles trabalham em um rascunho, e [Interiors.java](../../src/main/java/com/projetoshinobi/village/Interiors.java) só troca no mundo o bloco que ainda está como a construção original deixou. Paredes, andares e escadas continuam em [Academy.java](../../src/main/java/com/projetoshinobi/village/Academy.java), [Office.java](../../src/main/java/com/projetoshinobi/village/Office.java) e no esquema da mansão. Um mundo já decorado com uma versão anterior da mobília não reconhece uma mudança feita depois: os blocos dela contam como mudados por alguém.
 4. Se mover um acesso, atualize [RoomSigns.java](../../src/main/java/com/projetoshinobi/village/RoomSigns.java), os dois idiomas e esta tabela. Não recicle códigos.
 
 ## Instalação
@@ -39,7 +39,7 @@ No prédio retangular, a ala oeste ocupa X 325–344 e a leste X 354–373. Nos 
 | A03 | Sala de aula Leste | 97 | 352, 99, 390 | Sala em degraus, ala leste. |
 | A04 | Dojo | 97 | 364, 99, 438 / 366, 99, 446 | Anexo leste. X 366–380, Z 430–458. Manter escada e mezanino. |
 | A05 | Ferramentas ninja | 97 | 331, 99, 432 / 329, 99, 437 | Anexo oeste. X 318–329, Z 430–439. |
-| A06 | Diretoria | 110 | 346, 112, 411 | Torre central, mesa, estantes e sofás. |
+| A06 | Diretoria | 110 | 346, 112, 411 | Torre central. Mesa ao fundo, de frente para a entrada, estantes e sofás. |
 | A07 | Sala dos professores | 110 | 346, 112, 390 | Oeste, metade norte. |
 | A08 | Armazém | 110 | 352, 112, 390 | Leste, metade norte. Materiais esportivos. |
 | A09 | Entrevistas | 110 | 346, 112, 403 | Oeste, metade sul. |

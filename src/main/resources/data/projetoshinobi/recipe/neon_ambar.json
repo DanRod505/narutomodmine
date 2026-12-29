@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": "minecraft:gold_nugget",
+    "D": "minecraft:orange_dye",
+    "G": "minecraft:glowstone_dust"
+  },
+  "pattern": [
+    "BDB",
+    "GGG"
+  ],
+  "result": {
+    "id": "projetoshinobi:neon_ambar",
+    "count": 6
+  }
+}

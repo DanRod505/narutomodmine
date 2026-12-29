@@ -1,6 +1,6 @@
 # Mundo do Projeto Shinobi · integração da planta V2
 
-**Versão 0.1.14 • Minecraft Java 26.1.2 • NeoForge 26.1.2.130 • Overworld normal • seed decimal 260190**
+**Versão 0.1.15 • Minecraft Java 26.1.2 • NeoForge 26.1.2.130 • Overworld normal • seed decimal 260190**
 
 As quatro primeiras etapas de Konoha foram feitas na 0.1.12. Desde a 0.1.13 elas são construídas sozinhas em todo mundo novo do tipo **Mundo Ninja**, que já vem escolhido e usa sempre esta seed.
 
@@ -9,6 +9,7 @@ As quatro primeiras etapas de Konoha foram feitas na 0.1.12. Desde a 0.1.13 elas
 1. Execute `./gradlew runClient` na raiz e crie um mundo sem mudar o tipo. A construção inicial leva de um a dois minutos.
 2. O jogador nasce na avenida em **464, 98, 543**, olhando para norte. `/vila ir` volta a esse ponto. Para a vista geral use `/gamemode spectator` e `/tp @s 464 181 599 180 22`.
 3. A etapa 5 acrescenta placas à mansão e à Academia. Consulte o [índice de ambientes](salas.md) antes de decorar. Mundos anteriores não recebem etapas automaticamente. Para adicionar somente as placas em uma V2 existente, consulte `/vila placas` e instale com `/vila placas confirmar`.
+4. A etapa 6 decora e ilumina os interiores da mansão e da Academia. Em uma V2 existente, consulte `/vila interiores` e instale com `/vila interiores confirmar`.
 
 ## Mapa do mundo
 
@@ -69,6 +70,8 @@ O [pacote village](../../src/main/java/com/projetoshinobi/village/) concentra a 
 | Monument | Altura da encosta, rocha e esculturas |
 | ImportedMansion e Office | Posicionamento do esquema existente e adaptação do gabinete |
 | Academy | Prédios, interiores e pátio com origem local X -115 |
+| Interiors, MansionInterior e AcademyInterior | Móveis, luz e acabamento dos interiores, aplicados por cima da construção |
+| Decorator | Ferramentas de decoração: parede, tapete, corrimão, neon, noren e luz |
 | Streets | Traçado viário, reservas, lojas, hospital e preenchimento com aleatoriedade de seed fixa |
 | Plaques | Conversão dos dois atlas PNG em mapas bloqueados e molduras |
 

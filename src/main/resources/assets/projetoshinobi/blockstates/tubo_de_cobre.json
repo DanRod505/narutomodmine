@@ -1,0 +1,62 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "projetoshinobi:block/tubo_de_cobre"
+      }
+    },
+    {
+      "when": {
+        "north": "true"
+      },
+      "apply": {
+        "model": "projetoshinobi:block/tubo_de_cobre_braco"
+      }
+    },
+    {
+      "when": {
+        "east": "true"
+      },
+      "apply": {
+        "model": "projetoshinobi:block/tubo_de_cobre_braco",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "south": "true"
+      },
+      "apply": {
+        "model": "projetoshinobi:block/tubo_de_cobre_braco",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "west": "true"
+      },
+      "apply": {
+        "model": "projetoshinobi:block/tubo_de_cobre_braco",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "up": "true"
+      },
+      "apply": {
+        "model": "projetoshinobi:block/tubo_de_cobre_braco",
+        "x": 270
+      }
+    },
+    {
+      "when": {
+        "down": "true"
+      },
+      "apply": {
+        "model": "projetoshinobi:block/tubo_de_cobre_braco",
+        "x": 90
+      }
+    }
+  ]
+}

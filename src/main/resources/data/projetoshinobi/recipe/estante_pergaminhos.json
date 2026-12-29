@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "W": "#minecraft:planks",
+    "P": "minecraft:paper"
+  },
+  "pattern": [
+    "WWW",
+    "PPP",
+    "WWW"
+  ],
+  "result": {
+    "id": "projetoshinobi:estante_pergaminhos",
+    "count": 2
+  }
+}

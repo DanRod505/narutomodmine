@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "projetoshinobi:block/material_escolar"
+    },
+    "facing=east": {
+      "model": "projetoshinobi:block/material_escolar",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "projetoshinobi:block/material_escolar",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "projetoshinobi:block/material_escolar",
+      "y": 270
+    }
+  }
+}

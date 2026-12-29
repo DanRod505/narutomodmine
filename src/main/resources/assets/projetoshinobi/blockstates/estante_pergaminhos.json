@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "projetoshinobi:block/estante_pergaminhos"
+    },
+    "facing=east": {
+      "model": "projetoshinobi:block/estante_pergaminhos",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "projetoshinobi:block/estante_pergaminhos",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "projetoshinobi:block/estante_pergaminhos",
+      "y": 270
+    }
+  }
+}

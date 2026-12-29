@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "W": "#minecraft:planks",
+    "B": "minecraft:gold_nugget"
+  },
+  "pattern": [
+    "WWW",
+    "BWB",
+    "WWW"
+  ],
+  "result": {
+    "id": "projetoshinobi:tansu",
+    "count": 2
+  }
+}

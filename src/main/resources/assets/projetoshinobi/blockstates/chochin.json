@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "hanging=true": {
+      "model": "projetoshinobi:block/chochin_pendurado"
+    },
+    "hanging=false": {
+      "model": "projetoshinobi:block/chochin_de_pe"
+    }
+  }
+}

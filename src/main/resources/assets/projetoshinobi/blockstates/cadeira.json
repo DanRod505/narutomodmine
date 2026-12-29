@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "projetoshinobi:block/cadeira"
+    },
+    "facing=east": {
+      "model": "projetoshinobi:block/cadeira",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "projetoshinobi:block/cadeira",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "projetoshinobi:block/cadeira",
+      "y": 270
+    }
+  }
+}

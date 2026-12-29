@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "W": "#minecraft:planks",
+    "P": "minecraft:paper",
+    "B": "minecraft:gold_nugget"
+  },
+  "pattern": [
+    "WPW",
+    "BPB",
+    "WPW"
+  ],
+  "result": {
+    "id": "projetoshinobi:biombo",
+    "count": 2
+  }
+}

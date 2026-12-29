@@ -31,11 +31,18 @@ Todos os nomes próprios (vila, líder, clãs, lugares e personagens) ficam em u
 Placas, falas e nomes sobre os personagens leem dessa lista, inclusive em mundos já criados.
 O nome do próprio mod fica em `gradle.properties` (`mod_name`).
 
+## Blocos de decoração
+
+São 35 blocos originais que misturam Japão antigo e máquinas: lanternas de papel, luminárias de válvula, neon, rádio,
+terminal, escrivaninha, tatame, biombo, bonsai e outros. Ficam na aba **Projeto Shinobi: decoração** do criativo e têm receita.
+
 ## Comandos (precisa de permissão de operador)
 
 - `/vila ir`: leva até a entrada da vila.
 - `/vila construir`: constrói a vila em um mundo antigo que ainda não tem uma. Ela substitui o terreno que
   estiver no lugar escolhido, então faça uma cópia do mundo antes.
+- `/vila interiores`: em um Mundo Ninja que já existe, mostra quantos blocos da mansão e da Academia podem receber a
+  decoração nova (`/vila interiores confirmar`). O que alguém já mudou fica como está. Mundos novos já nascem decorados.
 - `/vila sede`: explica como construir a sede em uma vila antiga cujo terreno mudou (`/vila sede confirmar`).
 
 Vilas criadas antes da versão 0.1.7 ganham a sede sozinhas, na avenida leste, se o quarteirão ainda estiver como a
@@ -57,6 +64,7 @@ Quem for trabalhar no projeto, pessoa ou assistente, começa pelo [AGENTS.md](AG
 - `python3 tools/aplicar_simbolo.py` leva o símbolo de clã feito pelo Dalton (`tools/arte/simbolo_aurora.png`) para os
   estandartes, os painéis e as costas dos moradores do distrito da aurora, e
   o símbolo da vila (`tools/arte/simbolo_vila.png`) para a sede. Rode depois de `gerar_skins.py`.
+- `python3 tools/gerar_decoracao.py` redesenha os blocos de decoração, com modelos, receitas e nomes (precisa do Pillow).
 - `python3 tools/gerar_ninjas.py` monta os ninjas de rua com as roupas dessas skins e outros rostos.
 
 O Gradle baixa o Java 25 sozinho.

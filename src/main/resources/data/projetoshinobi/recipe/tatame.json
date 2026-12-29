@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "H": "minecraft:hay_block"
+  },
+  "pattern": [
+    "HH"
+  ],
+  "result": {
+    "id": "projetoshinobi:tatame",
+    "count": 8
+  }
+}

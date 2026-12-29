@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "projetoshinobi:block/jogo_de_cha"
+    },
+    "facing=east": {
+      "model": "projetoshinobi:block/jogo_de_cha",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "projetoshinobi:block/jogo_de_cha",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "projetoshinobi:block/jogo_de_cha",
+      "y": 270
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "projetoshinobi:block/bonsai"
+    },
+    "facing=east": {
+      "model": "projetoshinobi:block/bonsai",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "projetoshinobi:block/bonsai",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "projetoshinobi:block/bonsai",
+      "y": 270
+    }
+  }
+}

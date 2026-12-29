@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "projetoshinobi:block/armario_remedios"
+    },
+    "facing=east": {
+      "model": "projetoshinobi:block/armario_remedios",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "projetoshinobi:block/armario_remedios",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "projetoshinobi:block/armario_remedios",
+      "y": 270
+    }
+  }
+}

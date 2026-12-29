@@ -17,6 +17,15 @@ Situação: em andamento | encerrado
 
 ---
 
+## 2026-12-28, Claude: interiores da mansão e da Academia
+Situação: encerrado
+- Feito: versão 0.1.15, etapa 6 da V2, por cima das placas do ChatGPT. Refiz a mobília, a luz e o acabamento de M01 a M10 e de A01 a A13, mais corredores e escadas. A função de cada sala, os andares e as placas continuam iguais. As salas de aula A02 e A03 mantêm os degraus e a posição das carteiras. Em A06, a mesa foi para o fundo, de frente para quem entra. Coloquei corrimão nos vãos dos andares, apoio embaixo das escadas da Academia e fechei os buracos das passagens da torre nos dois pisos de cima.
+- Feito: 35 blocos de decoração originais, em estilo retrofuturista japonês, com aba própria no criativo e receita. Servem para as próximas construções. Veja `ModBlocks.java` e `tools/gerar_decoracao.py`.
+- Em mundos V2 que já existem: `/vila interiores` mostra quantos blocos mudariam e `/vila interiores confirmar` instala. Só muda o que ainda está como a construção original deixou.
+- Conferido: verificar_entregas.py, build e runGameTestServer. No cliente, um mundo novo, com fotos de todos os ambientes, e uma cópia da etapa 5: 10.526 blocos trocados, 2 mantidos, zero na repetição, e um bloco de diamante posto antes continuou no lugar. Em uma análise dos blocos, todo o piso livre das 23 salas é alcançado andando, sem pular. A luz média à noite subiu, por exemplo, de 0,4 para 9,5 em A01 e de 0,5 para 9,4 em A06.
+- Falta: alguns cantos ainda têm luz entre 2 e 5 (A02, A03 e M04). O resto da vila continua com os interiores antigos.
+- Não testado: servidor dedicado com jogadores, multiplayer, computador do Dalton, blocos novos com Iris, Sodium ou shaders, leitura visual em inglês, fabricação das receitas à mão e vila antiga (Akarigawa) aberta na 0.1.15.
+
 ## 2026-12-28, ChatGPT: sinalização interna da mansão e da Academia
 Situação: encerrado
 - Feito: versão 0.1.14, etapa 5 da V2. Instalei 39 placas para 23 ambientes. Use [o índice de salas](docs/mundo/salas.md) para localizar cada ambiente antes de decorar. Registre os códigos que alterar. A decoração e as paredes foram preservadas.
