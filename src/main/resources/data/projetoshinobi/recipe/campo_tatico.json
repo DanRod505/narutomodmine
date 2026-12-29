@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "R": "minecraft:red_wool",
+    "B": "minecraft:blue_wool",
+    "W": "#minecraft:planks",
+    "P": "minecraft:paper"
+  },
+  "pattern": [
+    "R B",
+    "WPW"
+  ],
+  "result": {
+    "id": "projetoshinobi:campo_tatico",
+    "count": 1
+  }
+}

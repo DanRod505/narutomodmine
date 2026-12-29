@@ -21,7 +21,7 @@ import static net.minecraft.world.level.block.Blocks.*;
 /** Primeiro trecho da planta 1024. Coordenadas locais em blocos, +Z para sul. */
 final class NorthAxis {
     /** Aumente a cada etapa nova da construção. O save guarda a etapa com que o mundo foi criado. */
-    static final int STAGE = 9;
+    static final int STAGE = 10;
     static final BlockPos BASE = new BlockPos(464, 97, 416);
     static final BlockPos SPAWN = BASE.offset(0, 1, 127);
     private static final VillageCanvas.Area NORTH = new VillageCanvas.Area(-185,-174,185,176);

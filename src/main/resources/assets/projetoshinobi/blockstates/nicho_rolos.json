@@ -1,0 +1,49 @@
+{
+  "variants": {
+    "apoio=cheio,facing=north": {
+      "model": "projetoshinobi:block/nicho_rolos"
+    },
+    "apoio=cheio,facing=east": {
+      "model": "projetoshinobi:block/nicho_rolos",
+      "y": 90
+    },
+    "apoio=cheio,facing=south": {
+      "model": "projetoshinobi:block/nicho_rolos",
+      "y": 180
+    },
+    "apoio=cheio,facing=west": {
+      "model": "projetoshinobi:block/nicho_rolos",
+      "y": 270
+    },
+    "apoio=mesa,facing=north": {
+      "model": "projetoshinobi:block/nicho_rolos_mesa"
+    },
+    "apoio=mesa,facing=east": {
+      "model": "projetoshinobi:block/nicho_rolos_mesa",
+      "y": 90
+    },
+    "apoio=mesa,facing=south": {
+      "model": "projetoshinobi:block/nicho_rolos_mesa",
+      "y": 180
+    },
+    "apoio=mesa,facing=west": {
+      "model": "projetoshinobi:block/nicho_rolos_mesa",
+      "y": 270
+    },
+    "apoio=laje,facing=north": {
+      "model": "projetoshinobi:block/nicho_rolos_laje"
+    },
+    "apoio=laje,facing=east": {
+      "model": "projetoshinobi:block/nicho_rolos_laje",
+      "y": 90
+    },
+    "apoio=laje,facing=south": {
+      "model": "projetoshinobi:block/nicho_rolos_laje",
+      "y": 180
+    },
+    "apoio=laje,facing=west": {
+      "model": "projetoshinobi:block/nicho_rolos_laje",
+      "y": 270
+    }
+  }
+}

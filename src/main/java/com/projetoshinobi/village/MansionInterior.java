@@ -15,7 +15,7 @@ import static net.minecraft.core.Direction.*;
 import static net.minecraft.world.level.block.Blocks.*;
 
 /**
- * Interior da mansão, salas M01 a M10. Paredes, pisos, escadas e a função de cada sala continuam as do arquivo e as de
+ * Interior da mansão, salas M01 a M11. Paredes, pisos, escadas e a função de cada sala continuam as do arquivo e as de
  * {@link Office}. Coordenadas locais da planta: x = 0 é o eixo, e os pisos ficam em y = 0, 13 e 28.
  */
 final class MansionInterior {
@@ -212,6 +212,8 @@ final class MansionInterior {
                 d.put(side * 6, 1, z, SOFA, side < 0 ? EAST : WEST);
             }
         }
+        d.put(-1, 2, 31, STAMP, SOUTH);
+        d.put(1, 2, 31, FOLDERS, SOUTH);
         d.put(0, 2, 31, PHONE, SOUTH);
         d.put(-3, 2, 31, TYPEWRITER, SOUTH);
         d.put(3, 2, 31, FAN, SOUTH);
@@ -234,19 +236,37 @@ final class MansionInterior {
         d.clear(c - 2, 1, 43, c + 2, 2, 46);
         d.fill(c - 2, 1, 37, c + 2, 1, 37, SOFA, SOUTH);
         d.fill(c - 2, 1, 45, c + 2, 1, 45, SOFA, NORTH);
-        d.fill(c - 1, 1, 41, c + 1, 1, 41, TABLE, SOUTH);
-        d.put(c, 2, 41, TEA);
-        d.put(c + side, 2, 41, STUDY, SOUTH);
+        d.fill(c - 1, 1, 40, c + 1, 1, 40, TABLE, SOUTH);
+        d.mats(c - 2, 0, 38, c + 2, 41);
+        d.put(c - side, 2, 40, KETTLE, SOUTH);
+        d.put(c, 2, 40, TEA);
+        d.put(c + side, 2, 40, STUDY, SOUTH);
         d.put(c + 3 * side, 1, 37, TANSU, SOUTH);
         d.put(c + 3 * side, 2, 37, RADIO, SOUTH);
-        d.hang(c, 6, 41, CHOCHIN);
+        d.hang(c, 6, 40, CHOCHIN);
     }
 
     // M03
     private void missions(int side) {
         int c = side * 20;
         d.clear(c - 4, 1, 24, c + 4, 3, 30);
+        // Dois blocos livres atrás dos atendentes. Os rolos ficam abaixo do rank.
+        for (int x : new int[]{c - 3, c + 3}) {
+            d.box(x, 1, 24, x, 5, 24, STRIPPED_DARK_OAK_LOG);
+            d.put(x, 6, 24, ANDON);
+        }
+        d.box(c - 2, 5, 24, c + 2, 5, 24, DARK_OAK_PLANKS);
+        int column = c - 2;
+        for (var rank : java.util.List.of(RANK_D, RANK_C, RANK_B, RANK_A, RANK_S)) {
+            d.put(column, 1, 24, TANSU, SOUTH);
+            d.put(column, 2, 24, MISSIONS, SOUTH);
+            d.put(column, 3, 24, ROLLS, SOUTH);
+            d.put(column++, 4, 24, rank, SOUTH);
+        }
+        d.set(c, 4, 25, LIGHT);
         desks(c - 3, c + 3, 1, 28, SOUTH);
+        d.put(c - 1, 2, 28, SCROLL_OPEN, SOUTH);
+        d.put(c + 1, 2, 28, STAMP, SOUTH);
         d.put(c - 2, 2, 28, TERMINAL, NORTH);
         d.put(c, 2, 28, STUDY, NORTH);
         d.put(c + 2, 2, 28, TYPEWRITER, SOUTH);
@@ -264,6 +284,15 @@ final class MansionInterior {
 
     // M06
     private void archive() {
+        // Reaproveita as quatro estantes sem avançar sobre o corredor estreito.
+        for (int x = -12; x <= 12; x++) {
+            if (!d.is(x, 1, 7, BOOKSHELF)) continue;
+            d.put(x, 1, 7, Math.abs(x) < 8 ? SEALED_SAFE : TANSU, SOUTH);
+            d.put(x, 2, 7, Math.abs(x) < 8 ? MISSIONS : ROLLS, SOUTH);
+            d.put(x, 3, 7, ROLLS, SOUTH);
+            d.put(x, 4, 7, SCROLL_SHELF, SOUTH);
+        }
+        d.put(0, 2, 9, INK, SOUTH);
         d.fill(-1, 1, 9, 1, 1, 9, TABLE, SOUTH);
         for (int x = -1; x <= 1; x += 2) {
             d.put(x, 1, 8, CUSHION_RED);
@@ -289,6 +318,9 @@ final class MansionInterior {
                 d.put(x, 1, 17, CUSHION_BLUE);
                 d.put(x, 2, 16, x == x0 + 3 ? ANDON : STUDY, SOUTH);
             }
+            d.put(x0 + 1, 2, 16, SCROLL_OPEN, SOUTH);
+            d.put(x0 + 2, 2, 16, INK, SOUTH);
+            d.put(x0 + 4, 2, 16, SCROLL_OPEN, NORTH);
             d.hang(x0 + 3, 6, 16, CHOCHIN);
         }
         d.put(-30, 1, 2, SCROLL_SHELF, SOUTH);
@@ -315,7 +347,7 @@ final class MansionInterior {
                     }
                     bed(x + 1, 1, z);
                     d.put(x, 1, z, TANSU, SOUTH);
-                    d.put(x, 2, z, ANDON);
+                    d.put(x, 2, z, VITALS, SOUTH);
                     d.put(x + 2, 1, z + 1, CUSHION_BLUE);
                 }
                 for (int y = 1; y <= 5; y++) {
@@ -334,7 +366,8 @@ final class MansionInterior {
         desks(43, 49, 1, 16, SOUTH);
         d.put(44, 2, 16, TERMINAL, NORTH);
         d.put(46, 2, 16, STUDY, NORTH);
-        d.put(48, 2, 16, RADIO, NORTH);
+        d.put(48, 2, 16, VITALS, SOUTH);
+        d.put(49, 2, 16, PHONE, SOUTH);
         d.hang(46, 6, 17, CHOCHIN);
         d.fill(35, 1, 18, 39, 1, 18, SOFA, NORTH);
         d.fill(36, 1, 16, 38, 1, 16, TABLE, SOUTH);
@@ -362,7 +395,9 @@ final class MansionInterior {
         }
         d.put(0, y + 1, 31, PRESSURE, SOUTH);
         for (int x : new int[]{-4, 0, 4}) d.set(x, y + 4, 25, LIGHT);
-        d.put(0, y + 1, 35, TEA);
+        d.put(0, y + 1, 35, TACTICS, SOUTH);
+        d.put(0, y + 1, 34, SCROLL_OPEN, WEST);
+        d.put(0, y + 1, 36, SCROLL_OPEN, EAST);
         d.put(0, y + 1, 39, ANDON);
         d.put(0, y, 28, SOFA, SOUTH);
         d.put(0, y, 42, CUSHION_RED);
@@ -414,6 +449,12 @@ final class MansionInterior {
         d.put(-36, y, 15, CHAIR, SOUTH);
         d.put(-37, y + 1, 16, ANDON);
         d.put(-35, y + 1, 16, RADIO, NORTH);
+        d.put(-36, y + 1, 16, TACTICS, SOUTH);
+        for (int z : new int[]{18, 21, 24}) {
+            for (int c : new int[]{-43, -38, -33}) {
+                if (d.is(c, y, z, DESK.get())) d.put(c, y + 1, z, SCROLL_OPEN, NORTH);
+            }
+        }
         for (int x : new int[] {-43, -38, -33}) {
             d.hang(x, y + 5, 21, CHOCHIN);
         }
@@ -424,6 +465,9 @@ final class MansionInterior {
     private void lounge() {
         int y = 14;
         d.clear(30, y, 14, 40, y + 2, 22);
+        d.mats(32, y - 1, 16, 38, 20);
+        d.put(33, y + 1, 18, KETTLE, SOUTH);
+        d.put(37, y + 1, 18, TEA, NORTH);
         d.fill(32, y, 15, 38, y, 15, SOFA, SOUTH);
         d.fill(32, y, 21, 38, y, 21, SOFA, NORTH);
         d.fill(33, y, 18, 37, y, 18, TABLE, SOUTH);
@@ -482,7 +526,7 @@ final class MansionInterior {
         // M11. Balcão lateral, espera e eixo livre de duas folhas até o gabinete.
         d.fill(-12, 29, 23, -12, 29, 26, DESK, EAST);
         d.put(-13, 29, 25, CHAIR, EAST);
-        d.put(-12, 30, 23, ANDON);
+        d.put(-12, 30, 23, INK, EAST);
         d.put(-12, 30, 24, FILES, EAST);
         d.put(-12, 30, 25, STAMP, WEST);
         d.put(-12, 30, 26, TYPEWRITER, EAST);
@@ -507,6 +551,8 @@ final class MansionInterior {
         // Compensa a contraluz do vidro. Não ocupa o tampo nem o encosto.
         d.set(11, 30, 29, LIGHT);
         d.set(9, 29, 29, LIGHT.defaultBlockState().setValue(net.minecraft.world.level.block.LightBlock.LEVEL, 13));
+        d.put(10, 30, 27, INK, WEST);
+        d.put(10, 30, 31, SCROLL_OPEN, WEST);
         d.put(10, 30, 28, FOLDERS, WEST);
         d.put(10, 30, 29, STAMP, EAST);
         d.put(10, 30, 30, BINDERS, WEST);
@@ -535,6 +581,9 @@ final class MansionInterior {
         }
         d.fill(-11, 29, 37, -7, 29, 37, TANSU, NORTH);
         d.fill(-11, 30, 37, -7, 31, 37, SCROLL_SHELF, NORTH);
+        d.put(-11, 30, 37, SEALED_SAFE, NORTH);
+        d.put(-10, 30, 37, SEALED_SAFE, NORTH);
+        d.put(-9, 31, 37, ROLLS, NORTH);
         d.put(-11, 32, 37, ANDON);
         d.put(-7, 32, 37, VASE, NORTH);
         d.fill(-2, 29, 45, 2, 29, 45, SOFA, NORTH);

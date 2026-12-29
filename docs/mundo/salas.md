@@ -73,6 +73,24 @@ A planta usa as vias de superfície de `vias.json` e os primeiros 30 pontos de `
 - Todas as peças são decorativas. Os sete blocos ficam na aba de decoração e têm receitas. As pinturas são instaladas por `MansionArt`. Espere a mansão carregar perto do jogador antes de executar a atualização. Usar `/vila interiores confirmar` novamente repõe quadros removidos se as paredes estiverem livres e compatíveis.
 - Para regenerar as artes, texturas e modelos, execute `python tools/gerar_decoracao.py` com Pillow. O script importa `gravuras.py` e `moveis.py`. As texturas das pinturas usam 32 pixels por bloco.
 
+### Salas da etapa 10
+
+Na versão 0.1.21 os objetos têm função visual. O cofre não guarda itens e o mural não distribui missões. Os cinco ranks e os três trechos de lousa são blocos independentes. A arte e os modelos ficam em `tools/salas.py`, importado pelo gerador de decoração.
+
+| Sala | Referência para edições |
+|---|---|
+| M01 | Carimbo e pastas de protocolo ao lado do telefone central. |
+| M02 | Tatames e chaleira em cada ilha de espera. |
+| M03 | Murais nos dois balcões, em Z 440. De oeste a leste, D, C, B, A e S em Y 101. Preservar Z 441–442 atrás das cadeiras. |
+| M04 | Pergaminhos abertos, pincéis e tinta nas mesas de leitura. |
+| M05 | Monitores de pulso junto às cabeceiras e na bancada de atendimento. |
+| M06 | Nichos de rolos e cofres lacrados nas estantes em Z 423. |
+| M07 | Maquete no centro da mesa e pergaminhos dos dois lados. |
+| M08 | O exercício de formação integra a divisória em MansionAccess, X 427–429, Y 113, Z 430. A maquete fica na mesa do professor. |
+| M09 | Chá e partida de shogi sobre o tatame. |
+| M10 | Pincéis e rolo aberto nas pontas da mesa, preservando o selo central. |
+| M11 | Estojo no balcão e cofres na estante sul. |
+
 ## Academia
 
 No prédio retangular, a ala oeste ocupa X 325–344 e a leste X 354–373. Nos pisos de aula e exames, Z 386–410. No piso intermediário, a metade norte usa Z 386–396 e a sul Z 398–410. Preserve o corredor e a escada entre as alas. A torre fica ao sul do corredor, centrada em X 349, Z 423.

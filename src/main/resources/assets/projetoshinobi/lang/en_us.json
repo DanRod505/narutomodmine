@@ -288,5 +288,20 @@
   "block.projetoshinobi.arquivo_missoes": "Mission Cabinet",
   "block.projetoshinobi.central_pressao": "Pressure Console",
   "block.projetoshinobi.vaso_ameixeira": "Plum Blossom Vase",
-  "block.projetoshinobi.shogi": "Shogi Board"
+  "block.projetoshinobi.shogi": "Shogi Board",
+  "block.projetoshinobi.missao_d": "Rank D Missions",
+  "block.projetoshinobi.missao_c": "Rank C Missions",
+  "block.projetoshinobi.missao_b": "Rank B Missions",
+  "block.projetoshinobi.missao_a": "Rank A Missions",
+  "block.projetoshinobi.missao_s": "Rank S Missions",
+  "block.projetoshinobi.formacao_0": "Tactical Formation 1",
+  "block.projetoshinobi.formacao_1": "Tactical Formation 2",
+  "block.projetoshinobi.formacao_2": "Tactical Formation 3",
+  "block.projetoshinobi.nicho_rolos": "Scroll Pigeonholes",
+  "block.projetoshinobi.cofre_selado": "Sealed Safe",
+  "block.projetoshinobi.rolo_aberto": "Open Scroll",
+  "block.projetoshinobi.monitor_pulso": "Pulse Monitor",
+  "block.projetoshinobi.chaleira": "Iron Kettle",
+  "block.projetoshinobi.tinteiro": "Calligraphy Set",
+  "block.projetoshinobi.campo_tatico": "Tactical Model"
 }

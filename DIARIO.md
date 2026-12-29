@@ -17,6 +17,13 @@ Situação: em andamento | encerrado
 
 ---
 
+## 2026-12-29, ChatGPT: identidade das onze salas da mansão
+Situação: encerrado
+- Feito: versão 0.1.21, etapa 10. M01 a M11 ganharam detalhes por função, incluindo murais D a S, arquivo, leitura, enfermaria e formação tática. São 15 blocos decorativos. Veja [salas](docs/mundo/salas.md#salas-da-etapa-10). A divisória da escada recebe as estantes e a lousa em MansionAccess.
+- Conferido: verificar_entregas.py, build, GameTest e cliente em português sem shaders. Em cópia da 0.1.20 o comando atualizou 350 blocos, preservou as quatro pinturas e voltou a zero. Os 35.069 estados registrados na região da mansão bateram com o mundo novo na seed 260190. Galeria externa com 22 imagens.
+- Falta: as peças não têm interação. A Academia não mudou. O GameTest da vila antiga passou com avisos sobre a posição de guardas e arquivista. As receitas antigas das duas pontas de mesa são espelhadas e podem competir. Nenhuma das novas usa esses padrões.
+- Não testado: fabricação manual, multiplayer e shaders.
+
 ## 2026-12-29, ChatGPT: móveis e gravuras da mansão
 Situação: encerrado
 - Feito: 0.1.20, etapa 9. Sete novos blocos com receitas e quatro pinturas originais na mansão. As duas cartas usam a planta V2 e as quinze regiões da seed 260190. As conexões da carta regional são ilustrativas. Consulte [as salas e os centros das pinturas](docs/mundo/salas.md#gravuras-e-móveis-da-etapa-9). O gerador de decoração agora importa moveis.py e gravuras.py.

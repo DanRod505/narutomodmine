@@ -288,5 +288,20 @@
   "block.projetoshinobi.arquivo_missoes": "Fichário de missões",
   "block.projetoshinobi.central_pressao": "Central de pressão",
   "block.projetoshinobi.vaso_ameixeira": "Vaso de ameixeira",
-  "block.projetoshinobi.shogi": "Tabuleiro de shogi"
+  "block.projetoshinobi.shogi": "Tabuleiro de shogi",
+  "block.projetoshinobi.missao_d": "Missões de rank D",
+  "block.projetoshinobi.missao_c": "Missões de rank C",
+  "block.projetoshinobi.missao_b": "Missões de rank B",
+  "block.projetoshinobi.missao_a": "Missões de rank A",
+  "block.projetoshinobi.missao_s": "Missões de rank S",
+  "block.projetoshinobi.formacao_0": "Formação tática 1",
+  "block.projetoshinobi.formacao_1": "Formação tática 2",
+  "block.projetoshinobi.formacao_2": "Formação tática 3",
+  "block.projetoshinobi.nicho_rolos": "Nicho de pergaminhos",
+  "block.projetoshinobi.cofre_selado": "Cofre selado",
+  "block.projetoshinobi.rolo_aberto": "Pergaminho aberto",
+  "block.projetoshinobi.monitor_pulso": "Monitor de pulso",
+  "block.projetoshinobi.chaleira": "Chaleira de ferro",
+  "block.projetoshinobi.tinteiro": "Estojo de caligrafia",
+  "block.projetoshinobi.campo_tatico": "Maquete tática"
 }

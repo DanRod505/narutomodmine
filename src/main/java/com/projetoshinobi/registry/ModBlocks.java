@@ -55,6 +55,23 @@ public final class ModBlocks {
     public static final DeferredBlock<Block> PIPE = block("tubo_de_cobre",
             p -> new PipeBlock(p.sound(SoundType.COPPER).mapColor(MapColor.COLOR_ORANGE).noOcclusion()));
 
+    // Objetos por sala
+    public static final DeferredBlock<Block> RANK_D = standing("missao_d", 0, Block.box(0,0,0,16,16,16));
+    public static final DeferredBlock<Block> RANK_C = standing("missao_c", 0, Block.box(0,0,0,16,16,16));
+    public static final DeferredBlock<Block> RANK_B = standing("missao_b", 0, Block.box(0,0,0,16,16,16));
+    public static final DeferredBlock<Block> RANK_A = standing("missao_a", 0, Block.box(0,0,0,16,16,16));
+    public static final DeferredBlock<Block> RANK_S = standing("missao_s", 0, Block.box(0,0,0,16,16,16));
+    public static final DeferredBlock<Block> DRILL_0 = standing("formacao_0", 0, Block.box(0,0,0,16,16,16));
+    public static final DeferredBlock<Block> DRILL_1 = standing("formacao_1", 0, Block.box(0,0,0,16,16,16));
+    public static final DeferredBlock<Block> DRILL_2 = standing("formacao_2", 0, Block.box(0,0,0,16,16,16));
+    public static final DeferredBlock<Block> ROLLS = standing("nicho_rolos", 0, Block.box(0,0,0,16,16,16));
+    public static final DeferredBlock<Block> SEALED_SAFE = standing("cofre_selado", 0, Block.box(0,0,0,16,16,16));
+    public static final DeferredBlock<Block> SCROLL_OPEN = standing("rolo_aberto", 0, Block.box(0,0,0,16,2,16));
+    public static final DeferredBlock<Block> VITALS = standing("monitor_pulso", 7, Block.box(0,0,0,16,12,16));
+    public static final DeferredBlock<Block> KETTLE = standing("chaleira", 5, Block.box(0,0,0,16,13,16));
+    public static final DeferredBlock<Block> INK = standing("tinteiro", 0, Block.box(0,0,0,16,7,16));
+    public static final DeferredBlock<Block> TACTICS = standing("campo_tatico", 0, Block.box(0,0,0,16,7,16));
+
     // Móveis
     public static final DeferredBlock<Block> TABLE = block("chabudai", p -> new TableBlock(p.noOcclusion()));
     public static final DeferredBlock<Block> CUSHION_RED = standing("zabuton_vermelho", 0, Block.box(1, 0, 1, 15, 3, 15));

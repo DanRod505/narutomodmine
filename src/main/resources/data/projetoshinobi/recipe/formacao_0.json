@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "P": "minecraft:paper",
+    "W": "#minecraft:planks",
+    "G": "minecraft:green_dye"
+  },
+  "pattern": [
+    "P  ",
+    "WWW",
+    " G "
+  ],
+  "result": {
+    "id": "projetoshinobi:formacao_0",
+    "count": 1
+  }
+}

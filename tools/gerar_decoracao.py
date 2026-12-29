@@ -6,6 +6,7 @@ Nos modelos, a frente olha para o norte (z = 0) e o fundo encosta em z = 16.
 """
 import gravuras
 import moveis
+import salas
 import json
 import math
 import random
@@ -277,6 +278,7 @@ def textures():
     glass = Image.new("RGBA", (16, 16))
     ImageDraw.Draw(glass).line((1, 5, 4, 2), fill=(213, 232, 246, 55))
     t["vidro_panoramico"] = glass
+    salas.textures(t)
     moveis.textures(t)
     return t
 
@@ -496,6 +498,7 @@ def models():
                   box(1, 10, 4, 15, 11.5, 8, "latao"), box(1, 11.5, 5, 15, 16, 6, "papel_tela", north="pintura_baixo")],
         "upper": [box(1, 0, 5, 15, 9, 6, "papel_tela", north="pintura_alto"), box(7, 0, 7, 9, 12, 8.5, "laca")]}
     gabinete(m)
+    salas.models(m, box)
     moveis.models(m, box)
     return m
 
@@ -510,7 +513,9 @@ ROUND = {"vidro_panoramico", "painel_kumiko", "lustre_engrenagem"}
 
 
 # Peças que ficam em pé (StandingBlock, TallStandingBlock e ChochinBlock), e quanto descem em cada apoio (Support.java).
-STANDING = {"telefone", "datilografa", "ventilador", "arquivo_missoes", "central_pressao", "vaso_ameixeira", "shogi",
+STANDING = {"missao_d", "missao_c", "missao_b", "missao_a", "missao_s", "formacao_0", "formacao_1", "formacao_2",
+            "nicho_rolos", "cofre_selado", "rolo_aberto", "monitor_pulso", "chaleira", "tinteiro", "campo_tatico",
+            "telefone", "datilografa", "ventilador", "arquivo_missoes", "central_pressao", "vaso_ameixeira", "shogi",
             "pastas", "classificadores", "mesa_selo", "mesa_cedro", "mesa_curva_e", "mesa_curva_d", "cadeira_marfim", "processos", "carimbo",
             "chochin", "chochin_vermelho", "andon_valvula", "radio_valvulas", "terminal", "bonsai", "jogo_de_cha",
             "material_escolar", "zabuton_vermelho", "zabuton_indigo", "escrivaninha", "cadeira", "poltrona",
@@ -660,6 +665,19 @@ B, C, G, P, R, S, W = ("minecraft:gold_nugget", "minecraft:copper_ingot", "minec
                        "minecraft:redstone", "minecraft:stick", "#minecraft:planks")
 RED, BLUE = "minecraft:red_wool", "minecraft:blue_wool"
 BLOCKS = {
+    **{"missao_"+k: ("Missões de rank "+k.upper(), "Rank "+k.upper()+" Missions",
+        ("WDW", "WPW"), dict(W=W, D="minecraft:"+dye+"_dye", P=P), 1)
+       for k, (_, _, dye) in salas.RANKS.items()},
+    **{"formacao_"+str(i): ("Formação tática "+str(i+1), "Tactical Formation "+str(i+1),
+        ("P"*(i+1)+" "*(2-i), "WWW", " G "), dict(P=P, W=W, G="minecraft:green_dye"), 1)
+       for i in range(3)},
+    "nicho_rolos": ("Nicho de pergaminhos", "Scroll Pigeonholes", ("WBW","PPP","WWW"), dict(W=W,B=B,P=P), 2),
+    "cofre_selado": ("Cofre selado", "Sealed Safe", ("III","IBI","IPI"), dict(I="minecraft:iron_ingot",B=B,P=P), 1),
+    "rolo_aberto": ("Pergaminho aberto", "Open Scroll", ("SPS"," R "), dict(S=S,P=P,R=R), 1),
+    "monitor_pulso": ("Monitor de pulso", "Pulse Monitor", ("IGI","CRC"), dict(I="minecraft:iron_ingot",G=G,C=C,R=R), 1),
+    "chaleira": ("Chaleira de ferro", "Iron Kettle", (" C ","III"," G "), dict(C=C,I="minecraft:iron_ingot",G=G), 1),
+    "tinteiro": ("Estojo de caligrafia", "Calligraphy Set", ("IS","WW"), dict(I="minecraft:ink_sac",S=S,W=W), 1),
+    "campo_tatico": ("Maquete tática", "Tactical Model", ("R B","WPW"), dict(R=RED,B=BLUE,W=W,P=P), 1),
     "telefone": ("Telefone de disco", "Rotary Phone", ("III", "CRC"), dict(I="minecraft:iron_ingot", C=C, R=R), 1),
     "datilografa": ("Máquina de escrever", "Typewriter", (" P ", "III", "WWW"), dict(P=P, I="minecraft:iron_ingot", W=W), 1),
     "ventilador": ("Ventilador de mesa", "Desk Fan", ("ICI", " R ", " W "), dict(I="minecraft:iron_ingot", C=C, R=R, W=W), 1),

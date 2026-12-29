@@ -1,5 +1,6 @@
 package com.projetoshinobi.village;
 
+import com.projetoshinobi.registry.ModBlocks;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
@@ -22,9 +23,18 @@ final class MansionAccess {
             a.tower(side * 35, 11, new int[]{0, 13, 23});
             for (int floor : new int[]{0, 13}) a.gallery(side, floor);
         }
+        // M04 ganha duas estantes embutidas entre os pilares da escada.
+        for (int x : new int[]{-39, -35}) {
+            a.d.box(x, 2, 14, x + 2, 4, 14, BOOKSHELF);
+            a.d.put(x + 1, 4, 14, ModBlocks.ROLLS, Direction.SOUTH);
+        }
         // M08 fica de frente para a nova divisória. A passagem para a galeria fica livre.
-        a.d.box(-39, 15, 14, -32, 18, 14, DARK_PRISMARINE);
+        a.d.box(-39, 15, 14, -32, 18, 14, DARK_OAK_PLANKS);
+        a.d.box(-38, 16, 14, -33, 17, 14, DARK_PRISMARINE);
         a.d.box(-39, 19, 14, -32, 19, 14, DARK_OAK_PLANKS);
+        a.d.put(-37, 16, 14, ModBlocks.DRILL_0, Direction.SOUTH);
+        a.d.put(-36, 16, 14, ModBlocks.DRILL_1, Direction.SOUTH);
+        a.d.put(-35, 16, 14, ModBlocks.DRILL_2, Direction.SOUTH);
     }
 
     private void tower(int x, int z, int[] floors) {
