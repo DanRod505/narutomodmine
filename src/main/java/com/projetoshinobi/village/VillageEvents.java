@@ -26,7 +26,7 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 public final class VillageEvents {
     private VillageEvents() {}
 
-    /** Mundo novo: ergue a vila antes de o jogador entrar. Vila antiga: recebe o símbolo do clã, uma vez. */
+    /** Mundo novo: ergue a vila da planta V2 no Mundo Ninja, ou a vila anterior nos outros tipos, antes de o jogador entrar. Vila antiga: recebe o símbolo do clã, uma vez. */
     @SubscribeEvent
     static void onServerStarted(ServerStartedEvent event) {
         ServerLevel level = event.getServer().overworld();
@@ -37,7 +37,15 @@ public final class VillageEvents {
                 data.markClanSymbol();
             }
         } else if (level.getGameTime() == 0) {
-            create(level, VillagePlacer.findSite(level, level.getRespawnData().pos()));
+            if (NinjaWorld.matches(level)) {
+                NorthAxis.build(level);
+                data.markNorthAxis();
+                data.setNinjas(NpcLook.NINJAS.size());
+                level.setRespawnData(LevelData.RespawnData.of(level.dimension(), NorthAxis.SPAWN, 180, 0));
+                level.getGameRules().set(GameRules.RESPAWN_RADIUS, 0, level.getServer());
+            } else {
+                create(level, VillagePlacer.findSite(level, level.getRespawnData().pos()));
+            }
         }
     }
 
@@ -90,7 +98,7 @@ public final class VillageEvents {
                 .then(Commands.literal("confirmar").executes(context -> {
                     ServerLevel level = context.getSource().getServer().overworld();
                     VillageData data = VillageData.get(level);
-                    if (data.origin().isEmpty() || data.hasHeadquarters()) {
+                    if (data.origin().isEmpty() || data.hasHeadquarters() || data.isNorthAxis()) {
                         context.getSource().sendFailure(Component.translatable(data.origin().isEmpty()
                                 ? "comando.projetoshinobi.sem_vila" : "comando.projetoshinobi.sede_existe"));
                         return 0;

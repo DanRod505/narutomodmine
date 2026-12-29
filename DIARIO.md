@@ -17,6 +17,48 @@ Situação: em andamento | encerrado
 
 ---
 
+## 2026-12-28, Claude: Mundo Ninja com seed fixa
+Situação: encerrado
+- Feito: versão 0.1.13. Tipo de mundo "Mundo Ninja", já escolhido na tela de criar mundo, sempre com a seed 260190. As quatro etapas do ChatGPT são construídas sozinhas nele, sem o argumento `plantaV2`, que saiu. Teuchi, Iruka, Izumo e os oito ninjas foram colocados na vila nova. O save guarda a etapa da planta. As construções do ChatGPT entraram sem mudança.
+- Conferido: verificar_entregas.py, build e GameTest. No cliente, dois mundos novos com a mesma seed, o mesmo nascimento e as mesmas construções. De 23,8 milhões de blocos comparados, 738 diferiram: 732 de grama ou terra, que mudam sozinhas, e 6 isolados que não identifiquei. Ao reabrir, um bloco colocado continuou lá e nenhuma moldura se repetiu. Um mundo feito com a main anterior abriu normal, e um mundo de tipo Padrão com outra seed ainda recebe a vila antiga.
+- Falta: muralha, portões, demais bairros e moradores. Falas de Teuchi, Izumo e alguns ninjas ainda citam lugares da vila anterior. Os letreiros das lojas são imagens e não seguem a lista de nomes.
+- Não testado: servidor dedicado rodando de verdade (só a leitura do `server.properties`), multiplayer e o computador do Dalton.
+
+## 2026-12-28, ChatGPT: entrega conjunta ao Claude
+Situação: encerrado
+- Feito: quatro etapas no mesmo PR, com [guia de integração](docs/mundo/README.md), planta interativa, altimetria, subsolo, ruas, vielas e coordenadas. As notas de trabalho local abaixo descrevem o estado antes deste envio.
+- Conferido: arquivos da planta, 58 pontos, 15 regiões, caminhos nos dados do save e 16 molduras em cada uma das quatro lojas. Build, cliente e GameTest da 0.1.12 conforme a entrada a seguir.
+- Falta: Claude vai definir a seed 260190 ao criar o mundo e ajustar a seleção da V2. Ela ainda é optativa. Preservar saves existentes.
+- Não testado: seleção automática, ainda não implementada, e multiplayer.
+
+## 2026-12-28, ChatGPT: primeiros quarteirões da planta V2
+Situação: encerrado
+- Feito: prévia optativa 0.1.12 para seed 260190. Streets usa coordenadas locais da planta, contorna os pátios e mantém o eixo central. Hospital, sete imóveis marcados na V2 e 58 prédios comuns. Ampliei o platô até Z 560 e atrasei o início da subida da avenida para encaixar as lojas. Atlas de quatro letreiros gerado em pixel art, independente da arte do Dalton.
+- Conferido: verificar_entregas.py, build, GameTest padrão, mundos novos no Minecraft e reabertura de uma cópia da etapa 03. Arquivos de teste, prints e mundo ficam fora do repositório.
+- Falta: concluir os bairros e as conexões externas, detalhar os interiores e integrar os moradores, missões e serviços. Os estabelecimentos são cenários. Sem publicação.
+- Não testado: multiplayer, servidor dedicado com jogadores e instalação em outro computador.
+
+## 2026-12-28, ChatGPT: escarpa, placas e ampliação da Academia
+Situação: encerrado
+- Feito: prévia optativa 0.1.11 da planta V2. Esculpi os cinco rostos na escarpa, acrescentei construções cenográficas na rocha e substituí os traços das placas por um atlas próprio gerado em pixel art. A Academia ganhou pátio com balanço, muros parciais, dojo, almoxarifado, salas especializadas e atendimento na torre. A disposição adapta a seção Locais da Wiki Naruto e combina épocas. O arquivo de símbolos do Dalton foi preservado.
+- Conferido: build, verificar_entregas.py, GameTest padrão, duas gerações da seed 260190 e uma cópia da etapa 02 no cliente. Capturas locais. A etapa antiga conserva as construções.
+- Falta: restante da vila e sistemas de jogo. Balanço, trilha na montanha, casas da escarpa e atendimento de missões são cenográficos. Sem publicação.
+- Não testado: multiplayer, servidor dedicado com jogadores e instalação externa.
+
+## 2026-12-28, ChatGPT: monumento, Academia e gabinete da planta V2
+Situação: encerrado
+- Feito: prévia 0.1.10. Cinco Hokages em níveis distintos, torre e seis salas em degraus, gabinete com mesa, janelas e emblemas. As partes fora das fotos são interpretações. Mapas em molduras guardam os letreiros. A geração continua opcional na seed 260190.
+- Conferido: verificar_entregas.py, build, GameTest padrão, dois mundos novos no cliente e reabertura de uma cópia da prévia 0.1.9. Conferidos os prints, as bancadas e pontos de passagem no save. A prévia antiga manteve as construções.
+- Falta: bairros, muralha, população e restante da planta. Para ver a nova construção use um mundo novo. Alteração local, sem publicação.
+- Não testado: servidor dedicado com jogadores, multiplayer e instalação em outro computador.
+
+## 2026-12-28, ChatGPT: primeira etapa da planta V2
+Situação: encerrado
+- Feito: prévia optativa 0.1.9 no mundo normal novo de seed 260190. Falésia com cinco relevos originais, mansão em escala real sem giro, Academia com salas e pátio, avenida e viaduto. Veja a ativação no README. Código de captura fora do mod de distribuição.
+- Conferido: verificar_entregas.py, build, GameTest padrão e dois mundos novos no cliente de desenvolvimento. Capturas e conferência de passagem em pontos do save. A versão padrão segue disponível.
+- Falta: bairros, muralha, moradores e restante da planta. A versão de estudo não substitui automaticamente vilas antigas.
+- Não testado: migração de um mundo antigo, servidor dedicado, multiplayer e instalação em outro computador.
+
 ## 2026-12-28, Claude: preparar o projeto para dois colaboradores
 Situação: encerrado
 - Feito: guia (`AGENTS.md`), este diário, pastas de `entregas/` e o conferidor `tools/verificar_entregas.py`. Nada muda

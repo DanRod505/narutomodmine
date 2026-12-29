@@ -2,12 +2,25 @@
 
 Mod ninja para **Minecraft 26.1.2** com **NeoForge** (26.1.2.130 ou mais novo). Nome provisório.
 
-Ao criar um mundo, o jogador nasce em uma vila ninja original, murada, com cerca de 340 blocos de lado:
+Em mundos de tipo Padrão, o jogador nasce em uma vila ninja original, murada, com cerca de 340 blocos de lado:
 torre-lanterna na praça, sede administrativa de três andares com subsolo e terraço, castelo em uma ilha,
 casa de lámen, termas que curam, campo de treinamento, academia, hospital, santuário, mercado e quatro distritos
 de clã. Os moradores andam pelas ruas e conversam (botão direito).
 
 A primeira abertura do mundo demora mais, porque a vila é construída antes de o jogador entrar.
+
+## Mundo Ninja: a seed fixa
+
+A tela de criar mundo já abre com o tipo **Mundo Ninja** escolhido. Ele usa o terreno normal do jogo, sempre com a seed `260190`, e o campo da seed fica travado. Assim a vila e tudo o que vier depois ficam nas mesmas coordenadas em qualquer mundo novo.
+
+- O jogador nasce na avenida, em X 464, Y 98, Z 543. O comando `/vila ir` volta a esse ponto.
+- O que já existe: monumento, mansão, Academia, hospital, praça, avenida, sete imóveis marcados na planta e 58 prédios comuns. Os estabelecimentos são cenográficos. Teuchi, Iruka, Izumo e os oito ninjas já moram lá.
+- O que falta: muralha, portões, demais bairros, termas e outros moradores. Algumas falas ainda citam lugares da vila anterior.
+- Um mundo de tipo Padrão com a seed `260190` também recebe esta vila. Nos outros tipos de mundo e nas outras seeds continua valendo a vila anterior, a Akarigawa.
+- Mundos que já existem não mudam.
+- Em servidor dedicado, um `server.properties` novo já vem com `level-type=projetoshinobi:mundo_ninja`. Em um arquivo que já existe, troque essa linha antes de criar o mundo.
+
+Coordenadas, planta interativa e próximas etapas: [guia do mundo](docs/mundo/README.md).
 
 ## Trocar os nomes
 

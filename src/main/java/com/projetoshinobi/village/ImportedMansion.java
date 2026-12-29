@@ -51,6 +51,10 @@ final class ImportedMansion {
 
     /** Lê o formato Sponge, versão 2. */
     private static ImportedMansion load() {
+        return load(Rotation.CLOCKWISE_90);
+    }
+
+    private static ImportedMansion load(Rotation rotation) {
         try (InputStream in = ImportedMansion.class.getResourceAsStream(FILE)) {
             if (in == null) {
                 throw new IOException("Arquivo não encontrado: " + FILE);
@@ -63,7 +67,7 @@ final class ImportedMansion {
             CompoundTag names = root.getCompoundOrEmpty("Palette");
             BlockState[] palette = new BlockState[names.size()];
             for (String name : names.keySet()) {
-                palette[names.getIntOr(name, 0)] = parse(name);
+                palette[names.getIntOr(name, 0)] = parse(name).rotate(rotation);
             }
             byte[] data = root.getByteArray("BlockData").orElseThrow(() -> new IOException("Sem blocos em " + FILE));
             BlockState[] blocks = new BlockState[WIDTH * HEIGHT * LENGTH];
@@ -88,8 +92,24 @@ final class ImportedMansion {
     /** O arquivo é da versão 1.20.1; depois dela a corrente passou a se chamar iron_chain. */
     private static BlockState parse(String name) throws CommandSyntaxException {
         String current = name.replaceFirst("^minecraft:chain(?=$|\\[)", "minecraft:iron_chain");
-        return BlockStateParser.parseForBlock(BuiltInRegistries.BLOCK, current, false).blockState()
-                .rotate(Rotation.CLOCKWISE_90);
+        return BlockStateParser.parseForBlock(BuiltInRegistries.BLOCK, current, false).blockState();
+    }
+
+    /** Versão sem giro no terreno já preparado da planta ampliada. */
+    static void placeFacingSouth(ServerLevel level, BlockPos center) {
+        var mansion = load(Rotation.NONE);
+        var p = new BlockPos.MutableBlockPos();
+        for (int y = 0; y < HEIGHT; y++) {
+            for (int z = 0; z < LENGTH; z++) {
+                for (int x = 0; x < WIDTH; x++) {
+                    var state = mansion.blocks[(y * LENGTH + z) * WIDTH + x];
+                    if (!state.isAir()) {
+                        level.setBlock(p.setWithOffset(center, x - WIDTH / 2, y - FLOOR, z - LENGTH / 2),
+                                state, VillagePlacer.FLAGS);
+                    }
+                }
+            }
+        }
     }
 
     /** Bloco em coordenadas da vila, com y = 0 no nível das ruas. A frente, sul no arquivo, olha para oeste. */
