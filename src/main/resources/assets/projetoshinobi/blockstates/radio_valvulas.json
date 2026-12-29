@@ -1,18 +1,48 @@
 {
   "variants": {
-    "facing=north": {
+    "apoio=cheio,facing=north": {
       "model": "projetoshinobi:block/radio_valvulas"
     },
-    "facing=east": {
+    "apoio=cheio,facing=east": {
       "model": "projetoshinobi:block/radio_valvulas",
       "y": 90
     },
-    "facing=south": {
+    "apoio=cheio,facing=south": {
       "model": "projetoshinobi:block/radio_valvulas",
       "y": 180
     },
-    "facing=west": {
+    "apoio=cheio,facing=west": {
       "model": "projetoshinobi:block/radio_valvulas",
+      "y": 270
+    },
+    "apoio=mesa,facing=north": {
+      "model": "projetoshinobi:block/radio_valvulas_mesa"
+    },
+    "apoio=mesa,facing=east": {
+      "model": "projetoshinobi:block/radio_valvulas_mesa",
+      "y": 90
+    },
+    "apoio=mesa,facing=south": {
+      "model": "projetoshinobi:block/radio_valvulas_mesa",
+      "y": 180
+    },
+    "apoio=mesa,facing=west": {
+      "model": "projetoshinobi:block/radio_valvulas_mesa",
+      "y": 270
+    },
+    "apoio=laje,facing=north": {
+      "model": "projetoshinobi:block/radio_valvulas_laje"
+    },
+    "apoio=laje,facing=east": {
+      "model": "projetoshinobi:block/radio_valvulas_laje",
+      "y": 90
+    },
+    "apoio=laje,facing=south": {
+      "model": "projetoshinobi:block/radio_valvulas_laje",
+      "y": 180
+    },
+    "apoio=laje,facing=west": {
+      "model": "projetoshinobi:block/radio_valvulas_laje",
       "y": 270
     }
   }

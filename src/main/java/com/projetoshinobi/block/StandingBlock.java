@@ -12,50 +12,55 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
-import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
-/** Peça que fica em cima de móveis. Sobre a mesa baixa, desce até encostar no tampo. */
-public class TabletopBlock extends DecorBlock {
-    public static final BooleanProperty LOW = BooleanProperty.create("baixo");
+/** Peça que fica em pé. Sobre a mesa baixa ou uma laje, desce até encostar. */
+public class StandingBlock extends DecorBlock implements Support.Resting {
     private final VoxelShape shape;
 
-    public TabletopBlock(Properties properties, VoxelShape shape) {
+    public StandingBlock(Properties properties, VoxelShape shape) {
         super(properties, shape);
         this.shape = shape;
-        registerDefaultState(defaultBlockState().setValue(LOW, false));
+        registerDefaultState(defaultBlockState().setValue(Support.PROPERTY, Support.FULL));
     }
 
     @Override
     protected MapCodec<? extends HorizontalDirectionalBlock> codec() {
-        return simpleCodec(p -> new TabletopBlock(p, shape));
+        return simpleCodec(p -> new StandingBlock(p, shape));
     }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         super.createBlockStateDefinition(builder);
-        builder.add(LOW);
+        builder.add(Support.PROPERTY);
     }
 
-    public static BlockState resting(BlockState state, BlockState below) {
-        return state.setValue(LOW, below.getBlock() instanceof TableBlock);
+    @Override
+    public BlockState rested(BlockState state, BlockGetter level, BlockPos pos) {
+        return state.setValue(Support.PROPERTY, Support.of(level, pos.below()));
     }
 
     @Override
     public BlockState getStateForPlacement(BlockPlaceContext context) {
-        return resting(super.getStateForPlacement(context), context.getLevel().getBlockState(context.getClickedPos().below()));
+        return rested(super.getStateForPlacement(context), context.getLevel(), context.getClickedPos());
     }
 
     @Override
     protected BlockState updateShape(BlockState state, LevelReader level, ScheduledTickAccess ticks, BlockPos pos,
             Direction side, BlockPos otherPos, BlockState other, RandomSource random) {
-        return side == Direction.DOWN ? resting(state, other) : state;
+        return side == Direction.DOWN ? rested(state, level, pos) : state;
     }
 
     @Override
     protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
-        VoxelShape normal = super.getShape(state, level, pos, context);
-        return state.getValue(LOW) ? normal.move(0, (TableBlock.TOP - 16) / 16.0, 0) : normal;
+        return state.getValue(Support.PROPERTY).lower(super.getShape(state, level, pos, context));
+    }
+
+    /** Uma peça que desceu não tampa mais as faces dos vizinhos. */
+    @Override
+    protected VoxelShape getOcclusionShape(BlockState state) {
+        return state.getValue(Support.PROPERTY) == Support.FULL ? super.getOcclusionShape(state) : Shapes.empty();
     }
 }

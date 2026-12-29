@@ -12,7 +12,7 @@ Cada placa tem um código permanente. M identifica a mansão e A identifica a Ac
 ## Trocar a mobília
 
 - Uma sala pode ser refeita no método dela. Quem preferir construir direto em `Academy` ou `Office` deve tirar o método da sala em `MansionInterior` ou `AcademyInterior`, para as duas mobílias não se misturarem.
-- Não ponha móveis sobre degraus, nem no caminho deles. Peças de mesa (`TabletopBlock`) descem sozinhas até o tampo da mesa baixa.
+- Não ponha móveis sobre degraus, nem no caminho deles. As peças em pé descem sozinhas até a mesa baixa ou a laje que estiver embaixo (propriedade `apoio`, em `Support.java`). Uma peça nova desse tipo usa `standing(...)` em `ModBlocks` e entra em `STANDING`, no gerador.
 - Mundos já decorados só recebem a troca porque `Interiors.RELEASED` lista o que cada versão pôs. A lista de cada uma fica em `data/projetoshinobi/interiores/<versão>.gz`. Ao publicar outra mobília, acrescente a lista dela. O formato está em `Interiors.released()`: nomes dos blocos e, para cada bloco diferente da construção original, a posição a partir de `NorthAxis.BASE` e o número do nome.
 
 ## Instalação

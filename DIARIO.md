@@ -17,6 +17,15 @@ Situação: em andamento | encerrado
 
 ---
 
+## 2026-12-29, Claude: peças que encostam sozinhas na mesa baixa
+Situação: encerrado
+- Feito: versão 0.1.17, no mesmo pull request. O Dalton avisou que os objetos ainda flutuavam na 0.1.16, e estava certo: a peça sabia que estava na mesa, mas `gerar_decoracao.py` gravava só o desenho da altura normal. Eu não tinha visto isso nas fotos.
+- Feito: agora é uma propriedade das peças (`apoio`, em `Support.java`). Toda peça que fica em pé mede o topo do bloco de baixo e desce até a mesa baixa ou a laje. Vale para quem coloca à mão, para comandos e quando o bloco de baixo muda. As lanternas de papel também param em mesas e lajes. O que já estava no mundo se acerta quando o lugar carrega, sem comando.
+- Conferido: `verificar_entregas.py`, que agora compara cada modelo com o apoio, build e runGameTestServer. No cliente, coloquei como jogador 12 tipos de peça sobre a mesa baixa e sobre uma laje e olhei as fotos com MakeUp. Também abri um mundo da 0.1.15 e um da 0.1.16.
+- Atenção: nos testes com Iris e MakeUp, o jogo fechou algumas vezes com "Missing sampler Sampler1", na hora de desenhar os olhos de uma aranha, que são do próprio Minecraft. Uma aranha sozinha não repetiu o erro. A causa não foi encontrada.
+- Falta: blocos do próprio Minecraft, como o vaso de flor, continuam na altura normal sobre a mesa baixa. A melhoria dos interiores fica com o ChatGPT.
+- Não testado: computador do Dalton, BSL, multiplayer e servidor dedicado com jogadores.
+
 ## 2026-12-28, Claude: correções da decoração, com as fotos do Dalton
 Situação: encerrado
 - Feito: versão 0.1.16, no mesmo pull request. Só mexi no que eu tinha criado. Nas luzes, as faces de duas partes ocupavam o mesmo plano e piscavam com shaders: agora `gerar_decoracao.py` separa essas faces em todas as peças. O que fica sobre a mesa baixa desce até o tampo. Mesas baixas vizinhas viram uma só, com pés nas pontas. As folhas do biombo se emendam em zigue-zague.

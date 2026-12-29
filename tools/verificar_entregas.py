@@ -368,6 +368,31 @@ def check_language():
                 report("ERRO", LANG / "pt_br.json", f"falta a chave {key}")
 
 
+def check_supports():
+    """Cada peça em pé tem de descer de verdade: a base do modelo fica na altura do apoio que o estado diz."""
+    assets = ROOT / "src/main/resources/assets/projetoshinobi"
+    drops = {"cheio": 0, "mesa": -7, "laje": -8}
+    code = (ROOT / "src/main/java/com/projetoshinobi/registry/ModBlocks.java").read_text(encoding="utf-8")
+    names = re.findall(r'(?:standing|lantern)\("(\w+)"', code) + re.findall(r'"(\w+)",\s*p -> new (?:Standing|Screen)Block', code)
+    for name in names + re.findall(r'tall\("(\w+)", false', code):
+        path = assets / f"blockstates/{name}.json"
+        found = set()
+        for key, value in json.loads(path.read_text(encoding="utf-8"))["variants"].items():
+            state = dict(part.split("=") for part in key.split(",") if part)
+            if state.get("hanging") == "true":
+                continue
+            support = state.get("apoio")
+            found.add(support)
+            if support not in drops or state.get("half") == "upper":
+                continue
+            model = json.loads((assets / "models/block" / (value["model"].split("/")[1] + ".json")).read_text(encoding="utf-8"))
+            base = min(element["from"][1] for element in model["elements"])
+            if abs(base - drops[support]) > 0.01:
+                report("ERRO", path, f"{key}: a base do modelo está em {base}, e devia estar em {drops[support]}")
+        if found != set(drops):
+            report("ERRO", path, "faltam os modelos de apoio; rode tools/gerar_decoracao.py")
+
+
 def main():
     if len(sys.argv) > 1:
         buildings = [Path(a).resolve() for a in sys.argv[1:]]
@@ -379,6 +404,7 @@ def main():
                 report("ERRO", path, "formato não aceito; entregue em .schem (Sponge versão 2)")
         check_images()
         check_language()
+        check_supports()
     known = load_blocks()
     for path in buildings:
         check_building(path, known)

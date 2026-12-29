@@ -12,7 +12,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jspecify.annotations.Nullable;
 
 /** Biombo. As folhas vizinhas dobram para lados opostos, então uma fileira fica emendada em zigue-zague. */
-public class ScreenBlock extends TallDecorBlock {
+public class ScreenBlock extends TallStandingBlock {
     public static final BooleanProperty FOLDED = BooleanProperty.create("dobra");
     private final VoxelShape shape;
 

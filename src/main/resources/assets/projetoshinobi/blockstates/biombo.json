@@ -1,63 +1,183 @@
 {
   "variants": {
-    "dobra=false,facing=north,half=lower": {
+    "apoio=cheio,dobra=false,facing=north,half=lower": {
       "model": "projetoshinobi:block/biombo_lower"
     },
-    "dobra=false,facing=east,half=lower": {
+    "apoio=mesa,dobra=false,facing=north,half=lower": {
+      "model": "projetoshinobi:block/biombo_lower_mesa"
+    },
+    "apoio=laje,dobra=false,facing=north,half=lower": {
+      "model": "projetoshinobi:block/biombo_lower_laje"
+    },
+    "apoio=cheio,dobra=false,facing=east,half=lower": {
       "model": "projetoshinobi:block/biombo_lower",
       "y": 90
     },
-    "dobra=false,facing=south,half=lower": {
+    "apoio=mesa,dobra=false,facing=east,half=lower": {
+      "model": "projetoshinobi:block/biombo_lower_mesa",
+      "y": 90
+    },
+    "apoio=laje,dobra=false,facing=east,half=lower": {
+      "model": "projetoshinobi:block/biombo_lower_laje",
+      "y": 90
+    },
+    "apoio=cheio,dobra=false,facing=south,half=lower": {
       "model": "projetoshinobi:block/biombo_lower",
       "y": 180
     },
-    "dobra=false,facing=west,half=lower": {
+    "apoio=mesa,dobra=false,facing=south,half=lower": {
+      "model": "projetoshinobi:block/biombo_lower_mesa",
+      "y": 180
+    },
+    "apoio=laje,dobra=false,facing=south,half=lower": {
+      "model": "projetoshinobi:block/biombo_lower_laje",
+      "y": 180
+    },
+    "apoio=cheio,dobra=false,facing=west,half=lower": {
       "model": "projetoshinobi:block/biombo_lower",
       "y": 270
     },
-    "dobra=true,facing=north,half=lower": {
+    "apoio=mesa,dobra=false,facing=west,half=lower": {
+      "model": "projetoshinobi:block/biombo_lower_mesa",
+      "y": 270
+    },
+    "apoio=laje,dobra=false,facing=west,half=lower": {
+      "model": "projetoshinobi:block/biombo_lower_laje",
+      "y": 270
+    },
+    "apoio=cheio,dobra=true,facing=north,half=lower": {
       "model": "projetoshinobi:block/biombo_lower_dobra"
     },
-    "dobra=true,facing=east,half=lower": {
+    "apoio=mesa,dobra=true,facing=north,half=lower": {
+      "model": "projetoshinobi:block/biombo_lower_dobra_mesa"
+    },
+    "apoio=laje,dobra=true,facing=north,half=lower": {
+      "model": "projetoshinobi:block/biombo_lower_dobra_laje"
+    },
+    "apoio=cheio,dobra=true,facing=east,half=lower": {
       "model": "projetoshinobi:block/biombo_lower_dobra",
       "y": 90
     },
-    "dobra=true,facing=south,half=lower": {
+    "apoio=mesa,dobra=true,facing=east,half=lower": {
+      "model": "projetoshinobi:block/biombo_lower_dobra_mesa",
+      "y": 90
+    },
+    "apoio=laje,dobra=true,facing=east,half=lower": {
+      "model": "projetoshinobi:block/biombo_lower_dobra_laje",
+      "y": 90
+    },
+    "apoio=cheio,dobra=true,facing=south,half=lower": {
       "model": "projetoshinobi:block/biombo_lower_dobra",
       "y": 180
     },
-    "dobra=true,facing=west,half=lower": {
+    "apoio=mesa,dobra=true,facing=south,half=lower": {
+      "model": "projetoshinobi:block/biombo_lower_dobra_mesa",
+      "y": 180
+    },
+    "apoio=laje,dobra=true,facing=south,half=lower": {
+      "model": "projetoshinobi:block/biombo_lower_dobra_laje",
+      "y": 180
+    },
+    "apoio=cheio,dobra=true,facing=west,half=lower": {
       "model": "projetoshinobi:block/biombo_lower_dobra",
       "y": 270
     },
-    "dobra=false,facing=north,half=upper": {
+    "apoio=mesa,dobra=true,facing=west,half=lower": {
+      "model": "projetoshinobi:block/biombo_lower_dobra_mesa",
+      "y": 270
+    },
+    "apoio=laje,dobra=true,facing=west,half=lower": {
+      "model": "projetoshinobi:block/biombo_lower_dobra_laje",
+      "y": 270
+    },
+    "apoio=cheio,dobra=false,facing=north,half=upper": {
       "model": "projetoshinobi:block/biombo_upper"
     },
-    "dobra=false,facing=east,half=upper": {
+    "apoio=mesa,dobra=false,facing=north,half=upper": {
+      "model": "projetoshinobi:block/biombo_upper_mesa"
+    },
+    "apoio=laje,dobra=false,facing=north,half=upper": {
+      "model": "projetoshinobi:block/biombo_upper_laje"
+    },
+    "apoio=cheio,dobra=false,facing=east,half=upper": {
       "model": "projetoshinobi:block/biombo_upper",
       "y": 90
     },
-    "dobra=false,facing=south,half=upper": {
+    "apoio=mesa,dobra=false,facing=east,half=upper": {
+      "model": "projetoshinobi:block/biombo_upper_mesa",
+      "y": 90
+    },
+    "apoio=laje,dobra=false,facing=east,half=upper": {
+      "model": "projetoshinobi:block/biombo_upper_laje",
+      "y": 90
+    },
+    "apoio=cheio,dobra=false,facing=south,half=upper": {
       "model": "projetoshinobi:block/biombo_upper",
       "y": 180
     },
-    "dobra=false,facing=west,half=upper": {
+    "apoio=mesa,dobra=false,facing=south,half=upper": {
+      "model": "projetoshinobi:block/biombo_upper_mesa",
+      "y": 180
+    },
+    "apoio=laje,dobra=false,facing=south,half=upper": {
+      "model": "projetoshinobi:block/biombo_upper_laje",
+      "y": 180
+    },
+    "apoio=cheio,dobra=false,facing=west,half=upper": {
       "model": "projetoshinobi:block/biombo_upper",
       "y": 270
     },
-    "dobra=true,facing=north,half=upper": {
+    "apoio=mesa,dobra=false,facing=west,half=upper": {
+      "model": "projetoshinobi:block/biombo_upper_mesa",
+      "y": 270
+    },
+    "apoio=laje,dobra=false,facing=west,half=upper": {
+      "model": "projetoshinobi:block/biombo_upper_laje",
+      "y": 270
+    },
+    "apoio=cheio,dobra=true,facing=north,half=upper": {
       "model": "projetoshinobi:block/biombo_upper_dobra"
     },
-    "dobra=true,facing=east,half=upper": {
+    "apoio=mesa,dobra=true,facing=north,half=upper": {
+      "model": "projetoshinobi:block/biombo_upper_dobra_mesa"
+    },
+    "apoio=laje,dobra=true,facing=north,half=upper": {
+      "model": "projetoshinobi:block/biombo_upper_dobra_laje"
+    },
+    "apoio=cheio,dobra=true,facing=east,half=upper": {
       "model": "projetoshinobi:block/biombo_upper_dobra",
       "y": 90
     },
-    "dobra=true,facing=south,half=upper": {
+    "apoio=mesa,dobra=true,facing=east,half=upper": {
+      "model": "projetoshinobi:block/biombo_upper_dobra_mesa",
+      "y": 90
+    },
+    "apoio=laje,dobra=true,facing=east,half=upper": {
+      "model": "projetoshinobi:block/biombo_upper_dobra_laje",
+      "y": 90
+    },
+    "apoio=cheio,dobra=true,facing=south,half=upper": {
       "model": "projetoshinobi:block/biombo_upper_dobra",
       "y": 180
     },
-    "dobra=true,facing=west,half=upper": {
+    "apoio=mesa,dobra=true,facing=south,half=upper": {
+      "model": "projetoshinobi:block/biombo_upper_dobra_mesa",
+      "y": 180
+    },
+    "apoio=laje,dobra=true,facing=south,half=upper": {
+      "model": "projetoshinobi:block/biombo_upper_dobra_laje",
+      "y": 180
+    },
+    "apoio=cheio,dobra=true,facing=west,half=upper": {
       "model": "projetoshinobi:block/biombo_upper_dobra",
+      "y": 270
+    },
+    "apoio=mesa,dobra=true,facing=west,half=upper": {
+      "model": "projetoshinobi:block/biombo_upper_dobra_mesa",
+      "y": 270
+    },
+    "apoio=laje,dobra=true,facing=west,half=upper": {
+      "model": "projetoshinobi:block/biombo_upper_dobra_laje",
       "y": 270
     }
   }

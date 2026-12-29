@@ -444,9 +444,11 @@ HANG = {"chochin", "chochin_vermelho"}
 ROUND = {"painel_kumiko", "lustre_engrenagem"}
 
 
-# Desce até o tampo quando está em cima da mesa baixa. Igual a TableBlock.TOP - 16.
-LOW = {"andon_valvula", "radio_valvulas", "terminal", "bonsai", "jogo_de_cha", "material_escolar"}
-DROP = -7
+# Peças que ficam em pé (StandingBlock, TallStandingBlock e ChochinBlock), e quanto descem em cada apoio (Support.java).
+STANDING = {"chochin", "chochin_vermelho", "andon_valvula", "radio_valvulas", "terminal", "bonsai", "jogo_de_cha",
+            "material_escolar", "zabuton_vermelho", "zabuton_indigo", "escrivaninha", "cadeira", "poltrona",
+            "estante_pergaminhos", "tansu", "armario_remedios", "biombo", "boneco_de_treino", "cavalete"}
+DROPS = {"cheio": 0, "mesa": -7, "laje": -8}
 INSET = 0.1
 
 
@@ -506,11 +508,11 @@ def separate(elements):
     raise ValueError("faces sobrepostas demais")
 
 
-def lowered(elements):
+def lowered(elements, drop):
     elements = json.loads(json.dumps(elements))
     for e in elements:
         for end in ("from", "to"):
-            e[end][1] += DROP
+            e[end][1] += drop
     return elements
 
 
@@ -532,6 +534,15 @@ def model(elements):
     return {"parent": "minecraft:block/block", **lamp,
             "textures": {"particle": MOD + "block/" + first, **{k: MOD + "block/" + k for k in sorted(used)}},
             "elements": elements}
+
+
+def standing(name, elements):
+    """Grava o modelo de uma peça em cada apoio e devolve o fim do nome de cada um."""
+    ends = {}
+    for support, drop in DROPS.items():
+        ends[support] = f"_{support}" if drop else ""
+        write(ASSETS / f"models/block/{name}{ends[support]}.json", model(lowered(elements, drop)))
+    return ends
 
 
 def write(path, value):
@@ -631,16 +642,23 @@ def main():
     for name, parts in models().items():
         variants = {}
         if name in HANG:
-            for hang, end in (("true", "pendurado"), ("false", "de_pe")):
-                write(ASSETS / f"models/block/{name}_{end}.json", model(parts[end]))
-                variants[f"hanging={hang}"] = {"model": f"{MOD}block/{name}_{end}"}
+            write(ASSETS / f"models/block/{name}_pendurado.json", model(parts["pendurado"]))
+            variants["hanging=true"] = {"model": f"{MOD}block/{name}_pendurado"}
+            for support, end in standing(name + "_de_pe", parts["de_pe"]).items():
+                variants[f"apoio={support},hanging=false"] = {"model": f"{MOD}block/{name}_de_pe{end}"}
             item = name + "_de_pe"
         elif name in TALL:
             for half, piece in parts.items():
-                write(ASSETS / f"models/block/{name}_{half}.json", model(piece))
+                if name in STANDING:
+                    ends = {f"apoio={k},": end for k, end in standing(f"{name}_{half}", piece).items()}
+                else:
+                    ends = {"": ""}
+                    write(ASSETS / f"models/block/{name}_{half}.json", model(piece))
                 fold = f"dobra={str(half.endswith('_dobra')).lower()}," if name == "biombo" else ""
                 for facing in ROTATION:
-                    variants[f"{fold}facing={facing},half={half.removesuffix('_dobra')}"] = turned(f"{name}_{half}", facing)
+                    for support, end in ends.items():
+                        key = f"{support}{fold}facing={facing},half={half.removesuffix('_dobra')}"
+                        variants[key] = turned(f"{name}_{half}{end}", facing)
             both = json.loads(json.dumps(parts["lower"])) + [
                 {**e, "from": [e["from"][0], e["from"][1] + 16, e["from"][2]], "to": [e["to"][0], e["to"][1] + 16, e["to"][2]]}
                 for e in json.loads(json.dumps(parts["upper"]))]
@@ -649,14 +667,17 @@ def main():
             write(ASSETS / f"models/item/{name}.json", whole)
             item = None
         else:
-            if name in LOW:
-                write(ASSETS / f"models/block/{name}_baixo.json", model(lowered(parts)))
+            if name in STANDING:
+                for support, end in standing(name, parts).items():
+                    for facing in ROTATION:
+                        variants[f"apoio={support},facing={facing}"] = turned(name + end, facing)
+            elif name in ROUND:
+                write(ASSETS / f"models/block/{name}.json", model(parts))
+                variants[""] = {"model": f"{MOD}block/{name}"}
+            else:
+                write(ASSETS / f"models/block/{name}.json", model(parts))
                 for facing in ROTATION:
-                    for low in (False, True):
-                        variants[f"baixo={str(low).lower()},facing={facing}"] = turned(name + "_baixo" * low, facing)
-            write(ASSETS / f"models/block/{name}.json", model(parts))
-            variants = variants or {"": {"model": f"{MOD}block/{name}"}} if name in ROUND else {
-                f"facing={facing}": turned(name, facing) for facing in ROTATION}
+                    variants[f"facing={facing}"] = turned(name, facing)
             item = name
         if name == "chabudai":
             tables()

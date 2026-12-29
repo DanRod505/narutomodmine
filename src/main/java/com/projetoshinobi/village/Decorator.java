@@ -8,20 +8,24 @@ import java.util.function.Supplier;
 
 import com.projetoshinobi.block.PipeBlock;
 import com.projetoshinobi.block.ScreenBlock;
+import com.projetoshinobi.block.Support;
 import com.projetoshinobi.block.TableBlock;
-import com.projetoshinobi.block.TabletopBlock;
 import com.projetoshinobi.block.TallDecorBlock;
 import com.projetoshinobi.registry.ModBlocks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.EmptyBlockGetter;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.FenceBlock;
 import net.minecraft.world.level.block.LightBlock;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
+import net.minecraft.world.level.material.FluidState;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Ferramentas de quem mobilia um prédio já construído. Trabalha no rascunho, em coordenadas locais do prédio,
@@ -257,19 +261,42 @@ final class Decorator {
 
     /** Junta as mesas baixas vizinhas, desce para o tampo o que está em cima delas e dobra os biombos. */
     static void settle(Map<BlockPos, BlockState> blocks) {
-        BlockState air = Blocks.AIR.defaultBlockState();
+        BlockGetter view = new BlockGetter() {
+            @Override
+            public BlockState getBlockState(BlockPos pos) {
+                return blocks.getOrDefault(pos, Blocks.AIR.defaultBlockState());
+            }
+
+            @Override
+            public FluidState getFluidState(BlockPos pos) {
+                return getBlockState(pos).getFluidState();
+            }
+
+            @Override
+            public @Nullable BlockEntity getBlockEntity(BlockPos pos) {
+                return null;
+            }
+
+            @Override
+            public int getHeight() {
+                return EmptyBlockGetter.INSTANCE.getHeight();
+            }
+
+            @Override
+            public int getMinY() {
+                return EmptyBlockGetter.INSTANCE.getMinY();
+            }
+        };
         for (var entry : blocks.entrySet()) {
-            BlockState state = entry.getValue();
+            BlockState state = Support.settle(entry.getValue(), view, entry.getKey());
             if (state.getBlock() instanceof TableBlock table) {
                 for (Direction side : Direction.Plane.HORIZONTAL) {
-                    state = table.joined(state, side, blocks.getOrDefault(entry.getKey().relative(side), air));
+                    state = table.joined(state, side, view.getBlockState(entry.getKey().relative(side)));
                 }
-                entry.setValue(state);
             } else if (state.getBlock() instanceof ScreenBlock) {
-                entry.setValue(ScreenBlock.folded(state, entry.getKey()));
-            } else if (state.getBlock() instanceof TabletopBlock) {
-                entry.setValue(TabletopBlock.resting(state, blocks.getOrDefault(entry.getKey().below(), air)));
+                state = ScreenBlock.folded(state, entry.getKey());
             }
+            entry.setValue(state);
         }
     }
 
