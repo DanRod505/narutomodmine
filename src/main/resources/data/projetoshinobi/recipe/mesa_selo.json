@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": "minecraft:gold_nugget",
+    "W": "#minecraft:planks",
+    "D": "projetoshinobi:mesa_cedro"
+  },
+  "pattern": [
+    " B ",
+    "WDW"
+  ],
+  "result": {
+    "id": "projetoshinobi:mesa_selo",
+    "count": 1
+  }
+}

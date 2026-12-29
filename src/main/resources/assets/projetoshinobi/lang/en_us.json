@@ -195,6 +195,8 @@
   "placa.projetoshinobi.sala.m09.1": "room",
   "placa.projetoshinobi.sala.m10.0": "Leader’s",
   "placa.projetoshinobi.sala.m10.1": "office",
+  "placa.projetoshinobi.sala.m11.0": "Anteroom",
+  "placa.projetoshinobi.sala.m11.1": "and reception",
   "placa.projetoshinobi.sala.a01.0": "Mission",
   "placa.projetoshinobi.sala.a01.1": "reception",
   "placa.projetoshinobi.sala.a02.0": "Classroom",
@@ -264,5 +266,15 @@
   "block.projetoshinobi.boneco_de_treino": "Training Dummy",
   "block.projetoshinobi.cavalete": "Painting Easel",
   "comando.projetoshinobi.interiores.previa": "%s blocks can receive the new mansion and Academy decoration. %s were changed by someone and will stay. To decorate: /vila interiores confirmar",
-  "comando.projetoshinobi.interiores.fim": "Decoration done: %s new blocks. %s were left as they were."
+  "comando.projetoshinobi.interiores.fim": "Decoration done: %s new blocks. %s were left as they were.",
+  "block.projetoshinobi.mesa_selo": "Insignia Desk",
+  "block.projetoshinobi.mesa_cedro": "Cedar Desk",
+  "block.projetoshinobi.mesa_curva_e": "Left Desk Curve",
+  "block.projetoshinobi.mesa_curva_d": "Right Desk Curve",
+  "block.projetoshinobi.cadeira_marfim": "Ivory Office Chair",
+  "block.projetoshinobi.processos": "Stack of Files",
+  "block.projetoshinobi.carimbo": "Stamp and Document",
+  "block.projetoshinobi.pastas": "Report Folders",
+  "block.projetoshinobi.classificadores": "Office Binders",
+  "block.projetoshinobi.vidro_panoramico": "Panoramic Glass"
 }

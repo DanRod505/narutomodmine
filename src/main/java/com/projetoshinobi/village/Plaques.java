@@ -42,6 +42,22 @@ final class Plaques {
     private static byte pixel(int style,int x,int y) {
         return ART[(y+(style==3?128:0))*SIZE+x+(style==2?128:0)];
     }
+    /** Só o mosaico original da mesa, nas posições e com as cores de cada mapa intactas. */
+    static boolean oldDeskTile(ServerLevel level, ItemFrame frame) {
+        BlockPos pos = frame.getPos().subtract(NorthAxis.BASE);
+        int col = pos.getZ() - 27, row = 31 - pos.getY();
+        if (pos.getX() != -3 || col < 0 || col >= 5 || row < 0 || row >= 2
+                || frame.getDirection() != Direction.WEST || frame.getRotation() != 0
+                || frame.hasCustomName() || frame.getItem().has(DataComponents.CUSTOM_NAME)) return false;
+        var map = MapItem.getSavedData(frame.getItem(), level);
+        if (map == null || !map.locked) return false;
+        for (int j = 0; j < 128; j++) for (int i = 0; i < 128; i++) {
+            if (map.colors[j * 128 + i] != pixel(3, (col * 128 + i) * 2 / 5, (row * 128 + j) / 2))
+                return false;
+        }
+        return true;
+    }
+
     static void place(ServerLevel level,BlockPos topLeft,Direction normal,int w,int h,int style) {
         Direction right=normal.getCounterClockWise();
         for(int col=0;col<w;col++) for(int row=0;row<h;row++) {

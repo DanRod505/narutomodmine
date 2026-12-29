@@ -6,6 +6,8 @@ import net.minecraft.core.Direction;
 import net.minecraft.world.level.block.BedBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.properties.BedPart;
+import net.minecraft.world.level.block.state.properties.DoorHingeSide;
+import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 
 import static com.projetoshinobi.registry.ModBlocks.*;
@@ -428,60 +430,113 @@ final class MansionInterior {
         d.hang(35, y + 6, 18, CHANDELIER);
     }
 
-    // M10. A mesa em meia-lua e os letreiros dela ficam onde estavam.
+    // M10 e M11 usam o piso local 28. Quem chega pelo portal oeste vê a secretaria.
     private void office() {
-        int y = 29;
-        for (int x = -10; x <= 11; x++) {
-            for (int z = 20; z <= 38; z++) {
-                if (d.is(x, 28, z, LIME_TERRACOTTA)) {
-                    d.mats(x, 28, z, x, z);
-                }
-            }
+        d.clear(-14, 29, 20, 14, 40, 38);
+        d.mats(-10, 28, 20, 11, 38);
+        // Janelas com peitoril baixo. O eixo da cadeira fica no meio de um pano de vidro.
+        for (int u = -10; u <= 10; u++) {
+            int edge = (int) Math.round(Math.sqrt(19 * 19 - u * u));
+            boolean post = Math.abs(u) % 4 == 2;
+            d.box(edge - 1, 30, 29 + u, edge, 38, 29 + u, post ? STRIPPED_SPRUCE_LOG : PANORAMIC.get());
+            d.set(edge - 2, 29, 29 + u, SPRUCE_SLAB);
+            d.set(edge - 2, 34, 29 + u, DARK_OAK_PLANKS);
         }
-        // Tampo da mesa livre e arrumado.
-        for (int z = 22; z <= 36; z++) {
-            for (int x = -2; x <= 2; x++) {
-                if (!d.is(x, y + 3, z, DARK_OAK_SLAB)) {
-                    d.clear(x, y + 3, z, x, y + 5, z);
-                }
-                if (d.is(x, y + 2, z, STRIPPED_MANGROVE_LOG)) {
-                    d.set(x, y + 3, z, DARK_OAK_SLAB);
-                }
-                d.clear(x, y + 4, z, x, y + 5, z);
-            }
+        // Forro e vigas do salão. Luminárias ficam entre as vigas.
+        d.box(-13, 37, 20, 14, 37, 38, BIRCH_PLANKS);
+        for (int x : new int[]{-13, -4, 4, 13}) {
+            d.box(x, 36, 20, x, 36, 38, STRIPPED_DARK_OAK_LOG);
         }
-        d.clear(3, y, 26, 7, y + 7, 32);
-        // Cadeira alta sobre um estrado, para enxergar por cima da mesa.
-        d.box(3, y, 27, 5, y, 31, STRIPPED_MANGROVE_LOG);
-        d.set(6, y, 29, Decorator.facing(SPRUCE_STAIRS, WEST));
-        d.put(4, y + 1, 29, SOFA, WEST);
-        for (int side : new int[] {-1, 1}) {
-            d.put(4, y + 1, 29 + 2 * side, TANSU, WEST);
-            d.put(4, y + 2, 29 + 2 * side, side < 0 ? RADIO : TEA, WEST);
-            Direction center = side < 0 ? SOUTH : NORTH;
-            for (int h = 0; h < 5; h++) {
-                Supplier<? extends Block> shelf = h == 0 ? TANSU : SCROLL_SHELF;
-                d.fill(-5, y + h, 29 + 9 * side, -3, y + h, 29 + 9 * side, shelf, center);
-            }
-            // Sala de conversa em frente à mesa.
-            d.clear(-10, y, 29 + 7 * side, -6, y, 29 + 7 * side);
-            d.fill(-10, y, 29 + 6 * side, -7, y, 29 + 6 * side, SOFA, center);
-            d.fill(-9, y, 29 + 4 * side, -8, y, 29 + 4 * side, TABLE, SOUTH);
-            d.put(-9, y + 1, 29 + 4 * side, side < 0 ? TEA : STUDY, WEST);
-            d.put(-12, y, 29 + 6 * side, TANSU, EAST);
-            d.put(-12, y + 1, 29 + 6 * side, side < 0 ? ANDON : BONSAI, EAST);
-            d.hang(-8, y + 5, 29 + 5 * side, CHOCHIN_RED);
-            d.hang(3, y + 7, 29 + 7 * side, CHOCHIN);
+        for (int z : new int[]{21, 26, 32, 37}) {
+            d.box(-13, 36, z, 14, 36, z, SPRUCE_PLANKS);
+            for (int x : new int[]{-8, 1, 10}) d.put(x, 35, z, KUMIKO);
         }
-        d.hang(-6, y + 7, 29, CHANDELIER);
-        d.hang(9, y + 7, 29, CHOCHIN);
-        // Recanto sul.
-        d.fill(-2, y, 45, 2, y, 45, SOFA, NORTH);
-        d.fill(-1, y, 43, 1, y, 43, TABLE, SOUTH);
-        d.put(0, y + 1, 43, TEA);
-        for (int x : new int[] {-10, 0, 10}) {
-            d.hang(x, y + 5, 42, CHOCHIN);
-            d.hang(x, y + 5, 14, CHOCHIN);
+        for (int z = 20; z <= 46; z++) {
+            if (z > 38 && !d.solid(-4, 28, z)) break;
+            partition(-4, z, z == 22 || z % 5 == 0);
+        }
+        for (int x = -3; x <= 14; x++) partition(x, 20, x % 4 == 0);
+        for (int z : new int[]{27, 30}) {
+            d.box(-4, 29, z, -4, 36, z, STRIPPED_DARK_OAK_LOG);
+            d.hang(-5, 31, z, CHOCHIN);
+        }
+        d.box(-4, 31, 28, -4, 31, 29, DARK_OAK_PLANKS);
+        for (int z = 28; z <= 29; z++) {
+            var door = Decorator.facing(DARK_OAK_DOOR, EAST).setValue(BlockStateProperties.DOOR_HINGE,
+                    z == 28 ? DoorHingeSide.LEFT
+                            : DoorHingeSide.RIGHT);
+            d.set(-4, 29, z, door);
+            d.set(-4, 30, z, door.setValue(BlockStateProperties.DOUBLE_BLOCK_HALF,
+                    DoubleBlockHalf.UPPER));
+        }
+        // M11. Balcão lateral, espera e eixo livre de duas folhas até o gabinete.
+        d.fill(-12, 29, 23, -12, 29, 26, DESK, EAST);
+        d.put(-13, 29, 25, CHAIR, EAST);
+        d.put(-12, 30, 23, ANDON);
+        d.put(-12, 30, 24, FILES, EAST);
+        d.put(-12, 30, 25, STAMP, WEST);
+        d.put(-12, 30, 26, RADIO, EAST);
+        d.fill(-11, 29, 34, -7, 29, 34, SOFA, NORTH);
+        d.fill(-10, 29, 32, -8, 29, 32, TABLE, NORTH);
+        d.put(-9, 30, 32, TEA);
+        for (int z : new int[]{23, 33}) {
+            d.put(-6, 29, z, TANSU, WEST);
+            d.put(-6, 30, z, BONSAI);
+            d.hang(-9, 33, z, CHOCHIN_RED);
+            d.wall(-5, 32, z, SCROLL_MOUNTAIN, WEST);
+        }
+        // M10. Mesa de cinco módulos, com as duas curvas recuadas para a cadeira.
+        d.put(10, 29, 27, LEFT_DESK, WEST);
+        d.put(10, 29, 28, CEDAR_DESK, WEST);
+        d.put(10, 29, 29, SEAL_DESK, WEST);
+        d.put(10, 29, 30, CEDAR_DESK, WEST);
+        d.put(10, 29, 31, RIGHT_DESK, WEST);
+        d.put(12, 29, 29, IVORY_CHAIR, WEST);
+        // Compensa a contraluz do vidro. Não ocupa o tampo nem o encosto.
+        d.set(11, 30, 29, LIGHT);
+        d.set(9, 29, 29, LIGHT.defaultBlockState().setValue(net.minecraft.world.level.block.LightBlock.LEVEL, 13));
+        d.put(10, 30, 28, FOLDERS, WEST);
+        d.put(10, 30, 29, STAMP, EAST);
+        d.put(10, 30, 30, BINDERS, WEST);
+        for (int side : new int[]{-1, 1}) {
+            d.put(9, 29, 29 + side * 3, FILES, WEST);
+            d.put(10, 29, 29 + side * 3, FILES, SOUTH);
+            d.put(12, 29, 29 + side * 5, TANSU, WEST);
+            d.put(12, 30, 29 + side * 5, side < 0 ? RADIO : TEA, WEST);
+            int z = 29 + side * 7;
+            d.fill(0, 29, z, 4, 29, z, SOFA, side < 0 ? SOUTH : NORTH);
+            d.fill(1, 29, z - side * 2, 3, 29, z - side * 2, TABLE, SOUTH);
+            d.put(2, 30, z - side * 2, side < 0 ? TEA : STUDY, SOUTH);
+            d.hang(2, 33, z - side, CHOCHIN);
+            d.fill(7, 29, z, 10, 29, z, TANSU, side < 0 ? SOUTH : NORTH);
+            d.fill(7, 30, z, 10, 30, z, SCROLL_SHELF, side < 0 ? SOUTH : NORTH);
+            d.put(10, 31, z, BONSAI);
+            d.put(7, 31, z, ANDON);
+        }
+        d.hang(6, 34, 29, CHANDELIER);
+        for (int z : new int[]{23, 34}) {
+            d.wall(-3, 31, z, SCROLL_MOUNTAIN, EAST);
+            d.put(-3, 29, z, TANSU, EAST);
+            d.put(-3, 30, z, ANDON);
+        }
+        d.fill(-11, 29, 37, -7, 29, 37, TANSU, NORTH);
+        d.fill(-11, 30, 37, -7, 31, 37, SCROLL_SHELF, NORTH);
+        d.put(-11, 32, 37, ANDON);
+        d.put(-7, 32, 37, ANDON);
+        d.fill(-2, 29, 45, 2, 29, 45, SOFA, NORTH);
+        d.fill(-1, 29, 43, 1, 29, 43, TABLE, SOUTH);
+        d.put(0, 30, 43, TEA);
+        d.hang(0, 33, 42, CHOCHIN);
+    }
+
+    private void partition(int x, int z, boolean pillar) {
+        for (int h = 1; h <= 8; h++) {
+            Block b = switch (h) {
+                case 1, 2 -> RED_TERRACOTTA;
+                case 3, 7, 8 -> DARK_OAK_PLANKS;
+                default -> SMOOTH_SANDSTONE;
+            };
+            d.set(x, 28 + h, z, pillar ? STRIPPED_SPRUCE_LOG : b);
         }
     }
 

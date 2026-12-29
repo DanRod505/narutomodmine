@@ -98,6 +98,8 @@ final class RoomSigns {
 
     // Os apoios destas placas são construídos pela reforma, depois da decoração.
     private static final Spot[] ROUTES = {
+        new Spot("M11", 460, 127, 438, Direction.WEST, Blocks.STRIPPED_SPRUCE_LOG),
+        new Spot("M10", 460, 127, 443, Direction.WEST, Blocks.STRIPPED_DARK_OAK_LOG),
         new Spot("via1", 459, 99, 435, Direction.SOUTH, Blocks.STRIPPED_DARK_OAK_LOG),
         new Spot("via2", 459, 112, 435, Direction.SOUTH, Blocks.STRIPPED_DARK_OAK_LOG),
         new Spot("via3", 460, 127, 432, Direction.WEST, Blocks.OCHRE_FROGLIGHT),

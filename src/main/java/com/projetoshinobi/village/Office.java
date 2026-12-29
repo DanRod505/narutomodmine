@@ -1,6 +1,5 @@
 package com.projetoshinobi.village;
 
-import net.minecraft.core.Direction;
 import static net.minecraft.world.level.block.Blocks.*;
 
 /** No piso superior, o gabinete olha para oeste. A escada antiga continua no lado norte. */
@@ -53,6 +52,6 @@ final class Office {
             b.put(-4,32,z,LIGHT);
             b.put(3,34,z,LIGHT);
         }
-        b.plaque(-3,31,27,Direction.WEST,5,2,3);
+        // A base antiga continua no rascunho para migrar saves. O selo agora faz parte da mesa.
     }
 }

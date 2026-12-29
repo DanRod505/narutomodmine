@@ -195,6 +195,8 @@
   "placa.projetoshinobi.sala.m09.1": "descanso",
   "placa.projetoshinobi.sala.m10.0": "Gabinete",
   "placa.projetoshinobi.sala.m10.1": "do líder",
+  "placa.projetoshinobi.sala.m11.0": "Antessala",
+  "placa.projetoshinobi.sala.m11.1": "e secretaria",
   "placa.projetoshinobi.sala.a01.0": "Recepção",
   "placa.projetoshinobi.sala.a01.1": "de missões",
   "placa.projetoshinobi.sala.a02.0": "Sala de aula",
@@ -264,5 +266,15 @@
   "block.projetoshinobi.boneco_de_treino": "Boneco de treino",
   "block.projetoshinobi.cavalete": "Cavalete de pintura",
   "comando.projetoshinobi.interiores.previa": "%s blocos podem receber a decoração nova da mansão e da Academia. %s foram mudados por alguém e ficam como estão. Para decorar: /vila interiores confirmar",
-  "comando.projetoshinobi.interiores.fim": "Decoração pronta: %s blocos novos. %s ficaram como estavam."
+  "comando.projetoshinobi.interiores.fim": "Decoração pronta: %s blocos novos. %s ficaram como estavam.",
+  "block.projetoshinobi.mesa_selo": "Mesa com insígnia",
+  "block.projetoshinobi.mesa_cedro": "Mesa de cedro",
+  "block.projetoshinobi.mesa_curva_e": "Mesa curva esquerda",
+  "block.projetoshinobi.mesa_curva_d": "Mesa curva direita",
+  "block.projetoshinobi.cadeira_marfim": "Cadeira de marfim",
+  "block.projetoshinobi.processos": "Pilha de processos",
+  "block.projetoshinobi.carimbo": "Carimbo e documento",
+  "block.projetoshinobi.pastas": "Pastas de relatórios",
+  "block.projetoshinobi.classificadores": "Classificadores",
+  "block.projetoshinobi.vidro_panoramico": "Vidro panorâmico"
 }

@@ -19,6 +19,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.Container;
 import net.minecraft.world.entity.decoration.HangingEntity;
+import net.minecraft.world.entity.decoration.ItemFrame;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
@@ -31,7 +32,7 @@ import net.minecraft.world.phys.AABB;
  */
 final class Interiors {
     /** O que cada versão já publicada pôs no mundo. Ao publicar outra mobília, guarde a lista dela aqui também. */
-    private static final String[] RELEASED = {"0.1.15", "0.1.16", "0.1.18"};
+    private static final String[] RELEASED = {"0.1.15", "0.1.16", "0.1.18", "0.1.19"};
 
     private Interiors() {}
 
@@ -51,7 +52,12 @@ final class Interiors {
         BlockState air = Blocks.AIR.defaultBlockState();
         Set<BlockPos> hanging = new HashSet<>();
         for (HangingEntity entity : level.getEntitiesOfClass(HangingEntity.class, new AABB(NorthAxis.BASE).inflate(170, 60, 80))) {
-            hanging.add(entity.getPos());
+            if (entity instanceof ItemFrame frame && Plaques.oldDeskTile(level, frame)) {
+                if (install) frame.discard();
+            } else {
+                hanging.add(entity.getPos());
+                hanging.add(entity.getPos().relative(entity.getDirection().getOpposite()));
+            }
         }
         Map<BlockPos, Set<Block>> released = released();
         Set<BlockPos> all = new HashSet<>(draft.blocks().keySet());
@@ -66,6 +72,8 @@ final class Interiors {
             if (state.equals(old) && earlier.isEmpty() || (current = level.getBlockState(pos)).equals(state)) {
                 continue;
             }
+            // Abrir as portas do gabinete não é uma alteração a ser desfeita.
+            if (state.is(Blocks.DARK_OAK_DOOR) && current.is(Blocks.DARK_OAK_DOOR)) continue;
             boolean filled = level.getBlockEntity(pos) instanceof Container box && !box.isEmpty();
             if (!current.equals(old) && !earlier.contains(current.getBlock()) || filled || hanging.contains(pos)) {
                 kept++;

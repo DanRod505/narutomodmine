@@ -269,6 +269,12 @@ def textures():
     for y in range(2, 15, 2):
         d.line((2, y, 13 - y % 3, y), mix(PAPEL, TINTA, .55))
     t["escrito"] = im
+    t["cedro"] = wood((159, 77, 52), (196, 106, 72), 310)
+    t["marfim"] = canvas((214, 231, 248), 0.028, 311)[0]
+    # Vidro contínuo com reflexos esparsos, sem grade em cada bloco.
+    glass = Image.new("RGBA", (16, 16))
+    ImageDraw.Draw(glass).line((1, 5, 4, 2), fill=(213, 232, 246, 55))
+    t["vidro_panoramico"] = glass
     return t
 
 
@@ -356,6 +362,60 @@ def screen(side, angle):
         box(x, 0, 7.2, x + .8, 16, 8.8, "latao", rot=rot) for x in (-.6, 15.8)]
 
 
+def gabinete(m):
+    # Frente em três módulos retos. As pontas recuam em quatro segmentos.
+    for name, side in (("mesa_selo", 0), ("mesa_cedro", 0), ("mesa_curva_e", -1), ("mesa_curva_d", 1)):
+        pieces = []
+        for i, offset in enumerate([1, 2, 4, 8] if side else [0]):
+            x = (3 - i if side > 0 else i) * 4 if side else 0
+            end = x + (4 if side else 16)
+            pieces.extend([box(x, 0, offset + 2, end, 1, 15, "laca"),
+                           box(x, 1, offset + 1, end, 14, 15, "cedro"),
+                           box(x, 14, offset, end, 14.5, 16, "latao"),
+                           box(x, 14.5, offset, end, 16, 16, "laca")])
+        if name == "mesa_selo":
+            # A metade inferior do atlas da mansão é o letreiro panorâmico.
+            plate = box(-6, 2, 0, 22, 13, 1, "latao", glow=7, north="insignia")
+            plate["faces"]["north"]["uv"] = [0, 8, 16, 16]
+            pieces.append(plate)
+        m[name] = pieces
+
+    m["cadeira_marfim"] = {
+        "lower": legs(1, 1, 15, 15, 6) + [
+            box(0, 6, 0, 16, 8, 16, "cedro"), box(1, 8, 0, 15, 10, 13, "marfim"),
+            box(1, 8, 13, 15, 16, 16, "marfim")] + [
+            box(x, 8, 2, x+2, 13, 13, "marfim") for x in (0, 14)],
+        "upper": [box(-1, 0, 12, 17, 9, 16, "marfim"), box(0, 9, 12, 16, 11, 16, "marfim"),
+                  box(2, 11, 12, 14, 12, 16, "marfim")]}
+    # Alternar capa, folhas e cordão deixa visível a espessura das pastas.
+    glass = box(0, 0, 0, 16, 16, 16, "vidro_panoramico")
+    for side, face in glass["faces"].items():
+        face["cullface"] = side
+    m["vidro_panoramico"] = [glass]
+    m["pastas"] = [box(1, 0, 3, 15, 1, 13, "laca"), box(1, 1, 3, 15, 2.5, 13, "papel"),
+                   box(2, 2.5, 2, 15, 3, 12, "tecido_indigo"), box(2, 3, 2, 15, 4, 12, "papel"),
+                   box(2, 4, 2, 15, 4.5, 12, "cedro")]
+    m["classificadores"] = []
+    for i, tex in enumerate(["laca", "tecido_indigo", "cedro", "laca"]):
+        x = 1 + i * 3.5
+        h = 7 + i % 2
+        m["classificadores"].extend([box(x, 0, 5, x+3, h, 13, tex),
+                                     box(x+.5, 3, 4.75, x+2.5, 6, 5, "papel"),
+                                     box(x+1, 1, 4.75, x+2, 2, 5, "latao")])
+    folders = []
+    for i, tex in enumerate(["tecido_indigo", "cedro", "laca", "tecido_vermelho", "tecido_indigo"]):
+        x, y, z = 1 + i % 2, i * 2, 2 + (i * 2) % 3
+        folders.extend([box(x, y, z, x+13, y+.5, z+10, tex),
+                        box(x+.5, y+.5, z+.5, x+12.5, y+2, z+9.5, "papel")])
+    m["processos"] = folders + [box(2, 10, 4, 15, 10.5, 14, "tecido_indigo"),
+                                box(7, 0, 1.75, 8, 10.75, 14.25, "marfim")]
+    m["carimbo"] = [box(1, 0, 3, 9, .5, 14, "papel", up="escrito"),
+                    box(3, .5, 4, 6, .75, 7, "tecido_vermelho"),
+                    box(10, 0, 3, 15, 1, 8, "laca"), box(11, 1, 4, 14, 1.5, 7, "tecido_vermelho"),
+                    box(10, 0, 10, 14, 1, 14, "latao"), box(11, 1, 11, 13, 4, 13, "cedro"),
+                    box(10.5, 4, 10.5, 13.5, 5, 13.5, "laca")]
+
+
 def models():
     m = {}
     for color, tex in (("chochin", "papel"), ("chochin_vermelho", "papel_vermelho")):
@@ -432,20 +492,22 @@ def models():
         "lower": [box(2, 0, 6, 3.5, 16, 7.5, "laca"), box(12.5, 0, 6, 14, 16, 7.5, "laca"), box(7, 0, 11, 9, 16, 12.5, "laca"),
                   box(1, 10, 4, 15, 11.5, 8, "latao"), box(1, 11.5, 5, 15, 16, 6, "papel_tela", north="pintura_baixo")],
         "upper": [box(1, 0, 5, 15, 9, 6, "papel_tela", north="pintura_alto"), box(7, 0, 7, 9, 12, 8.5, "laca")]}
+    gabinete(m)
     return m
 
 
 ALIAS = {"noren_indigo_e": "noren_indigo", "noren_indigo_d": "noren_indigo", "noren_vermelho_e": "noren_vermelho",
          "noren_vermelho_d": "noren_vermelho", "papel_tela": "papel", "pintura_alto": "pintura", "pintura_baixo": "pintura"}
 UV = {"_e": [8, 0, 16, 16], "_d": [0, 0, 8, 16], "pintura_alto": [0, 0, 16, 11], "pintura_baixo": [0, 11, 16, 16]}
-TALL = {"biombo", "kakemono_montanha", "kakemono_engrenagem", "boneco_de_treino", "cavalete"}
+TALL = {"cadeira_marfim", "biombo", "kakemono_montanha", "kakemono_engrenagem", "boneco_de_treino", "cavalete"}
 HANG = {"chochin", "chochin_vermelho"}
 # Sem frente: o mesmo desenho dos quatro lados.
-ROUND = {"painel_kumiko", "lustre_engrenagem"}
+ROUND = {"vidro_panoramico", "painel_kumiko", "lustre_engrenagem"}
 
 
 # Peças que ficam em pé (StandingBlock, TallStandingBlock e ChochinBlock), e quanto descem em cada apoio (Support.java).
-STANDING = {"chochin", "chochin_vermelho", "andon_valvula", "radio_valvulas", "terminal", "bonsai", "jogo_de_cha",
+STANDING = {"pastas", "classificadores", "mesa_selo", "mesa_cedro", "mesa_curva_e", "mesa_curva_d", "cadeira_marfim", "processos", "carimbo",
+            "chochin", "chochin_vermelho", "andon_valvula", "radio_valvulas", "terminal", "bonsai", "jogo_de_cha",
             "material_escolar", "zabuton_vermelho", "zabuton_indigo", "escrivaninha", "cadeira", "poltrona",
             "estante_pergaminhos", "tansu", "armario_remedios", "biombo", "boneco_de_treino", "cavalete"}
 DROPS = {"cheio": 0, "mesa": -7, "laje": -8}
@@ -593,6 +655,16 @@ B, C, G, P, R, S, W = ("minecraft:gold_nugget", "minecraft:copper_ingot", "minec
                        "minecraft:redstone", "minecraft:stick", "#minecraft:planks")
 RED, BLUE = "minecraft:red_wool", "minecraft:blue_wool"
 BLOCKS = {
+    "pastas": ("Pastas de relatórios", "Report Folders", ("PKP",), dict(P=P, K="minecraft:book"), 1),
+    "classificadores": ("Classificadores", "Office Binders", ("KKK", "WWW"), dict(K="minecraft:book", W=W), 1),
+    "vidro_panoramico": ("Vidro panorâmico", "Panoramic Glass", ("GGG", "GGG"), dict(G="minecraft:glass"), 6),
+    "mesa_selo": ("Mesa com insígnia", "Insignia Desk", (" B ", "WDW"), dict(B=B, W=W, D=MOD+"mesa_cedro"), 1),
+    "mesa_cedro": ("Mesa de cedro", "Cedar Desk", ("WWW", "WRW"), dict(W=W, R=RED), 2),
+    "mesa_curva_e": ("Mesa curva esquerda", "Left Desk Curve", ("DW",), dict(W=W, D=MOD+"mesa_cedro"), 1),
+    "mesa_curva_d": ("Mesa curva direita", "Right Desk Curve", ("WD",), dict(W=W, D=MOD+"mesa_cedro"), 1),
+    "cadeira_marfim": ("Cadeira de marfim", "Ivory Office Chair", ("L", "D"), dict(L="minecraft:white_wool", D=MOD+"cadeira"), 1),
+    "processos": ("Pilha de processos", "Stack of Files", ("PSP", "PPP"), dict(P=P, S="minecraft:string"), 1),
+    "carimbo": ("Carimbo e documento", "Stamp and Document", ("BR", "PP"), dict(B=B, R=RED, P=P), 1),
     "chochin": ("Lanterna chochin", "Chochin Lantern", ("BPB", "PGP", "BPB"), dict(B=B, P=P, G=G), 2),
     "chochin_vermelho": ("Lanterna chochin vermelha", "Red Chochin Lantern", ("LD",), dict(L=MOD + "chochin", D="minecraft:red_dye"), 1),
     "andon_valvula": ("Andon de válvula", "Valve Andon Lamp", ("WPW", "PGP", "WCW"), dict(W=W, P=P, G=G, C=C), 2),

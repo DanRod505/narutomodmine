@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "W": "#minecraft:planks",
+    "D": "projetoshinobi:mesa_cedro"
+  },
+  "pattern": [
+    "DW"
+  ],
+  "result": {
+    "id": "projetoshinobi:mesa_curva_e",
+    "count": 1
+  }
+}

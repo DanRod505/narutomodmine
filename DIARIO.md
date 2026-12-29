@@ -17,6 +17,13 @@ Situação: em andamento | encerrado
 
 ---
 
+## 2026-12-29, ChatGPT: gabinete e antessala da mansão
+Situação: encerrado
+- Feito: 0.1.19, etapa 8. Gabinete M10 com mesa de cinco módulos, insígnia da mansão, cadeira clara, processos e janela panorâmica. Antessala M11 com atendimento, espera e portas duplas. A escada da etapa 7 continua acessível. Dez blocos novos com receitas. Consulte [as coordenadas](docs/mundo/salas.md) antes de editar.
+- Conferido: verificar_entregas.py, build, GameTest e cliente em português na seed 260190. Em mundo novo e cópia da 0.1.18 o jogador em sobrevivência parou na porta fechada e chegou à área de atendimento com as folhas abertas. A atualização retirou as dez molduras originais e mudou 2.026 blocos. Na repetição mudou zero. As leituras dos 5.164 blocos na faixa do gabinete coincidiram entre o novo e o atualizado.
+- Falta: a cadeira é decorativa. Os ambientes M01 a M09 continuam para outras tarefas. Para atualizar a construção antiga, consulte /vila interiores e use /vila interiores confirmar.
+- Não testado: multiplayer, shaders e todas as variações de personalização do painel em saves antigos.
+
 ## 2026-12-29, ChatGPT: acessos da mansão
 Situação: encerrado
 - Feito: versão 0.1.18, etapa 7. Três caixas de escada com retorno em U, portais, sete placas de direção, saídas cobertas e quatro galerias. O quadro da M08 e as carteiras mudaram para ficarem de frente um para o outro, a mesa de M06 recuou e a escada de M05 tem divisória. A chegada de M10 fica a oeste. As rotas e os limites estão em [salas.md](docs/mundo/salas.md).

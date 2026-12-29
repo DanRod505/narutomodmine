@@ -29,7 +29,7 @@ Desde a etapa 7, [MansionAccess.java](../../src/main/java/com/projetoshinobi/vil
 | Oeste | 423 | 429 | 98 → 111 → 121 | Biblioteca, sala de aula e terraço |
 | Leste | 493 | 429 | 98 → 111 → 121 | Enfermaria, descanso e terraço |
 
-- Mantenha livres os patamares e o acesso pelo oeste. No gabinete, o jogador chega a oeste da mesa. Reserve a passagem sob o portal até a frente da mesa na próxima reforma.
+- Mantenha livres os patamares e o acesso pelo oeste. No gabinete, o jogador chega a oeste da mesa. Reserve a passagem sob o portal até a frente da mesa, incluindo a área de giro das portas.
 - As galerias entre as torres ficam em X 438–444 e 484–490, com passagem em Z 431–435 nos pisos Y 97 e 110. As sete placas de escada são direcionais, além dos códigos de sala.
 - Em um mundo existente, consulte `/vila interiores` antes de usar `/vila interiores confirmar`. A prévia conta os blocos de interiores, sem as placas adicionais. O comando inclui a decoração de versões anteriores nos dois edifícios. Ele não altera a etapa registrada no save. Em áreas personalizadas, faça uma cópia antes e inspecione os lances depois. A comparação é por bloco e não garante uma escada completa se algum trecho já foi editado.
 
@@ -46,7 +46,14 @@ Desde a etapa 7, [MansionAccess.java](../../src/main/java/com/projetoshinobi/vil
 | M07 | Conselho | 110 | 454, 112, 438 / 474, 112, 440 | Mesa central e assessoria. X 445–483, Z 439–462. |
 | M08 | Sala de aula | 110 | 445, 112, 430 / 439, 112, 435 | Torre oeste, quadro e bancos. X 420–438, Z 420–442. |
 | M09 | Descanso | 110 | 483, 112, 430 / 489, 112, 435 | Torre leste, mesa e sofás. X 491–507, Z 420–442. |
-| M10 | Gabinete | 125 | 472, 127, 429 / 476, 127, 432 | Torre central, mesa e cadeira. X 450–478, Z 436–454. Preservar os mapas da mesa. |
+| M10 | Gabinete | 125 | 459, 127, 443 / 472, 127, 429 / 476, 127, 432 | X 461–481, Z 437–454. Mesa em X 474, Z 443–447. Cadeira em X 476, Z 445. |
+| M11 | Antessala e secretaria | 125 | 459, 127, 438 | X 450–459, Z 436–454. Balcão a oeste, espera ao sul e acesso pela porta dupla em X 460, Z 444–445. |
+
+### M10 e M11 na versão 0.1.19
+
+A escada da etapa 7 desemboca na antessala. Mantenha livre o caminho em X 456 e a entrada da sala em Z 444–445. A mesa está voltada para oeste, com o selo no centro, duas partes retas e duas pontas curvas. A cadeira é decorativa. A insígnia vem da metade inferior do atlas original de placas, empacotado por `packDesk` durante o build.
+
+Em saves antigos, faça uma cópia antes de usar `/vila interiores confirmar`. A atualização retira as molduras do painel antigo quando posição, orientação e cores dos mapas bloqueados conferem com o original. Mapas diferentes e molduras personalizadas podem deixar resíduos da mesa antiga. Não remova a base de referência em `Office.build` sem atualizar a comparação dos saves. Para reconstruir os modelos e receitas, use `python tools/gerar_decoracao.py` com Pillow instalado.
 
 ## Academia
 

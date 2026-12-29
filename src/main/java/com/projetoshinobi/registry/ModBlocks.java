@@ -59,6 +59,17 @@ public final class ModBlocks {
     public static final DeferredBlock<Block> TABLE = block("chabudai", p -> new TableBlock(p.noOcclusion()));
     public static final DeferredBlock<Block> CUSHION_RED = standing("zabuton_vermelho", 0, Block.box(1, 0, 1, 15, 3, 15));
     public static final DeferredBlock<Block> CUSHION_BLUE = standing("zabuton_indigo", 0, Block.box(1, 0, 1, 15, 3, 15));
+    public static final DeferredBlock<Block> PANORAMIC = block("vidro_panoramico",
+            p -> new net.minecraft.world.level.block.TransparentBlock(p.noOcclusion().sound(SoundType.GLASS)));
+    public static final DeferredBlock<Block> FOLDERS = standing("pastas", 0, Block.box(1, 0, 2, 15, 5, 13));
+    public static final DeferredBlock<Block> BINDERS = standing("classificadores", 0, Block.box(1, 0, 5, 15, 8, 13));
+    public static final DeferredBlock<Block> SEAL_DESK = standing("mesa_selo", 0, Shapes.block());
+    public static final DeferredBlock<Block> CEDAR_DESK = standing("mesa_cedro", 0, Shapes.block());
+    public static final DeferredBlock<Block> LEFT_DESK = standing("mesa_curva_e", 0, Shapes.block());
+    public static final DeferredBlock<Block> RIGHT_DESK = standing("mesa_curva_d", 0, Shapes.block());
+    public static final DeferredBlock<Block> IVORY_CHAIR = tall("cadeira_marfim", false, Block.box(1, 0, 1, 15, 16, 16));
+    public static final DeferredBlock<Block> FILES = standing("processos", 0, Block.box(1, 0, 2, 15, 11, 15));
+    public static final DeferredBlock<Block> STAMP = standing("carimbo", 0, Block.box(1, 0, 3, 15, 5, 14));
     public static final DeferredBlock<Block> DESK = standing("escrivaninha", 0, Shapes.block());
     public static final DeferredBlock<Block> CHAIR = standing("cadeira", 0,
             Shapes.or(Block.box(2, 0, 2, 14, 9, 14), Block.box(2, 9, 12, 14, 16, 14)));

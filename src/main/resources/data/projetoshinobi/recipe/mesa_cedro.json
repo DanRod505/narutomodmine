@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "W": "#minecraft:planks",
+    "R": "minecraft:red_wool"
+  },
+  "pattern": [
+    "WWW",
+    "WRW"
+  ],
+  "result": {
+    "id": "projetoshinobi:mesa_cedro",
+    "count": 2
+  }
+}

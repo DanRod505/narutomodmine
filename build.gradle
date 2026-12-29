@@ -43,7 +43,29 @@ tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8'
 }
 
+// A mesa compartilha o atlas dos mapas. Empacotar na grade de 256 usada por
+// Plaques evita reduzir o nível de mipmap do atlas inteiro do Minecraft.
+def deskAtlas = layout.buildDirectory.dir('generated/deskAtlas')
+def packDesk = tasks.register('packDesk') {
+    def source = file('src/main/resources/shinobi-placas.png')
+    inputs.file(source)
+    outputs.dir(deskAtlas)
+    doLast {
+        def image = javax.imageio.ImageIO.read(source)
+        def atlas = new java.awt.image.BufferedImage(256, 256, java.awt.image.BufferedImage.TYPE_INT_RGB)
+        for (int j = 0; j < 256; j++) {
+            for (int i = 0; i < 256; i++) {
+                atlas.setRGB(i, j, image.getRGB(((2*i+1)*image.width).intdiv(512), ((2*j+1)*image.height).intdiv(512)))
+            }
+        }
+        def dest = deskAtlas.get().file('assets/projetoshinobi/textures/block/insignia.png').asFile
+        dest.parentFile.mkdirs()
+        javax.imageio.ImageIO.write(atlas, 'png', dest)
+    }
+}
+
 processResources {
+    from(packDesk)
     def props = [
             minecraft_version: minecraft_version,
             neo_version      : neo_version,
