@@ -17,6 +17,13 @@ Situação: em andamento | encerrado
 
 ---
 
+## 2026-12-28, ChatGPT: primeira etapa da planta V2
+Situação: encerrado
+- Feito: prévia optativa 0.1.9 no mundo normal novo de seed 260190. Falésia com cinco relevos originais, mansão em escala real sem giro, Academia com salas e pátio, avenida e viaduto. Veja a ativação no README. Código de captura fora do mod de distribuição.
+- Conferido: verificar_entregas.py, build, GameTest padrão e dois mundos novos no cliente de desenvolvimento. Capturas e conferência de passagem em pontos do save. A versão padrão segue disponível.
+- Falta: bairros, muralha, moradores e restante da planta. A versão de estudo não substitui automaticamente vilas antigas.
+- Não testado: migração de um mundo antigo, servidor dedicado, multiplayer e instalação em outro computador.
+
 ## 2026-12-28, Claude: preparar o projeto para dois colaboradores
 Situação: encerrado
 - Feito: guia (`AGENTS.md`), este diário, pastas de `entregas/` e o conferidor `tools/verificar_entregas.py`. Nada muda

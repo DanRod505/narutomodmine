@@ -37,7 +37,16 @@ public final class VillageEvents {
                 data.markClanSymbol();
             }
         } else if (level.getGameTime() == 0) {
-            create(level, VillagePlacer.findSite(level, level.getRespawnData().pos()));
+            // A prévia é optativa, só em um mundo novo da seed planejada.
+            if (Boolean.getBoolean("projetoshinobi.plantaV2") && level.getSeed() == NorthAxis.SEED
+                    && level.getChunkSource().getGenerator() instanceof net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator) {
+                NorthAxis.build(level);
+                data.markNorthAxis();
+                level.setRespawnData(LevelData.RespawnData.of(level.dimension(), NorthAxis.SPAWN, 180, 0));
+                level.getGameRules().set(GameRules.RESPAWN_RADIUS, 0, level.getServer());
+            } else {
+                create(level, VillagePlacer.findSite(level, level.getRespawnData().pos()));
+            }
         }
     }
 
@@ -90,7 +99,7 @@ public final class VillageEvents {
                 .then(Commands.literal("confirmar").executes(context -> {
                     ServerLevel level = context.getSource().getServer().overworld();
                     VillageData data = VillageData.get(level);
-                    if (data.origin().isEmpty() || data.hasHeadquarters()) {
+                    if (data.origin().isEmpty() || data.hasHeadquarters() || data.isNorthAxis()) {
                         context.getSource().sendFailure(Component.translatable(data.origin().isEmpty()
                                 ? "comando.projetoshinobi.sem_vila" : "comando.projetoshinobi.sede_existe"));
                         return 0;

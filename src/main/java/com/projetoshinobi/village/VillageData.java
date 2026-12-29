@@ -23,7 +23,8 @@ public class VillageData extends SavedData {
             Codec.INT.optionalFieldOf("ninjas", 0).forGetter(d -> d.ninjas),
             Codec.BOOL.optionalFieldOf("simbolo_do_cla", false).forGetter(d -> d.clanSymbol),
             Codec.STRING.optionalFieldOf("sede", WAITING).forGetter(d -> d.headquarters),
-            Codec.BOOL.optionalFieldOf("mansao", false).forGetter(d -> d.mansion)
+            Codec.BOOL.optionalFieldOf("mansao", false).forGetter(d -> d.mansion),
+            Codec.BOOL.optionalFieldOf("eixo_norte", false).forGetter(d -> d.northAxis)
     ).apply(i, VillageData::new));
 
     public static final SavedDataType<VillageData> TYPE = new SavedDataType<>(
@@ -38,12 +39,14 @@ public class VillageData extends SavedData {
     private String headquarters;
     /** Se a mansão do lado de fora do portão leste já foi construída. */
     private boolean mansion;
+    private boolean northAxis;
 
     public VillageData() {
-        this(Optional.empty(), 0, false, WAITING, false);
+        this(Optional.empty(), 0, false, WAITING, false, false);
     }
 
-    private VillageData(Optional<BlockPos> origin, int ninjas, boolean clanSymbol, String headquarters, boolean mansion) {
+    private VillageData(Optional<BlockPos> origin, int ninjas, boolean clanSymbol, String headquarters, boolean mansion, boolean northAxis) {
+        this.northAxis = northAxis;
         this.mansion = mansion;
         this.headquarters = headquarters;
         this.origin = origin;
@@ -104,11 +107,26 @@ public class VillageData extends SavedData {
         setDirty();
     }
 
+    void markNorthAxis() {
+        northAxis = true;
+        origin = Optional.of(NorthAxis.BASE);
+        clanSymbol = true;
+        headquarters = REFUSED;
+        mansion = true;
+        setDirty();
+    }
+
+    boolean isNorthAxis() {
+        return northAxis;
+    }
+
     public Optional<BlockPos> spawn() {
+        if (northAxis) return Optional.of(NorthAxis.SPAWN);
         return origin.map(o -> o.offset(VillageLayout.SPAWN_X, 1, VillageLayout.SPAWN_Z));
     }
 
     public boolean contains(BlockPos pos) {
+        if (northAxis) return NorthAxis.contains(pos);
         if (origin.isEmpty() || pos.getY() <= origin.get().getY() - 12) {
             return false;
         }
@@ -118,6 +136,7 @@ public class VillageData extends SavedData {
     }
 
     public boolean inHotSprings(BlockPos pos) {
+        if (northAxis) return false;
         if (origin.isEmpty()) {
             return false;
         }

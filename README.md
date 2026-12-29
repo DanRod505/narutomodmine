@@ -9,6 +9,15 @@ de clã. Os moradores andam pelas ruas e conversam (botão direito).
 
 A primeira abertura do mundo demora mais, porque a vila é construída antes de o jogador entrar.
 
+## Prévia da planta V2
+
+O primeiro trecho da planta de 1.024 × 1.024 ocupa a encosta norte e a avenida. A geração é opcional para não trocar a vila completa por uma construção em andamento. No cliente de desenvolvimento, use `./gradlew runClient -PplantaV2` e crie um mundo **novo**, de tipo normal e seed `260190`. Fora do Gradle, o argumento da JVM é `-Dprojetoshinobi.plantaV2=true`. Não é necessário para reabrir um save que já tem o trecho.
+
+- A base local de `NorthAxis` está em X 464, Y 97, Z 416. O jogador nasce na avenida. O comando `/vila ir` volta a esse ponto.
+- A mansão usa o mesmo arquivo, com a entrada para sul e centro em X 464, Z 440. A Academia fica em X 349, Z 416. A avenida chega a Z 813.
+- O monumento tem cinco relevos originais. Os prédios já podem ser visitados, mas os moradores e sistemas da vila anterior ainda não foram transferidos para este traçado.
+- A primeira abertura inclui a geração de terreno e iluminação. O mundo fica identificado no save. Nenhuma atualização automática da sede antiga é aplicada à prévia.
+
 ## Trocar os nomes
 
 Todos os nomes próprios (vila, líder, clãs, lugares e personagens) ficam em um só arquivo, uma linha para cada:
