@@ -16,11 +16,12 @@ final class Plaques {
 
     // Duas insígnias na primeira linha e uma placa panorâmica na segunda.
     private static final int SIZE=256;
-    private static final byte[] ART=readAtlas();
+    private static final byte[] ART=readAtlas("/shinobi-placas.png");
+    private static final byte[] SHOPS=readAtlas("/shinobi-lojas.png");
 
-    private static byte[] readAtlas() {
+    private static byte[] readAtlas(String file) {
         byte[] colors=new byte[SIZE*SIZE];
-        try(var stream=Plaques.class.getResourceAsStream("/shinobi-placas.png")) {
+        try(var stream=Plaques.class.getResourceAsStream(file)) {
             var img=ImageIO.read(stream);
             for(int y=0;y<SIZE;y++) for(int x=0;x<SIZE;x++) {
                 int rgb=img.getRGB((2*x+1)*img.getWidth()/(2*SIZE),(2*y+1)*img.getHeight()/(2*SIZE));
@@ -48,7 +49,8 @@ final class Plaques {
             var stack=MapItem.create(level,p.getX(),p.getZ(),(byte)0,false,false);
             var map=MapItem.getSavedData(stack,level).locked();
             for(int j=0;j<128;j++) for(int i=0;i<128;i++)
-                map.colors[j*128+i]=pixel(style,(col*128+i)*(style==3?2:1)/w,(row*128+j)/h);
+                map.colors[j*128+i]=style>=4 ? SHOPS[((style-4)*64+(row*128+j)/(2*h))*SIZE+(col*128+i)*2/w]
+                        :pixel(style,(col*128+i)*(style==3?2:1)/w,(row*128+j)/h);
             level.setMapData(stack.get(DataComponents.MAP_ID),map);
             map.setDirty();
             var frame=new ItemFrame(level,p,normal);

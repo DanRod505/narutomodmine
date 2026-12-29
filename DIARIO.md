@@ -17,6 +17,13 @@ Situação: em andamento | encerrado
 
 ---
 
+## 2026-12-28, ChatGPT: primeiros quarteirões da planta V2
+Situação: encerrado
+- Feito: prévia optativa 0.1.12 para seed 260190. Streets usa coordenadas locais da planta, contorna os pátios e mantém o eixo central. Hospital, sete imóveis marcados na V2 e 58 prédios comuns. Ampliei o platô até Z 560 e atrasei o início da subida da avenida para encaixar as lojas. Atlas de quatro letreiros gerado em pixel art, independente da arte do Dalton.
+- Conferido: verificar_entregas.py, build, GameTest padrão, mundos novos no Minecraft e reabertura de uma cópia da etapa 03. Arquivos de teste, prints e mundo ficam fora do repositório.
+- Falta: concluir os bairros e as conexões externas, detalhar os interiores e integrar os moradores, missões e serviços. Os estabelecimentos são cenários. Sem publicação.
+- Não testado: multiplayer, servidor dedicado com jogadores e instalação em outro computador.
+
 ## 2026-12-28, ChatGPT: escarpa, placas e ampliação da Academia
 Situação: encerrado
 - Feito: prévia optativa 0.1.11 da planta V2. Esculpi os cinco rostos na escarpa, acrescentei construções cenográficas na rocha e substituí os traços das placas por um atlas próprio gerado em pixel art. A Academia ganhou pátio com balanço, muros parciais, dojo, almoxarifado, salas especializadas e atendimento na torre. A disposição adapta a seção Locais da Wiki Naruto e combina épocas. O arquivo de símbolos do Dalton foi preservado.
