@@ -40,6 +40,7 @@ final class NorthAxis {
         b.terrain();
         Monument.carve(b);
         ImportedMansion.placeFacingSouth(level, BASE.offset(0,0,24));
+        Office.build(b);
         b.avenue();
         Academy.build(b);
         VillagePlacer.finishLight(level, BASE, NORTH);
@@ -59,6 +60,10 @@ final class NorthAxis {
         for (int i=x; i<=endX; i++)
             for (int j=z; j<=endZ; j++)
                 for (int k=y; k<=endY; k++) put(i,k,j,b);
+    }
+
+    void plaque(int x,int y,int z,Direction face,int w,int h,int style) {
+        Plaques.place(world,BASE.offset(x,y,z),face,w,h,style);
     }
 
     void stair(int x,int y,int z,Block b,Direction facing) {

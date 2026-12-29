@@ -15,7 +15,7 @@ O primeiro trecho da planta de 1.024 × 1.024 ocupa a encosta norte e a avenida.
 
 - A base local de `NorthAxis` está em X 464, Y 97, Z 416. O jogador nasce na avenida. O comando `/vila ir` volta a esse ponto.
 - A mansão usa o mesmo arquivo, com a entrada para sul e centro em X 464, Z 440. A Academia fica em X 349, Z 416. A avenida chega a Z 813.
-- O monumento tem cinco relevos originais. Os prédios já podem ser visitados, mas os moradores e sistemas da vila anterior ainda não foram transferidos para este traçado.
+- Na prévia 0.1.10, o monumento tem cinco rostos em alturas diferentes. A Academia tem seis salas em degraus. O gabinete fica no piso superior da mansão. Os símbolos usam mapas em molduras. Para ver as mudanças da construção, gere um mundo novo. Os prédios já podem ser visitados, mas os moradores e sistemas da vila anterior ainda não foram transferidos para este traçado.
 - A primeira abertura inclui a geração de terreno e iluminação. O mundo fica identificado no save. Nenhuma atualização automática da sede antiga é aplicada à prévia.
 
 ## Trocar os nomes

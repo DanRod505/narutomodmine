@@ -17,6 +17,13 @@ Situação: em andamento | encerrado
 
 ---
 
+## 2026-12-28, ChatGPT: monumento, Academia e gabinete da planta V2
+Situação: encerrado
+- Feito: prévia 0.1.10. Cinco Hokages em níveis distintos, torre e seis salas em degraus, gabinete com mesa, janelas e emblemas. As partes fora das fotos são interpretações. Mapas em molduras guardam os letreiros. A geração continua opcional na seed 260190.
+- Conferido: verificar_entregas.py, build, GameTest padrão, dois mundos novos no cliente e reabertura de uma cópia da prévia 0.1.9. Conferidos os prints, as bancadas e pontos de passagem no save. A prévia antiga manteve as construções.
+- Falta: bairros, muralha, população e restante da planta. Para ver a nova construção use um mundo novo. Alteração local, sem publicação.
+- Não testado: servidor dedicado com jogadores, multiplayer e instalação em outro computador.
+
 ## 2026-12-28, ChatGPT: primeira etapa da planta V2
 Situação: encerrado
 - Feito: prévia optativa 0.1.9 no mundo normal novo de seed 260190. Falésia com cinco relevos originais, mansão em escala real sem giro, Academia com salas e pátio, avenida e viaduto. Veja a ativação no README. Código de captura fora do mod de distribuição.
