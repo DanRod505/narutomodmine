@@ -212,7 +212,12 @@ final class MansionInterior {
                 d.put(side * 6, 1, z, SOFA, side < 0 ? EAST : WEST);
             }
         }
-        d.put(0, 2, 31, RADIO, NORTH);
+        d.put(0, 2, 31, PHONE, SOUTH);
+        d.put(-3, 2, 31, TYPEWRITER, SOUTH);
+        d.put(3, 2, 31, FAN, SOUTH);
+        // Painel à frente das colunas do térreo. O mapa fica no bloco seguinte.
+        d.box(-3, 3, 25, 3, 7, 25, DARK_OAK_PLANKS);
+        for (int x : new int[]{-3, 3}) d.set(x, 6, 27, LIGHT);
         for (int x : new int[] {-6, 0, 6}) {
             d.wall(x, 6, 23, NEON_RED, NORTH);
         }
@@ -244,7 +249,10 @@ final class MansionInterior {
         desks(c - 3, c + 3, 1, 28, SOUTH);
         d.put(c - 2, 2, 28, TERMINAL, NORTH);
         d.put(c, 2, 28, STUDY, NORTH);
-        d.put(c + 2, 2, 28, TERMINAL, NORTH);
+        d.put(c + 2, 2, 28, TYPEWRITER, SOUTH);
+        d.put(c + 3, 1, 27, MISSIONS, SOUTH);
+        d.put(c + 3, 2, 27, MISSIONS, SOUTH);
+        d.put(c + 3, 3, 27, FAN, SOUTH);
         d.put(c - 3, 1, 27, TANSU, SOUTH);
         d.put(c - 3, 2, 27, ANDON);
         for (int x = c - 2; x <= c + 2; x += 2) {
@@ -352,7 +360,8 @@ final class MansionInterior {
             d.put(-1, y + 1, z, STUDY, WEST);
             d.put(1, y + 1, z, STUDY, EAST);
         }
-        d.put(0, y + 1, 31, TERMINAL, NORTH);
+        d.put(0, y + 1, 31, PRESSURE, SOUTH);
+        for (int x : new int[]{-4, 0, 4}) d.set(x, y + 4, 25, LIGHT);
         d.put(0, y + 1, 35, TEA);
         d.put(0, y + 1, 39, ANDON);
         d.put(0, y, 28, SOFA, SOUTH);
@@ -420,10 +429,11 @@ final class MansionInterior {
         d.fill(33, y, 18, 37, y, 18, TABLE, SOUTH);
         d.put(34, y + 1, 18, TEA);
         d.put(36, y + 1, 18, ANDON);
+        d.put(35, y + 1, 18, SHOGI, SOUTH);
         d.put(30, y, 18, TANSU, EAST);
         d.put(30, y + 1, 18, RADIO, EAST);
         d.put(40, y, 18, TANSU, WEST);
-        d.put(40, y + 1, 18, BONSAI);
+        d.put(40, y + 1, 18, VASE, WEST);
         for (int x = 33; x <= 37; x++) {
             d.put(x, y, 23, SCREEN, SOUTH);
         }
@@ -475,7 +485,9 @@ final class MansionInterior {
         d.put(-12, 30, 23, ANDON);
         d.put(-12, 30, 24, FILES, EAST);
         d.put(-12, 30, 25, STAMP, WEST);
-        d.put(-12, 30, 26, RADIO, EAST);
+        d.put(-12, 30, 26, TYPEWRITER, EAST);
+        d.put(-11, 29, 22, MISSIONS, EAST);
+        d.put(-11, 30, 22, FAN, EAST);
         d.fill(-11, 29, 34, -7, 29, 34, SOFA, NORTH);
         d.fill(-10, 29, 32, -8, 29, 32, TABLE, NORTH);
         d.put(-9, 30, 32, TEA);
@@ -502,18 +514,20 @@ final class MansionInterior {
             d.put(9, 29, 29 + side * 3, FILES, WEST);
             d.put(10, 29, 29 + side * 3, FILES, SOUTH);
             d.put(12, 29, 29 + side * 5, TANSU, WEST);
-            d.put(12, 30, 29 + side * 5, side < 0 ? RADIO : TEA, WEST);
+            d.put(12, 30, 29 + side * 5, side < 0 ? PHONE : TEA, WEST);
             int z = 29 + side * 7;
             d.fill(0, 29, z, 4, 29, z, SOFA, side < 0 ? SOUTH : NORTH);
             d.fill(1, 29, z - side * 2, 3, 29, z - side * 2, TABLE, SOUTH);
             d.put(2, 30, z - side * 2, side < 0 ? TEA : STUDY, SOUTH);
-            d.hang(2, 33, z - side, CHOCHIN);
+            d.hang(side < 0 ? 4 : 2, 33, z - side, CHOCHIN);
             d.fill(7, 29, z, 10, 29, z, TANSU, side < 0 ? SOUTH : NORTH);
             d.fill(7, 30, z, 10, 30, z, SCROLL_SHELF, side < 0 ? SOUTH : NORTH);
-            d.put(10, 31, z, BONSAI);
+            d.put(10, 31, z, side < 0 ? VASE : BONSAI);
             d.put(7, 31, z, ANDON);
         }
         d.hang(6, 34, 29, CHANDELIER);
+        for (int x : new int[]{0, 4, 8, 12}) d.set(x, 32, 22, LIGHT);
+        d.put(3, 30, 34, SHOGI, NORTH);
         for (int z : new int[]{23, 34}) {
             d.wall(-3, 31, z, SCROLL_MOUNTAIN, EAST);
             d.put(-3, 29, z, TANSU, EAST);
@@ -522,7 +536,7 @@ final class MansionInterior {
         d.fill(-11, 29, 37, -7, 29, 37, TANSU, NORTH);
         d.fill(-11, 30, 37, -7, 31, 37, SCROLL_SHELF, NORTH);
         d.put(-11, 32, 37, ANDON);
-        d.put(-7, 32, 37, ANDON);
+        d.put(-7, 32, 37, VASE, NORTH);
         d.fill(-2, 29, 45, 2, 29, 45, SOFA, NORTH);
         d.fill(-1, 29, 43, 1, 29, 43, TABLE, SOUTH);
         d.put(0, 30, 43, TEA);

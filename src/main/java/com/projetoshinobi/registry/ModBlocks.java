@@ -59,6 +59,13 @@ public final class ModBlocks {
     public static final DeferredBlock<Block> TABLE = block("chabudai", p -> new TableBlock(p.noOcclusion()));
     public static final DeferredBlock<Block> CUSHION_RED = standing("zabuton_vermelho", 0, Block.box(1, 0, 1, 15, 3, 15));
     public static final DeferredBlock<Block> CUSHION_BLUE = standing("zabuton_indigo", 0, Block.box(1, 0, 1, 15, 3, 15));
+    public static final DeferredBlock<Block> PHONE = standing("telefone", 0, Block.box(0,0,2,16,9,14));
+    public static final DeferredBlock<Block> TYPEWRITER = standing("datilografa", 0, Block.box(0,0,1,16,14,15));
+    public static final DeferredBlock<Block> FAN = standing("ventilador", 0, Block.box(1,0,3,15,16,14));
+    public static final DeferredBlock<Block> MISSIONS = standing("arquivo_missoes", 0, Block.box(0,0,0,16,16,16));
+    public static final DeferredBlock<Block> PRESSURE = standing("central_pressao", 6, Block.box(0,0,1,16,16,15));
+    public static final DeferredBlock<Block> VASE = standing("vaso_ameixeira", 0, Block.box(4,0,4,12,16,12));
+    public static final DeferredBlock<Block> SHOGI = standing("shogi", 0, Block.box(0,0,0,16,3,16));
     public static final DeferredBlock<Block> PANORAMIC = block("vidro_panoramico",
             p -> new net.minecraft.world.level.block.TransparentBlock(p.noOcclusion().sound(SoundType.GLASS)));
     public static final DeferredBlock<Block> FOLDERS = standing("pastas", 0, Block.box(1, 0, 2, 15, 5, 13));

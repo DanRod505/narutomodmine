@@ -55,6 +55,24 @@ A escada da etapa 7 desemboca na antessala. Mantenha livre o caminho em X 456 e 
 
 Em saves antigos, faça uma cópia antes de usar `/vila interiores confirmar`. A atualização retira as molduras do painel antigo quando posição, orientação e cores dos mapas bloqueados conferem com o original. Mapas diferentes e molduras personalizadas podem deixar resíduos da mesa antiga. Não remova a base de referência em `Office.build` sem atualizar a comparação dos saves. Para reconstruir os modelos e receitas, use `python tools/gerar_decoracao.py` com Pillow instalado.
 
+### Gravuras e móveis da etapa 9
+
+As pinturas são entidades do Minecraft. Os pontos a seguir são os centros nas paredes, em coordenadas absolutas. Deixe livres a superfície atrás e a frente dos quadros. Todas as obras estão voltadas para o sul.
+
+| Sala | Pintura | Centro X, Y, Z | Largura × altura |
+|---|---|---|---|
+| M01 | Planta da vila | 464, 102, 442 | 7 × 5 |
+| M07 | Carta das quinze regiões | 464, 115, 440 | 9 × 5 |
+| M10 | Lua sobre os cedros | 464, 130, 437 | 7 × 3 |
+| M10 | A ponte das caldeiras | 473, 130, 437 | 7 × 3 |
+
+A planta usa as vias de superfície de `vias.json` e os primeiros 30 pontos de `konoha.csv`. A carta usa os 15 pontos de `regioes.csv` da seed 260190, com escala independente em cada eixo. Os pontos vermelhos são as cinco vilas principais. As linhas, cores do relevo e vegetação são ilustrações. Não representam estradas já construídas nem distâncias de viagem.
+
+- M01 recebe o telefone de disco, a máquina de escrever e o ventilador. M03 recebe os fichários de missões, máquinas e ventiladores.
+- A central de pressão fica em M07. O shogi aparece em M09 e M10. O vaso de ameixeira aparece em M09, M10 e M11. O gabinete tem um telefone lateral. A secretaria recebe fichário, ventilador e máquina de escrever.
+- Todas as peças são decorativas. Os sete blocos ficam na aba de decoração e têm receitas. As pinturas são instaladas por `MansionArt`. Espere a mansão carregar perto do jogador antes de executar a atualização. Usar `/vila interiores confirmar` novamente repõe quadros removidos se as paredes estiverem livres e compatíveis.
+- Para regenerar as artes, texturas e modelos, execute `python tools/gerar_decoracao.py` com Pillow. O script importa `gravuras.py` e `moveis.py`. As texturas das pinturas usam 32 pixels por bloco.
+
 ## Academia
 
 No prédio retangular, a ala oeste ocupa X 325–344 e a leste X 354–373. Nos pisos de aula e exames, Z 386–410. No piso intermediário, a metade norte usa Z 386–396 e a sul Z 398–410. Preserve o corredor e a escada entre as alas. A torre fica ao sul do corredor, centrada em X 349, Z 423.

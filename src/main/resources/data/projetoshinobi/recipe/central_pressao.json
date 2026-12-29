@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": "minecraft:gold_nugget",
+    "C": "minecraft:copper_ingot",
+    "R": "minecraft:redstone",
+    "W": "#minecraft:planks"
+  },
+  "pattern": [
+    " B ",
+    "CRC",
+    "WWW"
+  ],
+  "result": {
+    "id": "projetoshinobi:central_pressao",
+    "count": 1
+  }
+}

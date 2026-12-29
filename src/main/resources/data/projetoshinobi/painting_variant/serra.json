@@ -1,0 +1,9 @@
+{
+  "asset_id": "projetoshinobi:serra",
+  "width": 7,
+  "height": 3,
+  "title": {
+    "translate": "painting.projetoshinobi.serra.title",
+    "color": "yellow"
+  }
+}

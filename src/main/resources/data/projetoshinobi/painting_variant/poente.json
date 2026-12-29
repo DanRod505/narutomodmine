@@ -1,0 +1,9 @@
+{
+  "asset_id": "projetoshinobi:poente",
+  "width": 7,
+  "height": 3,
+  "title": {
+    "translate": "painting.projetoshinobi.poente.title",
+    "color": "yellow"
+  }
+}

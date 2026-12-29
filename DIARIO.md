@@ -17,6 +17,13 @@ Situação: em andamento | encerrado
 
 ---
 
+## 2026-12-29, ChatGPT: móveis e gravuras da mansão
+Situação: encerrado
+- Feito: 0.1.20, etapa 9. Sete novos blocos com receitas e quatro pinturas originais na mansão. As duas cartas usam a planta V2 e as quinze regiões da seed 260190. As conexões da carta regional são ilustrativas. Consulte [as salas e os centros das pinturas](docs/mundo/salas.md#gravuras-e-móveis-da-etapa-9). O gerador de decoração agora importa moveis.py e gravuras.py.
+- Conferido: verificar_entregas.py, build, GameTest, cliente em português sem shaders, mundo novo e cópia da 0.1.19. O comando de interiores atualizou 72 blocos e instalou quatro quadros, depois retornou zero nos dois contadores. Os estados dos 34.963 blocos registrados na região da mansão coincidiram nas duas leituras. A galeria foi verificada fora do repositório.
+- Falta: as peças são decorativas. A revisão sala por sala e a Academia continuam para outras tarefas. Espere a mansão carregar antes de atualizar um mundo anterior para evitar duplicar quadros no início do login.
+- Não testado: servidores com vários jogadores, shaders e fabricação manual das sete receitas.
+
 ## 2026-12-29, ChatGPT: gabinete e antessala da mansão
 Situação: encerrado
 - Feito: 0.1.19, etapa 8. Gabinete M10 com mesa de cinco módulos, insígnia da mansão, cadeira clara, processos e janela panorâmica. Antessala M11 com atendimento, espera e portas duplas. A escada da etapa 7 continua acessível. Dez blocos novos com receitas. Consulte [as coordenadas](docs/mundo/salas.md) antes de editar.

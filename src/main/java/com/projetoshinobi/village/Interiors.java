@@ -32,11 +32,11 @@ import net.minecraft.world.phys.AABB;
  */
 final class Interiors {
     /** O que cada versão já publicada pôs no mundo. Ao publicar outra mobília, guarde a lista dela aqui também. */
-    private static final String[] RELEASED = {"0.1.15", "0.1.16", "0.1.18", "0.1.19"};
+    private static final String[] RELEASED = {"0.1.15", "0.1.16", "0.1.18", "0.1.19", "0.1.20"};
 
     private Interiors() {}
 
-    record Result(int changed, int kept) {}
+    record Result(int changed, int kept, int art) {}
 
     static void decorate(NorthAxis draft) {
         MansionInterior.decorate(draft);
@@ -85,7 +85,7 @@ final class Interiors {
             }
         }
         LogUtils.getLogger().info("Interiores: {} blocos novos, {} mantidos como estavam", changed, kept);
-        return new Result(changed, kept);
+        return new Result(changed, kept, MansionArt.apply(level, install));
     }
 
     private static Map<BlockPos, Set<Block>> released() {
@@ -115,13 +115,17 @@ final class Interiors {
             return 0;
         }
         NorthAxis.loadBuildings(level);
+        if (!MansionArt.loaded(level)) {
+            source.sendFailure(Component.translatable("comando.projetoshinobi.interiores.carregando"));
+            return 0;
+        }
         Result result = apply(level, install);
         if (install) {
             RoomSigns.routes(level, true);
             NorthAxis.finishBuildings(level);
         }
         String key = "comando.projetoshinobi.interiores." + (install ? "fim" : "previa");
-        source.sendSuccess(() -> Component.translatable(key, result.changed, result.kept), install);
-        return result.changed;
+        source.sendSuccess(() -> Component.translatable(key, result.changed, result.kept, result.art), install);
+        return result.changed + result.art;
     }
 }

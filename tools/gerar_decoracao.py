@@ -4,6 +4,8 @@ Rode a partir da raiz do projeto: python3 tools/gerar_decoracao.py
 Precisa do Pillow. O comportamento de cada bloco (forma, luz, se atravessa) está em registry/ModBlocks.java.
 Nos modelos, a frente olha para o norte (z = 0) e o fundo encosta em z = 16.
 """
+import gravuras
+import moveis
 import json
 import math
 import random
@@ -275,6 +277,7 @@ def textures():
     glass = Image.new("RGBA", (16, 16))
     ImageDraw.Draw(glass).line((1, 5, 4, 2), fill=(213, 232, 246, 55))
     t["vidro_panoramico"] = glass
+    moveis.textures(t)
     return t
 
 
@@ -493,6 +496,7 @@ def models():
                   box(1, 10, 4, 15, 11.5, 8, "latao"), box(1, 11.5, 5, 15, 16, 6, "papel_tela", north="pintura_baixo")],
         "upper": [box(1, 0, 5, 15, 9, 6, "papel_tela", north="pintura_alto"), box(7, 0, 7, 9, 12, 8.5, "laca")]}
     gabinete(m)
+    moveis.models(m, box)
     return m
 
 
@@ -506,7 +510,8 @@ ROUND = {"vidro_panoramico", "painel_kumiko", "lustre_engrenagem"}
 
 
 # Peças que ficam em pé (StandingBlock, TallStandingBlock e ChochinBlock), e quanto descem em cada apoio (Support.java).
-STANDING = {"pastas", "classificadores", "mesa_selo", "mesa_cedro", "mesa_curva_e", "mesa_curva_d", "cadeira_marfim", "processos", "carimbo",
+STANDING = {"telefone", "datilografa", "ventilador", "arquivo_missoes", "central_pressao", "vaso_ameixeira", "shogi",
+            "pastas", "classificadores", "mesa_selo", "mesa_cedro", "mesa_curva_e", "mesa_curva_d", "cadeira_marfim", "processos", "carimbo",
             "chochin", "chochin_vermelho", "andon_valvula", "radio_valvulas", "terminal", "bonsai", "jogo_de_cha",
             "material_escolar", "zabuton_vermelho", "zabuton_indigo", "escrivaninha", "cadeira", "poltrona",
             "estante_pergaminhos", "tansu", "armario_remedios", "biombo", "boneco_de_treino", "cavalete"}
@@ -655,6 +660,13 @@ B, C, G, P, R, S, W = ("minecraft:gold_nugget", "minecraft:copper_ingot", "minec
                        "minecraft:redstone", "minecraft:stick", "#minecraft:planks")
 RED, BLUE = "minecraft:red_wool", "minecraft:blue_wool"
 BLOCKS = {
+    "telefone": ("Telefone de disco", "Rotary Phone", ("III", "CRC"), dict(I="minecraft:iron_ingot", C=C, R=R), 1),
+    "datilografa": ("Máquina de escrever", "Typewriter", (" P ", "III", "WWW"), dict(P=P, I="minecraft:iron_ingot", W=W), 1),
+    "ventilador": ("Ventilador de mesa", "Desk Fan", ("ICI", " R ", " W "), dict(I="minecraft:iron_ingot", C=C, R=R, W=W), 1),
+    "arquivo_missoes": ("Fichário de missões", "Mission Cabinet", ("WPW", "WBW", "WPW"), dict(W=W, B=B, P=P), 1),
+    "central_pressao": ("Central de pressão", "Pressure Console", (" B ", "CRC", "WWW"), dict(B=B, C=C, R=R, W=W), 1),
+    "vaso_ameixeira": ("Vaso de ameixeira", "Plum Blossom Vase", (" F ", " B ", " P "), dict(F="minecraft:pink_petals",B=B,P="minecraft:flower_pot"),1),
+    "shogi": ("Tabuleiro de shogi", "Shogi Board", ("PPP", "WWW"), dict(P=P, W=W), 1),
     "pastas": ("Pastas de relatórios", "Report Folders", ("PKP",), dict(P=P, K="minecraft:book"), 1),
     "classificadores": ("Classificadores", "Office Binders", ("KKK", "WWW"), dict(K="minecraft:book", W=W), 1),
     "vidro_panoramico": ("Vidro panorâmico", "Panoramic Glass", ("GGG", "GGG"), dict(G="minecraft:glass"), 6),
@@ -704,6 +716,7 @@ BLOCKS = {
 
 
 def main():
+    gravuras.generate(DATA, write)
     for name, im in textures().items():
         path = ASSETS / f"textures/block/{name}.png"
         path.parent.mkdir(parents=True, exist_ok=True)
@@ -772,6 +785,7 @@ def main():
         path = ASSETS / f"lang/{code}.json"
         table = json.loads(path.read_text(encoding="utf-8"))
         table["aba.projetoshinobi.decoracao"] = ("Projeto Shinobi: decoração", "Projeto Shinobi: Decoration")[column]
+        table.update({f"painting.projetoshinobi.{k}.title": v[column] for k,v in gravuras.TITLES.items()})
         table.update({f"block.projetoshinobi.{name}": info[column] for name, info in BLOCKS.items()})
         path.write_text(json.dumps(table, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 

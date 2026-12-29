@@ -1,0 +1,9 @@
+{
+  "asset_id": "projetoshinobi:planta",
+  "width": 7,
+  "height": 5,
+  "title": {
+    "translate": "painting.projetoshinobi.planta.title",
+    "color": "yellow"
+  }
+}
