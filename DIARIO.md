@@ -17,6 +17,13 @@ Situação: em andamento | encerrado
 
 ---
 
+## 2026-12-29, ChatGPT: reforma da Academia Ninja
+Situação: encerrado
+- Feito: 0.1.22, etapa 11 em uma entrega. A01–A13, anexos, mezanino, pátio e corredores. 27 blocos, 72 lugares numerados no exame. Mantidos os símbolos, a fachada principal, as placas e a mansão. [Guia dos ambientes](docs/mundo/salas.md#academia-na-versão-0122).
+- Conferido: verificador, build, GameTest, cliente em português na seed 260190 e cópia da 0.1.21. Percursos em sobrevivência pelas entradas, corredores, escadas e mezanino, sem pular. A atualização alterou 3.992 blocos e repetiu com zero. Dos 38.546 estados comparados, só seis blocos de solo sob o muro sul diferiram entre grama e terra. Capturas de dia e de noite fora do repositório.
+- Falta: equipamentos e provas são decorativos. A12 passou de 135 lugares para 72, considerar na futura integração de NPCs. O GameTest da vila antiga ainda avisa sobre guardas e arquivista.
+- Não testado: fabricação manual, multiplayer, shaders e rotinas de navegação dos NPCs.
+
 ## 2026-12-29, ChatGPT: identidade das onze salas da mansão
 Situação: encerrado
 - Feito: versão 0.1.21, etapa 10. M01 a M11 ganharam detalhes por função, incluindo murais D a S, arquivo, leitura, enfermaria e formação tática. São 15 blocos decorativos. Veja [salas](docs/mundo/salas.md#salas-da-etapa-10). A divisória da escada recebe as estantes e a lousa em MansionAccess.

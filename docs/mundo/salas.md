@@ -91,6 +91,16 @@ Na versão 0.1.21 os objetos têm função visual. O cofre não guarda itens e o
 | M10 | Pincéis e rolo aberto nas pontas da mesa, preservando o selo central. |
 | M11 | Estojo no balcão e cofres na estante sul. |
 
+## Academia na versão 0.1.22
+
+A etapa 11 atualiza A01–A13, corredores, pátio e anexos ao mesmo tempo. Em uma cópia de um mundo V2 antigo, espere a região carregar. Como operador, confira `/vila interiores` antes de aplicar `/vila interiores confirmar`. O comando verifica o conjunto da mansão e da Academia. Se houver alterações manuais, confira os blocos preservados. Não execute uma reconstrução da vila para decorar. Conserve os manifestos de versões anteriores.
+
+- As coordenadas locais de `AcademyInterior` somam (349, 97, 416) no mundo. Os lances centrais sobem ao norte. Os recuos ao lado do guarda-corpo ocupam Z 392–401 nos pisos superiores. Não instalar armários salientes nos retornos. As barras nas placas de andar indicam os pisos 1, 2 e 3.
+- A02 e A03 mantêm sete patamares com 3 + 5 + 3 lugares cada. A02 tem quadro livre e janelas à direita de quem olha do quadro para a turma. A03 recebe o exercício. Não pendurar luminárias na linha de visão.
+- A04 mantém a subida ao mezanino em X 379–380. A05 guarda ferramentas pequenas e A08 recebe material esportivo. A10 tem três leitos e duas passagens entre as divisórias. A11 conserva o orbe.
+- Em A12, os grupos começam em X 327, 333 e 339. Cada fileira começa em Z 391 + 3 × índice, com índice de 0 a 5. Os dois corredores internos passam por X 331–332 e X 337–338. Cada prova recebe em `ExamPaper.SEAT` o número 1 a 72, de oeste a leste e depois de norte a sul. O zero é a folha avulsa. Os números são visuais e não atribuem NPCs aos lugares. A13 usa quatro variantes de cavalete.
+- Para regenerar os 27 blocos, execute `python tools/gerar_decoracao.py` com Pillow. O gerador chama `tools/escola.py`. A folha de prova tem modelo multipart com dois dígitos sobrepostos à base nos três apoios. As salas não implementam mecânica de exames ou missões.
+
 ## Academia
 
 No prédio retangular, a ala oeste ocupa X 325–344 e a leste X 354–373. Nos pisos de aula e exames, Z 386–410. No piso intermediário, a metade norte usa Z 386–396 e a sul Z 398–410. Preserve o corredor e a escada entre as alas. A torre fica ao sul do corredor, centrada em X 349, Z 423.

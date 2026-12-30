@@ -1,0 +1,147 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "projetoshinobi:block/papel",
+    "laca": "projetoshinobi:block/laca",
+    "papel": "projetoshinobi:block/papel",
+    "pinheiro_alto": "projetoshinobi:block/pinheiro_alto"
+  },
+  "elements": [
+    {
+      "from": [
+        1,
+        0,
+        5
+      ],
+      "to": [
+        15,
+        9,
+        6
+      ],
+      "faces": {
+        "north": {
+          "texture": "#pinheiro_alto",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#papel",
+          "uv": [
+            0,
+            0,
+            14,
+            9
+          ]
+        },
+        "east": {
+          "texture": "#papel",
+          "uv": [
+            0,
+            0,
+            1,
+            9
+          ]
+        },
+        "west": {
+          "texture": "#papel",
+          "uv": [
+            0,
+            0,
+            1,
+            9
+          ]
+        },
+        "up": {
+          "texture": "#papel",
+          "uv": [
+            0,
+            0,
+            14,
+            1
+          ]
+        },
+        "down": {
+          "texture": "#papel",
+          "uv": [
+            0,
+            0,
+            14,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        7,
+        0,
+        7
+      ],
+      "to": [
+        9,
+        12,
+        8.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#laca",
+          "uv": [
+            0,
+            0,
+            2,
+            12
+          ]
+        },
+        "south": {
+          "texture": "#laca",
+          "uv": [
+            0,
+            0,
+            2,
+            12
+          ]
+        },
+        "east": {
+          "texture": "#laca",
+          "uv": [
+            0,
+            0,
+            1.5,
+            12
+          ]
+        },
+        "west": {
+          "texture": "#laca",
+          "uv": [
+            0,
+            0,
+            1.5,
+            12
+          ]
+        },
+        "up": {
+          "texture": "#laca",
+          "uv": [
+            0,
+            0,
+            2,
+            1.5
+          ]
+        },
+        "down": {
+          "texture": "#laca",
+          "uv": [
+            0,
+            0,
+            2,
+            1.5
+          ]
+        }
+      }
+    }
+  ]
+}

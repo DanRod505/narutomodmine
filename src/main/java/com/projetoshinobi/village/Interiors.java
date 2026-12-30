@@ -32,7 +32,7 @@ import net.minecraft.world.phys.AABB;
  */
 final class Interiors {
     /** O que cada versão já publicada pôs no mundo. Ao publicar outra mobília, guarde a lista dela aqui também. */
-    private static final String[] RELEASED = {"0.1.15", "0.1.16", "0.1.18", "0.1.19", "0.1.20", "0.1.21"};
+    private static final String[] RELEASED = {"0.1.15", "0.1.16", "0.1.18", "0.1.19", "0.1.20", "0.1.21", "0.1.22"};
 
     private Interiors() {}
 

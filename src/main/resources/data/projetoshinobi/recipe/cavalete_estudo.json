@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "X": "minecraft:charcoal",
+    "S": "minecraft:stick",
+    "W": "#minecraft:planks"
+  },
+  "pattern": [
+    " X ",
+    "SWS"
+  ],
+  "result": {
+    "id": "projetoshinobi:cavalete_estudo",
+    "count": 1
+  }
+}

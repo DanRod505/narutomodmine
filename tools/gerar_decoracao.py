@@ -7,6 +7,7 @@ Nos modelos, a frente olha para o norte (z = 0) e o fundo encosta em z = 16.
 import gravuras
 import moveis
 import salas
+import escola
 import json
 import math
 import random
@@ -278,6 +279,7 @@ def textures():
     glass = Image.new("RGBA", (16, 16))
     ImageDraw.Draw(glass).line((1, 5, 4, 2), fill=(213, 232, 246, 55))
     t["vidro_panoramico"] = glass
+    escola.textures(t)
     salas.textures(t)
     moveis.textures(t)
     return t
@@ -498,6 +500,7 @@ def models():
                   box(1, 10, 4, 15, 11.5, 8, "latao"), box(1, 11.5, 5, 15, 16, 6, "papel_tela", north="pintura_baixo")],
         "upper": [box(1, 0, 5, 15, 9, 6, "papel_tela", north="pintura_alto"), box(7, 0, 7, 9, 12, 8.5, "laca")]}
     gabinete(m)
+    escola.models(m, box)
     salas.models(m, box)
     moveis.models(m, box)
     return m
@@ -506,14 +509,19 @@ def models():
 ALIAS = {"noren_indigo_e": "noren_indigo", "noren_indigo_d": "noren_indigo", "noren_vermelho_e": "noren_vermelho",
          "noren_vermelho_d": "noren_vermelho", "papel_tela": "papel", "pintura_alto": "pintura", "pintura_baixo": "pintura"}
 UV = {"_e": [8, 0, 16, 16], "_d": [0, 0, 8, 16], "pintura_alto": [0, 0, 16, 11], "pintura_baixo": [0, 11, 16, 16]}
-TALL = {"cadeira_marfim", "biombo", "kakemono_montanha", "kakemono_engrenagem", "boneco_de_treino", "cavalete"}
+TALL = {"soro", "cortina_leito", "cavalete_pinheiro", "cavalete_estudo", "cavalete_branco",
+            "cadeira_marfim", "biombo", "kakemono_montanha", "kakemono_engrenagem", "boneco_de_treino", "cavalete"}
 HANG = {"chochin", "chochin_vermelho"}
 # Sem frente: o mesmo desenho dos quatro lados.
-ROUND = {"vidro_panoramico", "painel_kumiko", "lustre_engrenagem"}
+ROUND = {"janela_escola",
+            "vidro_panoramico", "painel_kumiko", "lustre_engrenagem"}
 
 
 # Peças que ficam em pé (StandingBlock, TallStandingBlock e ChochinBlock), e quanto descem em cada apoio (Support.java).
-STANDING = {"missao_d", "missao_c", "missao_b", "missao_a", "missao_s", "formacao_0", "formacao_1", "formacao_2",
+STANDING = {"bancada_escolar", "banco_escolar", "caderno", "prova", "giz", "avisos", "diploma", "turmas", "escaninho",
+            "mostruario", "bolsa", "esteiras", "protetores", "pigmentos", "bandeja", "soro", "cortina_leito",
+            "cavalete_pinheiro", "cavalete_estudo", "cavalete_branco", "varal", "mapa_aula", "forro_escola", "andar_1", "andar_2", "andar_3",
+            "missao_d", "missao_c", "missao_b", "missao_a", "missao_s", "formacao_0", "formacao_1", "formacao_2",
             "nicho_rolos", "cofre_selado", "rolo_aberto", "monitor_pulso", "chaleira", "tinteiro", "campo_tatico",
             "telefone", "datilografa", "ventilador", "arquivo_missoes", "central_pressao", "vaso_ameixeira", "shogi",
             "pastas", "classificadores", "mesa_selo", "mesa_cedro", "mesa_curva_e", "mesa_curva_d", "cadeira_marfim", "processos", "carimbo",
@@ -665,6 +673,33 @@ B, C, G, P, R, S, W = ("minecraft:gold_nugget", "minecraft:copper_ingot", "minec
                        "minecraft:redstone", "minecraft:stick", "#minecraft:planks")
 RED, BLUE = "minecraft:red_wool", "minecraft:blue_wool"
 BLOCKS = {
+    "bancada_escolar": ("Bancada escolar", "School Desk", (" X ", "SWS"), dict(X="minecraft:birch_planks", S=S, W=W), 4),
+    "banco_escolar": ("Banco escolar", "School Bench", (" X ", "SWS"), dict(X="minecraft:birch_slab", S=S, W=W), 4),
+    "caderno": ("Caderno e lápis", "Notebook and Pencil", (" X ", "SWS"), dict(X="minecraft:feather", S=S, W=W), 1),
+    "prova": ("Prova escrita", "Written Test", (" X ", "SWS"), dict(X="minecraft:ink_sac", S=S, W=W), 1),
+    "giz": ("Giz e apagador", "Chalk and Eraser", (" X ", "SWS"), dict(X="minecraft:calcite", S=S, W=W), 1),
+    "avisos": ("Mural de avisos", "Notice Board", (" X ", "SWS"), dict(X="minecraft:paper", S=S, W=W), 1),
+    "diploma": ("Diploma emoldurado", "Framed Diploma", (" X ", "SWS"), dict(X="minecraft:gold_nugget", S=S, W=W), 1),
+    "turmas": ("Horário das turmas", "Class Schedule", (" X ", "SWS"), dict(X="minecraft:clock", S=S, W=W), 1),
+    "escaninho": ("Escaninho escolar", "School Cubby", (" X ", "SWS"), dict(X="minecraft:barrel", S=S, W=W), 1),
+    "mostruario": ("Painel de kunais e shurikens", "Training Tools Display", (" X ", "SWS"), dict(X="minecraft:iron_nugget", S=S, W=W), 1),
+    "bolsa": ("Bolsa e carretel", "Pouch and Spool", (" X ", "SWS"), dict(X="minecraft:string", S=S, W=W), 1),
+    "esteiras": ("Esteiras e cordas", "Rolled Mats and Rope", (" X ", "SWS"), dict(X="minecraft:bamboo", S=S, W=W), 1),
+    "protetores": ("Protetores de treino", "Sparring Pads", (" X ", "SWS"), dict(X="minecraft:leather", S=S, W=W), 1),
+    "pigmentos": ("Paleta e pigmentos", "Palette and Pigments", (" X ", "SWS"), dict(X="minecraft:blue_dye", S=S, W=W), 1),
+    "bandeja": ("Bandeja de curativos", "Dressing Tray", (" X ", "SWS"), dict(X="minecraft:glass_bottle", S=S, W=W), 1),
+    "soro": ("Suporte de soro", "IV Stand", (" X ", "SWS"), dict(X="minecraft:iron_bars", S=S, W=W), 1),
+    "cortina_leito": ("Cortina hospitalar", "Bed Curtain", (" X ", "SWS"), dict(X="minecraft:cyan_wool", S=S, W=W), 1),
+    "cavalete_pinheiro": ("Cavalete com pinheiro", "Pine Easel", (" X ", "SWS"), dict(X="minecraft:spruce_sapling", S=S, W=W), 1),
+    "cavalete_estudo": ("Cavalete com esboço", "Sketch Easel", (" X ", "SWS"), dict(X="minecraft:charcoal", S=S, W=W), 1),
+    "cavalete_branco": ("Cavalete com tela branca", "Blank Easel", (" X ", "SWS"), dict(X="minecraft:white_wool", S=S, W=W), 1),
+    "varal": ("Varal de desenhos", "Drawing Rack", (" X ", "SWS"), dict(X="minecraft:painting", S=S, W=W), 1),
+    "mapa_aula": ("Mapa de exercícios", "Exercise Map", (" X ", "SWS"), dict(X="minecraft:compass", S=S, W=W), 1),
+    "janela_escola": ("Janela quadriculada", "Lattice Window", (" X ", "SWS"), dict(X="minecraft:glass", S=S, W=W), 4),
+    "forro_escola": ("Forro de madeira clara", "Light Wood Ceiling", (" X ", "SWS"), dict(X="minecraft:oak_slab", S=S, W=W), 4),
+    "andar_1": ("Indicador do térreo", "Ground Floor Marker", (" X ", "SWS"), dict(X="minecraft:red_dye", S=S, W=W), 1),
+    "andar_2": ("Indicador do segundo piso", "Second Floor Marker", (" X ", "SWS"), dict(X="minecraft:green_dye", S=S, W=W), 1),
+    "andar_3": ("Indicador do terceiro piso", "Third Floor Marker", (" X ", "SWS"), dict(X="minecraft:yellow_dye", S=S, W=W), 1),
     **{"missao_"+k: ("Missões de rank "+k.upper(), "Rank "+k.upper()+" Missions",
         ("WDW", "WPW"), dict(W=W, D="minecraft:"+dye+"_dye", P=P), 1)
        for k, (_, _, dye) in salas.RANKS.items()},
@@ -733,6 +768,27 @@ BLOCKS = {
 }
 
 
+def exam_numbers():
+    """Uma base e dois algarismos independentes. As três peças acompanham o apoio da folha."""
+    parts = []
+    for support, drop in DROPS.items():
+        end = "" if not drop else "_"+support
+        for facing in ROTATION:
+            when = {"apoio": support, "facing": facing}
+            parts.append({"when": when, "apply": turned("prova"+end, facing)})
+        for place, x in [(10, 4), (1, 7)]:
+            for digit in range(8 if place == 10 else 10):
+                ids = [str(i) for i in range(1, 73) if i // place % 10 == digit]
+                name = f"numero_{place}_{digit}{end}"
+                e = box(x,drop+.6,3,x+3,drop+.68,7,"papel",up="numerais")
+                e["faces"]["up"]["uv"] = [digit*1.6,0,(digit+1)*1.6,2.4]
+                write(ASSETS / f"models/block/{name}.json", model([e]))
+                for facing in ROTATION:
+                    when = {"apoio":support, "facing":facing, "lugar":"|".join(ids)}
+                    parts.append({"when":when, "apply":turned(name, facing)})
+    write(ASSETS / "blockstates/prova.json", {"multipart":parts})
+
+
 def main():
     gravuras.generate(DATA, write)
     for name, im in textures().items():
@@ -790,6 +846,7 @@ def main():
               "model": f"{MOD}block/{item}" if item else f"{MOD}item/{name}"}})
     write(ASSETS / "items/tubo_de_cobre.json", {"model": {"type": "minecraft:model", "model": MOD + "item/tubo_de_cobre"}})
 
+    exam_numbers()
     for name, (_, _, rows, keys, count) in BLOCKS.items():
         write(DATA / f"recipe/{name}.json", {"type": "minecraft:crafting_shaped", "category": "misc", "key": keys,
                                             "pattern": list(rows), "result": {"id": MOD + name, "count": count}})

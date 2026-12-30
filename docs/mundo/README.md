@@ -1,6 +1,6 @@
 # Mundo do Projeto Shinobi · integração da planta V2
 
-**Versão 0.1.21 • Minecraft Java 26.1.2 • NeoForge 26.1.2.130 • Overworld normal • seed decimal 260190**
+**Versão 0.1.22 • Minecraft Java 26.1.2 • NeoForge 26.1.2.130 • Overworld normal • seed decimal 260190**
 
 As quatro primeiras etapas de Konoha foram feitas na 0.1.12. Desde a 0.1.13 elas são construídas sozinhas em todo mundo novo do tipo **Mundo Ninja**, que já vem escolhido e usa sempre esta seed.
 
@@ -14,6 +14,8 @@ As quatro primeiras etapas de Konoha foram feitas na 0.1.12. Desde a 0.1.13 elas
 6. A etapa 8 substitui a mesa de mapas do gabinete (M10) pela de cedro e cria a antessala (M11). No piso Y 125, entre pelo portal oeste e vire à esquerda depois do balcão. As duas folhas de carvalho escuro abrem separadamente. Para inspecionar em modo espectador, use `/tp @s 468.7 126 445.5 -90 5.5`.
 7. A etapa 9 traz [móveis, mapas e gravuras da mansão](salas.md#gravuras-e-móveis-da-etapa-9). A prévia e a instalação usam os comandos de interiores da etapa 6. Os mapas são pinturas fixas com dados da planta V2.
 8. A etapa 10 diferencia [as onze salas da mansão](salas.md#salas-da-etapa-10) com móveis próprios. Use os mesmos comandos de interiores para atualizar uma cópia de um mundo anterior.
+
+9. A etapa 11 reúne a [reforma da Academia](salas.md#academia-na-versão-0122). Aplique pela atualização de interiores. A fachada e as placas existentes ficam nas posições anteriores.
 
 ## Mapa do mundo
 

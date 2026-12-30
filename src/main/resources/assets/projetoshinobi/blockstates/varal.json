@@ -1,0 +1,49 @@
+{
+  "variants": {
+    "apoio=cheio,facing=north": {
+      "model": "projetoshinobi:block/varal"
+    },
+    "apoio=cheio,facing=east": {
+      "model": "projetoshinobi:block/varal",
+      "y": 90
+    },
+    "apoio=cheio,facing=south": {
+      "model": "projetoshinobi:block/varal",
+      "y": 180
+    },
+    "apoio=cheio,facing=west": {
+      "model": "projetoshinobi:block/varal",
+      "y": 270
+    },
+    "apoio=mesa,facing=north": {
+      "model": "projetoshinobi:block/varal_mesa"
+    },
+    "apoio=mesa,facing=east": {
+      "model": "projetoshinobi:block/varal_mesa",
+      "y": 90
+    },
+    "apoio=mesa,facing=south": {
+      "model": "projetoshinobi:block/varal_mesa",
+      "y": 180
+    },
+    "apoio=mesa,facing=west": {
+      "model": "projetoshinobi:block/varal_mesa",
+      "y": 270
+    },
+    "apoio=laje,facing=north": {
+      "model": "projetoshinobi:block/varal_laje"
+    },
+    "apoio=laje,facing=east": {
+      "model": "projetoshinobi:block/varal_laje",
+      "y": 90
+    },
+    "apoio=laje,facing=south": {
+      "model": "projetoshinobi:block/varal_laje",
+      "y": 180
+    },
+    "apoio=laje,facing=west": {
+      "model": "projetoshinobi:block/varal_laje",
+      "y": 270
+    }
+  }
+}
