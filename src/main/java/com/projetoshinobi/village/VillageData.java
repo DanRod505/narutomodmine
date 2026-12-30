@@ -1,6 +1,9 @@
 package com.projetoshinobi.village;
 
+import java.util.LinkedHashSet;
+import java.util.List;
 import java.util.Optional;
+import java.util.Set;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
@@ -25,7 +28,8 @@ public class VillageData extends SavedData {
             Codec.STRING.optionalFieldOf("sede", WAITING).forGetter(d -> d.headquarters),
             Codec.BOOL.optionalFieldOf("mansao", false).forGetter(d -> d.mansion),
             Codec.BOOL.optionalFieldOf("eixo_norte", false).forGetter(d -> d.northAxis),
-            Codec.INT.optionalFieldOf("etapa_v2", 0).forGetter(d -> d.stage)
+            Codec.INT.optionalFieldOf("etapa_v2", 0).forGetter(d -> d.stage),
+            Codec.STRING.listOf().optionalFieldOf("moradores_v2", List.of()).forGetter(d -> List.copyOf(d.residents))
     ).apply(i, VillageData::new));
 
     public static final SavedDataType<VillageData> TYPE = new SavedDataType<>(
@@ -43,13 +47,16 @@ public class VillageData extends SavedData {
     private boolean northAxis;
     /** Etapa da planta V2 que o mundo recebeu ao ser criado. Zero: vila anterior ou prévia de antes da 0.1.13. */
     private int stage;
+    /** Moradores da planta V2 criados depois da primeira leva que já chegaram a este mundo. */
+    private final Set<String> residents;
 
     public VillageData() {
-        this(Optional.empty(), 0, false, WAITING, false, false, 0);
+        this(Optional.empty(), 0, false, WAITING, false, false, 0, List.of());
     }
 
     private VillageData(Optional<BlockPos> origin, int ninjas, boolean clanSymbol, String headquarters, boolean mansion, boolean northAxis,
-            int stage) {
+            int stage, List<String> residents) {
+        this.residents = new LinkedHashSet<>(residents);
         this.stage = stage;
         this.northAxis = northAxis;
         this.mansion = mansion;
@@ -119,6 +126,15 @@ public class VillageData extends SavedData {
         clanSymbol = true;
         headquarters = REFUSED;
         mansion = true;
+        setDirty();
+    }
+
+    boolean hasResident(String id) {
+        return residents.contains(id);
+    }
+
+    void markResident(String id) {
+        residents.add(id);
         setDirty();
     }
 

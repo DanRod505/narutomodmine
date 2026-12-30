@@ -113,7 +113,7 @@ Quando a mudança vai para o jogo do Dalton, aumente `mod_version` em `gradle.pr
 
 ## Não mexer sem o Dalton pedir
 
-- Skins de Teuchi, Iruka e Izumo e os símbolos em `tools/arte/`: são arquivos do Dalton. Use como estão, sem redesenhar.
+- Skins de Teuchi, Iruka, Izumo, Tsunade e Rock Lee e os símbolos em `tools/arte/`: são arquivos do Dalton. Use como estão, sem redesenhar.
 - Nomes que o Dalton escolheu na lista de nomes.
 - Uniforme dos ninjas desta vila: colete verde, espiral vermelha no braço, bandana sem símbolo. Só a roupa por baixo do
   colete muda de cor.
