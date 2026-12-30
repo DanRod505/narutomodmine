@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "F": "minecraft:pink_petals",
+    "B": "minecraft:gold_nugget",
+    "P": "minecraft:flower_pot"
+  },
+  "pattern": [
+    " F ",
+    " B ",
+    " P "
+  ],
+  "result": {
+    "id": "projetoshinobi:vaso_ameixeira",
+    "count": 1
+  }
+}

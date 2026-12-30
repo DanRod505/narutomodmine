@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "X": "minecraft:compass",
+    "S": "minecraft:stick",
+    "W": "#minecraft:planks"
+  },
+  "pattern": [
+    " X ",
+    "SWS"
+  ],
+  "result": {
+    "id": "projetoshinobi:mapa_aula",
+    "count": 1
+  }
+}

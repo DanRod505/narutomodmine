@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "P": "minecraft:paper",
+    "W": "#minecraft:planks"
+  },
+  "pattern": [
+    "PPP",
+    "WWW"
+  ],
+  "result": {
+    "id": "projetoshinobi:shogi",
+    "count": 1
+  }
+}

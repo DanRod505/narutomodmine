@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "X": "minecraft:spruce_sapling",
+    "S": "minecraft:stick",
+    "W": "#minecraft:planks"
+  },
+  "pattern": [
+    " X ",
+    "SWS"
+  ],
+  "result": {
+    "id": "projetoshinobi:cavalete_pinheiro",
+    "count": 1
+  }
+}

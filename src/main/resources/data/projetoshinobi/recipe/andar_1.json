@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "X": "minecraft:red_dye",
+    "S": "minecraft:stick",
+    "W": "#minecraft:planks"
+  },
+  "pattern": [
+    " X ",
+    "SWS"
+  ],
+  "result": {
+    "id": "projetoshinobi:andar_1",
+    "count": 1
+  }
+}

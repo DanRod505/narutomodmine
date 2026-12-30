@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "X": "minecraft:feather",
+    "S": "minecraft:stick",
+    "W": "#minecraft:planks"
+  },
+  "pattern": [
+    " X ",
+    "SWS"
+  ],
+  "result": {
+    "id": "projetoshinobi:caderno",
+    "count": 1
+  }
+}

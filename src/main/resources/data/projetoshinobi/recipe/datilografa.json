@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "P": "minecraft:paper",
+    "I": "minecraft:iron_ingot",
+    "W": "#minecraft:planks"
+  },
+  "pattern": [
+    " P ",
+    "III",
+    "WWW"
+  ],
+  "result": {
+    "id": "projetoshinobi:datilografa",
+    "count": 1
+  }
+}

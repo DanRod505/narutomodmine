@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "P": "minecraft:paper",
+    "K": "minecraft:book"
+  },
+  "pattern": [
+    "PKP"
+  ],
+  "result": {
+    "id": "projetoshinobi:pastas",
+    "count": 1
+  }
+}

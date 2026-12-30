@@ -55,10 +55,74 @@ public final class ModBlocks {
     public static final DeferredBlock<Block> PIPE = block("tubo_de_cobre",
             p -> new PipeBlock(p.sound(SoundType.COPPER).mapColor(MapColor.COLOR_ORANGE).noOcclusion()));
 
+    // Objetos por sala
+    public static final DeferredBlock<Block> RANK_D = standing("missao_d", 0, Block.box(0,0,0,16,16,16));
+    public static final DeferredBlock<Block> RANK_C = standing("missao_c", 0, Block.box(0,0,0,16,16,16));
+    public static final DeferredBlock<Block> RANK_B = standing("missao_b", 0, Block.box(0,0,0,16,16,16));
+    public static final DeferredBlock<Block> RANK_A = standing("missao_a", 0, Block.box(0,0,0,16,16,16));
+    public static final DeferredBlock<Block> RANK_S = standing("missao_s", 0, Block.box(0,0,0,16,16,16));
+    public static final DeferredBlock<Block> DRILL_0 = standing("formacao_0", 0, Block.box(0,0,0,16,16,16));
+    public static final DeferredBlock<Block> DRILL_1 = standing("formacao_1", 0, Block.box(0,0,0,16,16,16));
+    public static final DeferredBlock<Block> DRILL_2 = standing("formacao_2", 0, Block.box(0,0,0,16,16,16));
+    public static final DeferredBlock<Block> ROLLS = standing("nicho_rolos", 0, Block.box(0,0,0,16,16,16));
+    public static final DeferredBlock<Block> SEALED_SAFE = standing("cofre_selado", 0, Block.box(0,0,0,16,16,16));
+    public static final DeferredBlock<Block> SCROLL_OPEN = standing("rolo_aberto", 0, Block.box(0,0,0,16,2,16));
+    public static final DeferredBlock<Block> VITALS = standing("monitor_pulso", 7, Block.box(0,0,0,16,12,16));
+    public static final DeferredBlock<Block> KETTLE = standing("chaleira", 5, Block.box(0,0,0,16,13,16));
+    public static final DeferredBlock<Block> INK = standing("tinteiro", 0, Block.box(0,0,0,16,7,16));
+    public static final DeferredBlock<Block> TACTICS = standing("campo_tatico", 0, Block.box(0,0,0,16,7,16));
+
+    // Academia
+    public static final DeferredBlock<Block> SCHOOL_DESK = standing("bancada_escolar", 0, Block.box(0, 0, 0, 16, 16, 16));
+    public static final DeferredBlock<Block> SCHOOL_BENCH = standing("banco_escolar", 0, Block.box(0, 0, 0, 16, 8, 16));
+    public static final DeferredBlock<Block> NOTEBOOK = standing("caderno", 0, Block.box(0, 0, 0, 16, 2, 16));
+    public static final DeferredBlock<Block> TEST = block("prova", p -> new com.projetoshinobi.block.ExamPaper(p.noOcclusion()));
+    public static final DeferredBlock<Block> CHALK = standing("giz", 0, Block.box(0, 0, 0, 16, 3, 16));
+    public static final DeferredBlock<Block> NOTICE = standing("avisos", 0, Block.box(0, 0, 0, 16, 16, 16));
+    public static final DeferredBlock<Block> DIPLOMA = standing("diploma", 0, Block.box(0, 0, 0, 16, 16, 16));
+    public static final DeferredBlock<Block> SCHEDULE = standing("turmas", 0, Block.box(0, 0, 0, 16, 16, 16));
+    public static final DeferredBlock<Block> LOCKER = standing("escaninho", 0, Block.box(0, 0, 0, 16, 16, 16));
+    public static final DeferredBlock<Block> KIT = standing("mostruario", 0, Block.box(0, 0, 0, 16, 16, 16));
+    public static final DeferredBlock<Block> PACK = standing("bolsa", 0, Block.box(0, 0, 0, 16, 10, 16));
+    public static final DeferredBlock<Block> MATS = standing("esteiras", 0, Block.box(0, 0, 0, 16, 13, 16));
+    public static final DeferredBlock<Block> SPORT = standing("protetores", 0, Block.box(0, 0, 0, 16, 10, 16));
+    public static final DeferredBlock<Block> PIGMENTS = standing("pigmentos", 0, Block.box(0, 0, 0, 16, 9, 16));
+    public static final DeferredBlock<Block> TRAY = standing("bandeja", 0, Block.box(0, 0, 0, 16, 6, 16));
+    public static final DeferredBlock<Block> DRIP = tall("soro", false, Block.box(1, 0, 4, 15, 16, 12));
+    public static final DeferredBlock<Block> CURTAIN = tall("cortina_leito", false, Block.box(0, 0, 6, 16, 16, 11));
+    public static final DeferredBlock<Block> PINE = tall("cavalete_pinheiro", false, Block.box(1, 0, 4, 15, 16, 12));
+    public static final DeferredBlock<Block> SKETCH = tall("cavalete_estudo", false, Block.box(1, 0, 4, 15, 16, 12));
+    public static final DeferredBlock<Block> BLANK = tall("cavalete_branco", false, Block.box(1, 0, 4, 15, 16, 12));
+    public static final DeferredBlock<Block> PAPER_ART = standing("varal", 0, Block.box(0, 0, 0, 16, 16, 16));
+    public static final DeferredBlock<Block> ROUTE = standing("mapa_aula", 0, Block.box(0, 0, 0, 16, 16, 16));
+    public static final DeferredBlock<Block> GRID = block("janela_escola", p -> new net.minecraft.world.level.block.TransparentBlock(p.noOcclusion().sound(SoundType.GLASS)));
+    public static final DeferredBlock<Block> CEILING = standing("forro_escola", 0, Block.box(0, 0, 0, 16, 16, 16));
+    public static final DeferredBlock<Block> LEVEL1 = standing("andar_1", 0, Block.box(0, 0, 0, 16, 16, 16));
+    public static final DeferredBlock<Block> LEVEL2 = standing("andar_2", 0, Block.box(0, 0, 0, 16, 16, 16));
+    public static final DeferredBlock<Block> LEVEL3 = standing("andar_3", 0, Block.box(0, 0, 0, 16, 16, 16));
+
     // Móveis
     public static final DeferredBlock<Block> TABLE = block("chabudai", p -> new TableBlock(p.noOcclusion()));
     public static final DeferredBlock<Block> CUSHION_RED = standing("zabuton_vermelho", 0, Block.box(1, 0, 1, 15, 3, 15));
     public static final DeferredBlock<Block> CUSHION_BLUE = standing("zabuton_indigo", 0, Block.box(1, 0, 1, 15, 3, 15));
+    public static final DeferredBlock<Block> PHONE = standing("telefone", 0, Block.box(0,0,2,16,9,14));
+    public static final DeferredBlock<Block> TYPEWRITER = standing("datilografa", 0, Block.box(0,0,1,16,14,15));
+    public static final DeferredBlock<Block> FAN = standing("ventilador", 0, Block.box(1,0,3,15,16,14));
+    public static final DeferredBlock<Block> MISSIONS = standing("arquivo_missoes", 0, Block.box(0,0,0,16,16,16));
+    public static final DeferredBlock<Block> PRESSURE = standing("central_pressao", 6, Block.box(0,0,1,16,16,15));
+    public static final DeferredBlock<Block> VASE = standing("vaso_ameixeira", 0, Block.box(4,0,4,12,16,12));
+    public static final DeferredBlock<Block> SHOGI = standing("shogi", 0, Block.box(0,0,0,16,3,16));
+    public static final DeferredBlock<Block> PANORAMIC = block("vidro_panoramico",
+            p -> new net.minecraft.world.level.block.TransparentBlock(p.noOcclusion().sound(SoundType.GLASS)));
+    public static final DeferredBlock<Block> FOLDERS = standing("pastas", 0, Block.box(1, 0, 2, 15, 5, 13));
+    public static final DeferredBlock<Block> BINDERS = standing("classificadores", 0, Block.box(1, 0, 5, 15, 8, 13));
+    public static final DeferredBlock<Block> SEAL_DESK = standing("mesa_selo", 0, Shapes.block());
+    public static final DeferredBlock<Block> CEDAR_DESK = standing("mesa_cedro", 0, Shapes.block());
+    public static final DeferredBlock<Block> LEFT_DESK = standing("mesa_curva_e", 0, Shapes.block());
+    public static final DeferredBlock<Block> RIGHT_DESK = standing("mesa_curva_d", 0, Shapes.block());
+    public static final DeferredBlock<Block> IVORY_CHAIR = tall("cadeira_marfim", false, Block.box(1, 0, 1, 15, 16, 16));
+    public static final DeferredBlock<Block> FILES = standing("processos", 0, Block.box(1, 0, 2, 15, 11, 15));
+    public static final DeferredBlock<Block> STAMP = standing("carimbo", 0, Block.box(1, 0, 3, 15, 5, 14));
     public static final DeferredBlock<Block> DESK = standing("escrivaninha", 0, Shapes.block());
     public static final DeferredBlock<Block> CHAIR = standing("cadeira", 0,
             Shapes.or(Block.box(2, 0, 2, 14, 9, 14), Block.box(2, 9, 12, 14, 16, 14)));

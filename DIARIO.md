@@ -17,6 +17,41 @@ Situação: em andamento | encerrado
 
 ---
 
+## 2026-12-29, ChatGPT: reforma da Academia Ninja
+Situação: encerrado
+- Feito: 0.1.22, etapa 11 em uma entrega. A01–A13, anexos, mezanino, pátio e corredores. 27 blocos, 72 lugares numerados no exame. Mantidos os símbolos, a fachada principal, as placas e a mansão. [Guia dos ambientes](docs/mundo/salas.md#academia-na-versão-0122).
+- Conferido: verificador, build, GameTest, cliente em português na seed 260190 e cópia da 0.1.21. Percursos em sobrevivência pelas entradas, corredores, escadas e mezanino, sem pular. A atualização alterou 3.992 blocos e repetiu com zero. Dos 38.546 estados comparados, só seis blocos de solo sob o muro sul diferiram entre grama e terra. Capturas de dia e de noite fora do repositório.
+- Falta: equipamentos e provas são decorativos. A12 passou de 135 lugares para 72, considerar na futura integração de NPCs. O GameTest da vila antiga ainda avisa sobre guardas e arquivista.
+- Não testado: fabricação manual, multiplayer, shaders e rotinas de navegação dos NPCs.
+
+## 2026-12-29, ChatGPT: identidade das onze salas da mansão
+Situação: encerrado
+- Feito: versão 0.1.21, etapa 10. M01 a M11 ganharam detalhes por função, incluindo murais D a S, arquivo, leitura, enfermaria e formação tática. São 15 blocos decorativos. Veja [salas](docs/mundo/salas.md#salas-da-etapa-10). A divisória da escada recebe as estantes e a lousa em MansionAccess.
+- Conferido: verificar_entregas.py, build, GameTest e cliente em português sem shaders. Em cópia da 0.1.20 o comando atualizou 350 blocos, preservou as quatro pinturas e voltou a zero. Os 35.069 estados registrados na região da mansão bateram com o mundo novo na seed 260190. Galeria externa com 22 imagens.
+- Falta: as peças não têm interação. A Academia não mudou. O GameTest da vila antiga passou com avisos sobre a posição de guardas e arquivista. As receitas antigas das duas pontas de mesa são espelhadas e podem competir. Nenhuma das novas usa esses padrões.
+- Não testado: fabricação manual, multiplayer e shaders.
+
+## 2026-12-29, ChatGPT: móveis e gravuras da mansão
+Situação: encerrado
+- Feito: 0.1.20, etapa 9. Sete novos blocos com receitas e quatro pinturas originais na mansão. As duas cartas usam a planta V2 e as quinze regiões da seed 260190. As conexões da carta regional são ilustrativas. Consulte [as salas e os centros das pinturas](docs/mundo/salas.md#gravuras-e-móveis-da-etapa-9). O gerador de decoração agora importa moveis.py e gravuras.py.
+- Conferido: verificar_entregas.py, build, GameTest, cliente em português sem shaders, mundo novo e cópia da 0.1.19. O comando de interiores atualizou 72 blocos e instalou quatro quadros, depois retornou zero nos dois contadores. Os estados dos 34.963 blocos registrados na região da mansão coincidiram nas duas leituras. A galeria foi verificada fora do repositório.
+- Falta: as peças são decorativas. A revisão sala por sala e a Academia continuam para outras tarefas. Espere a mansão carregar antes de atualizar um mundo anterior para evitar duplicar quadros no início do login.
+- Não testado: servidores com vários jogadores, shaders e fabricação manual das sete receitas.
+
+## 2026-12-29, ChatGPT: gabinete e antessala da mansão
+Situação: encerrado
+- Feito: 0.1.19, etapa 8. Gabinete M10 com mesa de cinco módulos, insígnia da mansão, cadeira clara, processos e janela panorâmica. Antessala M11 com atendimento, espera e portas duplas. A escada da etapa 7 continua acessível. Dez blocos novos com receitas. Consulte [as coordenadas](docs/mundo/salas.md) antes de editar.
+- Conferido: verificar_entregas.py, build, GameTest e cliente em português na seed 260190. Em mundo novo e cópia da 0.1.18 o jogador em sobrevivência parou na porta fechada e chegou à área de atendimento com as folhas abertas. A atualização retirou as dez molduras originais e mudou 2.026 blocos. Na repetição mudou zero. As leituras dos 5.164 blocos na faixa do gabinete coincidiram entre o novo e o atualizado.
+- Falta: a cadeira é decorativa. Os ambientes M01 a M09 continuam para outras tarefas. Para atualizar a construção antiga, consulte /vila interiores e use /vila interiores confirmar.
+- Não testado: multiplayer, shaders e todas as variações de personalização do painel em saves antigos.
+
+## 2026-12-29, ChatGPT: acessos da mansão
+Situação: encerrado
+- Feito: versão 0.1.18, etapa 7. Três caixas de escada com retorno em U, portais, sete placas de direção, saídas cobertas e quatro galerias. O quadro da M08 e as carteiras mudaram para ficarem de frente um para o outro, a mesa de M06 recuou e a escada de M05 tem divisória. A chegada de M10 fica a oeste. As rotas e os limites estão em [salas.md](docs/mundo/salas.md).
+- Conferido: verificar_entregas.py, build, GameTest e cliente em português sem shaders. Em mundo novo e numa cópia da 0.1.17, simulei o movimento do jogador em sobrevivência sem saltar pelas sete subidas e pelas quatro galerias. Na cópia, a prévia e a execução de /vila interiores indicaram 5.338 mudanças, a repetição deu zero. Entre 21.168 posições com blocos em pelo menos uma das duas leituras na faixa de circulação, só diferiu o bloco de diamante colocado para testar a preservação.
+- Falta: reforma da mobília do gabinete e antessala dependem da próxima tarefa. Manter os portais e passagens livres. O comando para saves antigos compara bloco a bloco. Uma intervenção no meio de um lance pode deixar a passagem incompleta.
+- Não testado: shaders, multiplayer, descidas automatizadas ou todos os layouts de mundos personalizados.
+
 ## 2026-12-29, Claude: peças que encostam sozinhas na mesa baixa
 Situação: encerrado
 - Feito: versão 0.1.17, no mesmo pull request. O Dalton avisou que os objetos ainda flutuavam na 0.1.16, e estava certo: a peça sabia que estava na mesa, mas `gerar_decoracao.py` gravava só o desenho da altura normal. Eu não tinha visto isso nas fotos.

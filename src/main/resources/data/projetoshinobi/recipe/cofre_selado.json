@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "B": "minecraft:gold_nugget",
+    "P": "minecraft:paper"
+  },
+  "pattern": [
+    "III",
+    "IBI",
+    "IPI"
+  ],
+  "result": {
+    "id": "projetoshinobi:cofre_selado",
+    "count": 1
+  }
+}

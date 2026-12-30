@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "W": "#minecraft:planks",
+    "B": "minecraft:gold_nugget",
+    "P": "minecraft:paper"
+  },
+  "pattern": [
+    "WPW",
+    "WBW",
+    "WPW"
+  ],
+  "result": {
+    "id": "projetoshinobi:arquivo_missoes",
+    "count": 1
+  }
+}

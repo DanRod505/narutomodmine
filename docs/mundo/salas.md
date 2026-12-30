@@ -19,6 +19,20 @@ Cada placa tem um código permanente. M identifica a mansão e A identifica a Ac
 
 Novos mundos da V2 recebem as placas durante a construção. Em um save V2 anterior, um operador pode consultar `/vila placas` e executar `/vila placas confirmar`. O comando não reconstrói prédios nem move móveis. Ele ignora locais ocupados, placas existentes e paredes incompatíveis. A etapa original do save continua registrada. Os códigos identificam a distribuição da etapa 4 em diante. Em versões mais antigas ou reformadas, confira a planta antes de confirmar.
 
+## Circulação da mansão
+
+Desde a etapa 7, [MansionAccess.java](../../src/main/java/com/projetoshinobi/village/MansionAccess.java) fecha os vãos originais e constrói as escadas depois da mobília. As coordenadas abaixo são pontos de partida no mundo, na altura dos pés. Olhe para leste, suba, vire à esquerda no patamar e volte para oeste. O lance seguinte começa do mesmo lado da torre. A porta na cobertura abre para oeste.
+
+| Torre | X | Z de partida | Y dos pés, incluindo a cobertura | Destino |
+|---|---:|---:|---|---|
+| Central | 458 | 434 | 98 → 111 → 126 → 140 | Conselho, gabinete e terraço |
+| Oeste | 423 | 429 | 98 → 111 → 121 | Biblioteca, sala de aula e terraço |
+| Leste | 493 | 429 | 98 → 111 → 121 | Enfermaria, descanso e terraço |
+
+- Mantenha livres os patamares e o acesso pelo oeste. No gabinete, o jogador chega a oeste da mesa. Reserve a passagem sob o portal até a frente da mesa, incluindo a área de giro das portas.
+- As galerias entre as torres ficam em X 438–444 e 484–490, com passagem em Z 431–435 nos pisos Y 97 e 110. As sete placas de escada são direcionais, além dos códigos de sala.
+- Em um mundo existente, consulte `/vila interiores` antes de usar `/vila interiores confirmar`. A prévia conta os blocos de interiores, sem as placas adicionais. O comando inclui a decoração de versões anteriores nos dois edifícios. Ele não altera a etapa registrada no save. Em áreas personalizadas, faça uma cópia antes e inspecione os lances depois. A comparação é por bloco e não garante uma escada completa se algum trecho já foi editado.
+
 ## Mansão
 
 | Código | Ambiente | Piso Y | Placas X, Y, Z | Referência |
@@ -32,7 +46,60 @@ Novos mundos da V2 recebem as placas durante a construção. Em um save V2 anter
 | M07 | Conselho | 110 | 454, 112, 438 / 474, 112, 440 | Mesa central e assessoria. X 445–483, Z 439–462. |
 | M08 | Sala de aula | 110 | 445, 112, 430 / 439, 112, 435 | Torre oeste, quadro e bancos. X 420–438, Z 420–442. |
 | M09 | Descanso | 110 | 483, 112, 430 / 489, 112, 435 | Torre leste, mesa e sofás. X 491–507, Z 420–442. |
-| M10 | Gabinete | 125 | 472, 127, 429 / 476, 127, 432 | Torre central, mesa e cadeira. X 450–478, Z 436–454. Preservar os mapas da mesa. |
+| M10 | Gabinete | 125 | 459, 127, 443 / 472, 127, 429 / 476, 127, 432 | X 461–481, Z 437–454. Mesa em X 474, Z 443–447. Cadeira em X 476, Z 445. |
+| M11 | Antessala e secretaria | 125 | 459, 127, 438 | X 450–459, Z 436–454. Balcão a oeste, espera ao sul e acesso pela porta dupla em X 460, Z 444–445. |
+
+### M10 e M11 na versão 0.1.19
+
+A escada da etapa 7 desemboca na antessala. Mantenha livre o caminho em X 456 e a entrada da sala em Z 444–445. A mesa está voltada para oeste, com o selo no centro, duas partes retas e duas pontas curvas. A cadeira é decorativa. A insígnia vem da metade inferior do atlas original de placas, empacotado por `packDesk` durante o build.
+
+Em saves antigos, faça uma cópia antes de usar `/vila interiores confirmar`. A atualização retira as molduras do painel antigo quando posição, orientação e cores dos mapas bloqueados conferem com o original. Mapas diferentes e molduras personalizadas podem deixar resíduos da mesa antiga. Não remova a base de referência em `Office.build` sem atualizar a comparação dos saves. Para reconstruir os modelos e receitas, use `python tools/gerar_decoracao.py` com Pillow instalado.
+
+### Gravuras e móveis da etapa 9
+
+As pinturas são entidades do Minecraft. Os pontos a seguir são os centros nas paredes, em coordenadas absolutas. Deixe livres a superfície atrás e a frente dos quadros. Todas as obras estão voltadas para o sul.
+
+| Sala | Pintura | Centro X, Y, Z | Largura × altura |
+|---|---|---|---|
+| M01 | Planta da vila | 464, 102, 442 | 7 × 5 |
+| M07 | Carta das quinze regiões | 464, 115, 440 | 9 × 5 |
+| M10 | Lua sobre os cedros | 464, 130, 437 | 7 × 3 |
+| M10 | A ponte das caldeiras | 473, 130, 437 | 7 × 3 |
+
+A planta usa as vias de superfície de `vias.json` e os primeiros 30 pontos de `konoha.csv`. A carta usa os 15 pontos de `regioes.csv` da seed 260190, com escala independente em cada eixo. Os pontos vermelhos são as cinco vilas principais. As linhas, cores do relevo e vegetação são ilustrações. Não representam estradas já construídas nem distâncias de viagem.
+
+- M01 recebe o telefone de disco, a máquina de escrever e o ventilador. M03 recebe os fichários de missões, máquinas e ventiladores.
+- A central de pressão fica em M07. O shogi aparece em M09 e M10. O vaso de ameixeira aparece em M09, M10 e M11. O gabinete tem um telefone lateral. A secretaria recebe fichário, ventilador e máquina de escrever.
+- Todas as peças são decorativas. Os sete blocos ficam na aba de decoração e têm receitas. As pinturas são instaladas por `MansionArt`. Espere a mansão carregar perto do jogador antes de executar a atualização. Usar `/vila interiores confirmar` novamente repõe quadros removidos se as paredes estiverem livres e compatíveis.
+- Para regenerar as artes, texturas e modelos, execute `python tools/gerar_decoracao.py` com Pillow. O script importa `gravuras.py` e `moveis.py`. As texturas das pinturas usam 32 pixels por bloco.
+
+### Salas da etapa 10
+
+Na versão 0.1.21 os objetos têm função visual. O cofre não guarda itens e o mural não distribui missões. Os cinco ranks e os três trechos de lousa são blocos independentes. A arte e os modelos ficam em `tools/salas.py`, importado pelo gerador de decoração.
+
+| Sala | Referência para edições |
+|---|---|
+| M01 | Carimbo e pastas de protocolo ao lado do telefone central. |
+| M02 | Tatames e chaleira em cada ilha de espera. |
+| M03 | Murais nos dois balcões, em Z 440. De oeste a leste, D, C, B, A e S em Y 101. Preservar Z 441–442 atrás das cadeiras. |
+| M04 | Pergaminhos abertos, pincéis e tinta nas mesas de leitura. |
+| M05 | Monitores de pulso junto às cabeceiras e na bancada de atendimento. |
+| M06 | Nichos de rolos e cofres lacrados nas estantes em Z 423. |
+| M07 | Maquete no centro da mesa e pergaminhos dos dois lados. |
+| M08 | O exercício de formação integra a divisória em MansionAccess, X 427–429, Y 113, Z 430. A maquete fica na mesa do professor. |
+| M09 | Chá e partida de shogi sobre o tatame. |
+| M10 | Pincéis e rolo aberto nas pontas da mesa, preservando o selo central. |
+| M11 | Estojo no balcão e cofres na estante sul. |
+
+## Academia na versão 0.1.22
+
+A etapa 11 atualiza A01–A13, corredores, pátio e anexos ao mesmo tempo. Em uma cópia de um mundo V2 antigo, espere a região carregar. Como operador, confira `/vila interiores` antes de aplicar `/vila interiores confirmar`. O comando verifica o conjunto da mansão e da Academia. Se houver alterações manuais, confira os blocos preservados. Não execute uma reconstrução da vila para decorar. Conserve os manifestos de versões anteriores.
+
+- As coordenadas locais de `AcademyInterior` somam (349, 97, 416) no mundo. Os lances centrais sobem ao norte. Os recuos ao lado do guarda-corpo ocupam Z 392–401 nos pisos superiores. Não instalar armários salientes nos retornos. As barras nas placas de andar indicam os pisos 1, 2 e 3.
+- A02 e A03 mantêm sete patamares com 3 + 5 + 3 lugares cada. A02 tem quadro livre e janelas à direita de quem olha do quadro para a turma. A03 recebe o exercício. Não pendurar luminárias na linha de visão.
+- A04 mantém a subida ao mezanino em X 379–380. A05 guarda ferramentas pequenas e A08 recebe material esportivo. A10 tem três leitos e duas passagens entre as divisórias. A11 conserva o orbe.
+- Em A12, os grupos começam em X 327, 333 e 339. Cada fileira começa em Z 391 + 3 × índice, com índice de 0 a 5. Os dois corredores internos passam por X 331–332 e X 337–338. Cada prova recebe em `ExamPaper.SEAT` o número 1 a 72, de oeste a leste e depois de norte a sul. O zero é a folha avulsa. Os números são visuais e não atribuem NPCs aos lugares. A13 usa quatro variantes de cavalete.
+- Para regenerar os 27 blocos, execute `python tools/gerar_decoracao.py` com Pillow. O gerador chama `tools/escola.py`. A folha de prova tem modelo multipart com dois dígitos sobrepostos à base nos três apoios. As salas não implementam mecânica de exames ou missões.
 
 ## Academia
 

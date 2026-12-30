@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "W": "#minecraft:planks",
+    "D": "minecraft:blue_dye",
+    "P": "minecraft:paper"
+  },
+  "pattern": [
+    "WDW",
+    "WPW"
+  ],
+  "result": {
+    "id": "projetoshinobi:missao_c",
+    "count": 1
+  }
+}

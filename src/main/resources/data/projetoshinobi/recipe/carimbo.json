@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": "minecraft:gold_nugget",
+    "R": "minecraft:red_wool",
+    "P": "minecraft:paper"
+  },
+  "pattern": [
+    "BR",
+    "PP"
+  ],
+  "result": {
+    "id": "projetoshinobi:carimbo",
+    "count": 1
+  }
+}

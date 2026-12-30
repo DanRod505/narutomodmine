@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "L": "minecraft:white_wool",
+    "D": "projetoshinobi:cadeira"
+  },
+  "pattern": [
+    "L",
+    "D"
+  ],
+  "result": {
+    "id": "projetoshinobi:cadeira_marfim",
+    "count": 1
+  }
+}

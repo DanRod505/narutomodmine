@@ -1,6 +1,6 @@
 # Mundo do Projeto Shinobi · integração da planta V2
 
-**Versão 0.1.17 • Minecraft Java 26.1.2 • NeoForge 26.1.2.130 • Overworld normal • seed decimal 260190**
+**Versão 0.1.22 • Minecraft Java 26.1.2 • NeoForge 26.1.2.130 • Overworld normal • seed decimal 260190**
 
 As quatro primeiras etapas de Konoha foram feitas na 0.1.12. Desde a 0.1.13 elas são construídas sozinhas em todo mundo novo do tipo **Mundo Ninja**, que já vem escolhido e usa sempre esta seed.
 
@@ -10,6 +10,12 @@ As quatro primeiras etapas de Konoha foram feitas na 0.1.12. Desde a 0.1.13 elas
 2. O jogador nasce na avenida em **464, 98, 543**, olhando para norte. `/vila ir` volta a esse ponto. Para a vista geral use `/gamemode spectator` e `/tp @s 464 181 599 180 22`.
 3. A etapa 5 acrescenta placas à mansão e à Academia. Consulte o [índice de ambientes](salas.md) antes de decorar. Mundos anteriores não recebem etapas automaticamente. Para adicionar somente as placas em uma V2 existente, consulte `/vila placas` e instale com `/vila placas confirmar`.
 4. A etapa 6 decora e ilumina os interiores da mansão e da Academia. Em uma V2 existente, consulte `/vila interiores` e instale com `/vila interiores confirmar`.
+5. A etapa 7 reorganiza os acessos da mansão. A escada principal fica atrás da recepção, no lado oeste do arquivo. Use o mesmo comando de interiores em uma V2 antiga. Confira as [rotas e os cuidados para reformar](salas.md#circulação-da-mansão).
+6. A etapa 8 substitui a mesa de mapas do gabinete (M10) pela de cedro e cria a antessala (M11). No piso Y 125, entre pelo portal oeste e vire à esquerda depois do balcão. As duas folhas de carvalho escuro abrem separadamente. Para inspecionar em modo espectador, use `/tp @s 468.7 126 445.5 -90 5.5`.
+7. A etapa 9 traz [móveis, mapas e gravuras da mansão](salas.md#gravuras-e-móveis-da-etapa-9). A prévia e a instalação usam os comandos de interiores da etapa 6. Os mapas são pinturas fixas com dados da planta V2.
+8. A etapa 10 diferencia [as onze salas da mansão](salas.md#salas-da-etapa-10) com móveis próprios. Use os mesmos comandos de interiores para atualizar uma cópia de um mundo anterior.
+
+9. A etapa 11 reúne a [reforma da Academia](salas.md#academia-na-versão-0122). Aplique pela atualização de interiores. A fachada e as placas existentes ficam nas posições anteriores.
 
 ## Mapa do mundo
 

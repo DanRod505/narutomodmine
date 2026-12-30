@@ -19,6 +19,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.Container;
 import net.minecraft.world.entity.decoration.HangingEntity;
+import net.minecraft.world.entity.decoration.ItemFrame;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
@@ -31,15 +32,16 @@ import net.minecraft.world.phys.AABB;
  */
 final class Interiors {
     /** O que cada versão já publicada pôs no mundo. Ao publicar outra mobília, guarde a lista dela aqui também. */
-    private static final String[] RELEASED = {"0.1.15", "0.1.16"};
+    private static final String[] RELEASED = {"0.1.15", "0.1.16", "0.1.18", "0.1.19", "0.1.20", "0.1.21", "0.1.22"};
 
     private Interiors() {}
 
-    record Result(int changed, int kept) {}
+    record Result(int changed, int kept, int art) {}
 
     static void decorate(NorthAxis draft) {
         MansionInterior.decorate(draft);
         AcademyInterior.decorate(draft);
+        MansionAccess.build(draft);
         Decorator.settle(draft.blocks());
     }
 
@@ -50,7 +52,12 @@ final class Interiors {
         BlockState air = Blocks.AIR.defaultBlockState();
         Set<BlockPos> hanging = new HashSet<>();
         for (HangingEntity entity : level.getEntitiesOfClass(HangingEntity.class, new AABB(NorthAxis.BASE).inflate(170, 60, 80))) {
-            hanging.add(entity.getPos());
+            if (entity instanceof ItemFrame frame && Plaques.oldDeskTile(level, frame)) {
+                if (install) frame.discard();
+            } else {
+                hanging.add(entity.getPos());
+                hanging.add(entity.getPos().relative(entity.getDirection().getOpposite()));
+            }
         }
         Map<BlockPos, Set<Block>> released = released();
         Set<BlockPos> all = new HashSet<>(draft.blocks().keySet());
@@ -65,6 +72,8 @@ final class Interiors {
             if (state.equals(old) && earlier.isEmpty() || (current = level.getBlockState(pos)).equals(state)) {
                 continue;
             }
+            // Abrir as portas do gabinete não é uma alteração a ser desfeita.
+            if (state.is(Blocks.DARK_OAK_DOOR) && current.is(Blocks.DARK_OAK_DOOR)) continue;
             boolean filled = level.getBlockEntity(pos) instanceof Container box && !box.isEmpty();
             if (!current.equals(old) && !earlier.contains(current.getBlock()) || filled || hanging.contains(pos)) {
                 kept++;
@@ -76,7 +85,7 @@ final class Interiors {
             }
         }
         LogUtils.getLogger().info("Interiores: {} blocos novos, {} mantidos como estavam", changed, kept);
-        return new Result(changed, kept);
+        return new Result(changed, kept, MansionArt.apply(level, install));
     }
 
     private static Map<BlockPos, Set<Block>> released() {
@@ -106,12 +115,17 @@ final class Interiors {
             return 0;
         }
         NorthAxis.loadBuildings(level);
+        if (!MansionArt.loaded(level)) {
+            source.sendFailure(Component.translatable("comando.projetoshinobi.interiores.carregando"));
+            return 0;
+        }
         Result result = apply(level, install);
         if (install) {
+            RoomSigns.routes(level, true);
             NorthAxis.finishBuildings(level);
         }
         String key = "comando.projetoshinobi.interiores." + (install ? "fim" : "previa");
-        source.sendSuccess(() -> Component.translatable(key, result.changed, result.kept), install);
-        return result.changed;
+        source.sendSuccess(() -> Component.translatable(key, result.changed, result.kept, result.art), install);
+        return result.changed + result.art;
     }
 }
