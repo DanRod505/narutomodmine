@@ -340,7 +340,7 @@ public final class VillagePlacer {
         return npc;
     }
 
-    private static @Nullable BlockPos standingSpot(ServerLevel level, BlockPos wanted) {
+    static @Nullable BlockPos standingSpot(ServerLevel level, BlockPos wanted) {
         for (BlockPos p : BlockPos.withinManhattan(wanted, 3, 1, 3)) {
             boolean open = level.getBlockState(p).is(BlockTags.WOOL_CARPETS)
                     || level.getBlockState(p).getCollisionShape(level, p).isEmpty();

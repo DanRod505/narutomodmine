@@ -43,7 +43,10 @@ public enum NpcLook implements StringRepresentable {
     MASARU(3),
     CHISATO(3),
     // Guarda que protege a sede e o subsolo dela.
-    ELITE_GUARD(3);
+    ELITE_GUARD(3),
+    // Outras personagens com skin feita pelo Dalton.
+    TSUNADE(3),
+    ROCK_LEE(3);
 
     /** Peças extras do modelo, além do corpo humano básico. */
     public enum Part { ROBE, PONYTAIL, SCARF, PLATE, SCROLL, KASA }

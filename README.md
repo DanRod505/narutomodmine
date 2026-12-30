@@ -14,10 +14,10 @@ A primeira abertura do mundo demora mais, porque a vila é construída antes de 
 A tela de criar mundo já abre com o tipo **Mundo Ninja** escolhido. Ele usa o terreno normal do jogo, sempre com a seed `260190`, e o campo da seed fica travado. Assim a vila e tudo o que vier depois ficam nas mesmas coordenadas em qualquer mundo novo.
 
 - O jogador nasce na avenida, em X 464, Y 98, Z 543. O comando `/vila ir` volta a esse ponto.
-- O que já existe: monumento, mansão, Academia, hospital, praça, avenida, sete imóveis marcados na planta e 58 prédios comuns. Os estabelecimentos são cenográficos. Teuchi, Iruka, Izumo e os oito ninjas já moram lá.
+- O que já existe: monumento, mansão, Academia, hospital, praça, avenida, sete imóveis marcados na planta e 58 prédios comuns. Os estabelecimentos são cenográficos. Teuchi, Iruka, Izumo e os oito ninjas já moram lá, a Tsunade fica no gabinete da mansão e o Rock Lee no dojo da Academia.
 - O que falta: muralha, portões, demais bairros, termas e outros moradores. Algumas falas ainda citam lugares da vila anterior.
 - Um mundo de tipo Padrão com a seed `260190` também recebe esta vila. Nos outros tipos de mundo e nas outras seeds continua valendo a vila anterior, a Akarigawa.
-- Mundos que já existem não mudam.
+- Mundos que já existem não mudam, a não ser por moradores novos, que chegam quando o jogador passa pelo lugar deles.
 - Em servidor dedicado, um `server.properties` novo já vem com `level-type=projetoshinobi:mundo_ninja`. Em um arquivo que já existe, troque essa linha antes de criar o mundo.
 
 Coordenadas, planta interativa e próximas etapas: [guia do mundo](docs/mundo/README.md). Veja também o [índice de salas da mansão e da Academia](docs/mundo/salas.md) com os códigos das placas, pisos e coordenadas.
@@ -60,7 +60,7 @@ Quem for trabalhar no projeto, pessoa ou assistente, começa pelo [AGENTS.md](AG
 - `./gradlew build` gera o `.jar` em `build/libs`.
 - `python3 tools/verificar_entregas.py` confere construções, imagens, nomes e falas.
 - `python3 tools/gerar_skins.py` redesenha as skins dos moradores (precisa do Pillow).
-  As de Teuchi, Iruka e Izumo foram feitas pelo Dalton e o script não mexe nelas.
+  As de Teuchi, Iruka, Izumo, Tsunade e Rock Lee foram feitas pelo Dalton e o script não mexe nelas.
 - `python3 tools/aplicar_simbolo.py` leva o símbolo de clã feito pelo Dalton (`tools/arte/simbolo_aurora.png`) para os
   estandartes, os painéis e as costas dos moradores do distrito da aurora, e
   o símbolo da vila (`tools/arte/simbolo_vila.png`) para a sede. Rode depois de `gerar_skins.py`.

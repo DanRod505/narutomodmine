@@ -17,6 +17,14 @@ Situação: em andamento | encerrado
 
 ---
 
+## 2026-12-30, Claude: Tsunade e Rock Lee
+Situação: encerrado
+- Feito: 0.1.23. Tsunade Senju fica no gabinete da mansão (M10), entre a mesa e a cadeira. Rock Lee fica no tatame do dojo da Academia (A04). As skins são os arquivos do Dalton, sem alteração. Cada um tem três falas novas, em português e inglês, e o nome está na lista de nomes.
+- Feito: mundos V2 já criados também recebem os dois, uma vez, quando o jogador chega perto. Nenhum bloco muda. Para acrescentar outra pessoa assim, use `NEWCOMERS` em `Residents.java`.
+- Conferido: `verificar_entregas.py`, build, GameTest e cliente em português, sem shaders. Em mundo novo, os dois apareceram no lugar e disseram as três falas. Em um mundo criado na 0.1.22, os dois chegaram. Ao reabrir o mundo novo ninguém ficou duplicado, e a Tsunade, retirada de propósito, não voltou.
+- Falta: a lista de nomes ainda chama a líder de Mestra Toriha, e uma fala da Chisato usa esse nome. O Dalton decide se troca. A vila anterior (Akarigawa) não recebe os dois.
+- Não testado: shaders, multiplayer, falas em inglês dentro do jogo e o computador do Dalton.
+
 ## 2026-12-29, ChatGPT: reforma da Academia Ninja
 Situação: encerrado
 - Feito: 0.1.22, etapa 11 em uma entrega. A01–A13, anexos, mezanino, pátio e corredores. 27 blocos, 72 lugares numerados no exame. Mantidos os símbolos, a fachada principal, as placas e a mansão. [Guia dos ambientes](docs/mundo/salas.md#academia-na-versão-0122).
